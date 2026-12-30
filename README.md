@@ -35,6 +35,3 @@
 
 <a href="https://github.com/All-00k?tab=repositories&amp;type=source"><picture><source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/recent-narrow-dark.svg"><source media="(max-width: 700px) and (prefers-color-scheme: light)" srcset="assets/recent-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/recent-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/recent-light.svg"><img src="assets/recent-dark.svg" alt="Latest project pushes. who_joined 2026-12-28, app 2026-11-02, stubble-alertt 2026-10-28, JAFF-ext 2026-03-07" width="100%"></picture></a>
 
-## Tools I use
-
-<picture><source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/tools-narrow-dark.svg"><source media="(max-width: 700px) and (prefers-color-scheme: light)" srcset="assets/tools-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/tools-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/tools-light.svg"><img src="assets/tools-dark.svg" alt="Languages · Python · Java · TypeScript · JavaScript. Web &amp; mobile · React Native · Expo · Express · Flask. Data &amp; ML · SQLite · PostgreSQL · Supabase · Keras. Tools · GitHub Actions · FFmpeg · discord.py · Git" width="100%"></picture>
