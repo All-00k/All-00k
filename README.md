@@ -11,7 +11,7 @@
 <a href="https://codearena-silk.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-demo-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/link-demo-light.svg"><img src="assets/link-demo-dark.svg" alt="CodeArena" height="35"></picture></a>
 </p>
 
-<picture><source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/solves-narrow-dark.svg"><source media="(max-width: 700px) and (prefers-color-scheme: light)" srcset="assets/solves-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/solves-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/solves-light.svg"><img src="assets/solves-dark.svg" alt="LeetCode, 106 solved. GeeksforGeeks, 19 solved. HackerRank, 2 solved in Problem Solving" width="100%"></picture>
+<picture><source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/solves-narrow-dark.svg"><source media="(max-width: 700px) and (prefers-color-scheme: light)" srcset="assets/solves-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/solves-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/solves-light.svg"><img src="assets/solves-dark.svg" alt="LeetCode, 106 solved. GeeksforGeeks, 20 solved. HackerRank, 2 solved in Problem Solving" width="100%"></picture>
 
 ## Selected projects
 
