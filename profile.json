@@ -1,0 +1,96 @@
+{
+  "github": "All-00k",
+  "name": "Alok Singh Yadav",
+  "location": "Delhi, India",
+  "tagline": "I build apps, bots and games.",
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/alok-singh-yadav-95a861372/",
+    "leetcode": "https://leetcode.com/u/alok2676/",
+    "gfg": "https://www.geeksforgeeks.org/profile/all00k",
+    "hackerrank": "https://www.hackerrank.com/profile/ay879018",
+    "codechef": "https://www.codechef.com/users/all00k",
+    "demo": "https://codearena-silk.vercel.app/"
+  },
+  "projects": [
+    {
+      "id": "arena",
+      "repo": "app",
+      "name": "CodeArena",
+      "tools": "React Native · Express · Supabase",
+      "copy": [
+        "Challenge a friend to a coding duel.",
+        "LeetCode solves update the score."
+      ]
+    },
+    {
+      "id": "air",
+      "repo": "stubble-alertt",
+      "name": "Stubble-Alert",
+      "tools": "Python · Flask · Keras",
+      "copy": [
+        "A prototype that forecasts Delhi’s air",
+        "quality across 25 zones for 72 hours."
+      ]
+    },
+    {
+      "id": "voice",
+      "repo": "who_joined",
+      "name": "who_joined",
+      "tools": "Python · discord.py · SQLite",
+      "copy": [
+        "A Discord bot that says your name",
+        "when you join a voice channel."
+      ]
+    },
+    {
+      "id": "jump",
+      "repo": "2D_Platformer",
+      "name": "2D Platformer",
+      "tools": "Java · Custom game engine",
+      "copy": [
+        "Jump across floating platforms and",
+        "fight crabs with a cutlass."
+      ]
+    },
+    {
+      "id": "form",
+      "repo": "JAFF-ext",
+      "name": "JAFF",
+      "tools": "JavaScript · Browser extension",
+      "copy": [
+        "A browser extension that spots form",
+        "fields and fills them in for you."
+      ]
+    }
+  ],
+  "stack": [
+    [
+      "Languages",
+      "Python",
+      "Java",
+      "TypeScript",
+      "JavaScript"
+    ],
+    [
+      "Web & mobile",
+      "React Native",
+      "Expo",
+      "Express",
+      "Flask"
+    ],
+    [
+      "Data & ML",
+      "SQLite",
+      "PostgreSQL",
+      "Supabase",
+      "Keras"
+    ],
+    [
+      "Tools",
+      "GitHub Actions",
+      "FFmpeg",
+      "discord.py",
+      "Git"
+    ]
+  ]
+}
