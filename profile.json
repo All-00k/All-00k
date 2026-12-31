@@ -62,35 +62,5 @@
         "fields and fills them in for you."
       ]
     }
-  ],
-  "stack": [
-    [
-      "Languages",
-      "Python",
-      "Java",
-      "TypeScript",
-      "JavaScript"
-    ],
-    [
-      "Web & mobile",
-      "React Native",
-      "Expo",
-      "Express",
-      "Flask"
-    ],
-    [
-      "Data & ML",
-      "SQLite",
-      "PostgreSQL",
-      "Supabase",
-      "Keras"
-    ],
-    [
-      "Tools",
-      "GitHub Actions",
-      "FFmpeg",
-      "discord.py",
-      "Git"
-    ]
   ]
 }

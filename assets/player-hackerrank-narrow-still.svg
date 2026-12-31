@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="266" viewBox="0 0 600 266" role="img" aria-label="HackerRank — Mage. 2 challenges. 11 points">
+<title>HackerRank — Mage. 2 challenges. 11 points</title>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.heading{letter-spacing:-.65px}
+.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+.still-player,.current{display:none}
+@media not all{
+@keyframes breathe{to{transform:translateY(.65px)}}
+@keyframes ready{0%,68%,100%{transform:rotate(-1deg)}82%{transform:rotate(-23deg)}}
+.breathe{animation:breathe 1.85s ease-in-out infinite alternate}
+.wrist{transform-origin:1px 2px;animation:ready 6.6s ease-in-out infinite}
+@keyframes float{to{transform:translateY(-5px)}}
+@keyframes twinkle{from{opacity:.26}to{opacity:.92}}
+@keyframes charge{0%{stroke-dashoffset:20}28%,100%{stroke-dashoffset:-104}}
+.current{display:inline;stroke:#48e6d3;stroke-width:3.6;stroke-dasharray:16 120;stroke-dashoffset:20;animation:charge 5s linear infinite;filter:drop-shadow(0 0 3px #37cebc)}
+.idle{animation:float 2.4s ease-in-out infinite alternate}
+.glint{animation:twinkle 2.8s ease-in-out infinite alternate}
+}
+@media all{.motion{display:none}.still-player{display:inline}}
+</style>
+<rect x="1" y="1" width="598" height="264" rx="18" fill="#111821" stroke="#2b3745" stroke-width="2"/><path d="M1 23V48" stroke="#b4a5ff" stroke-width="3" stroke-linecap="round"/>
+<g transform="translate(463 137) scale(1.04)"><defs><radialGradient id="aura">
+<stop stop-color="#b4a5ff" stop-opacity=".24"/><stop offset="1" stop-color="#b4a5ff" stop-opacity="0"/></radialGradient></defs>
+<circle r="159" fill="url(#aura)"/>
+<g fill="none" stroke="#b4a5ff" opacity=".3">
+<circle r="109" stroke-width="2" stroke-dasharray="3 10"/>
+<path d="M-86-47A98 98 0 0 1 76-62M89 41A98 98 0 0 1 20 96" stroke-width="3"/>
+</g>
+<g fill="#b4a5ff"><circle cx="-86" cy="-47" r="4"/><circle cx="89" cy="41" r="4"/></g>
+<ellipse cy="91" rx="88" ry="16" fill="#0d141c" stroke="#b4a5ff" stroke-width="2" stroke-opacity=".62"/>
+<ellipse cy="91" rx="61" ry="10" fill="#b4a5ff" opacity=".15"/>
+<g class="idle"><g transform="translate(-100 -102) scale(5.6)" shape-rendering="crispEdges"><!-- Starlight staff -->
+<path fill="#7a4e90" d="M27 15H29V32H27Z"/>
+<path fill="#fec95b" d="M27 15H28V31H27ZM25 13H31V16H25ZM24 11H26V14H24ZM30 11H32V14H30ZM26 28H30V30H26Z"/>
+<path fill="#9788ff" d="M25 7H26V5H30V7H31V11H29V13H27V11H25Z"/>
+<path fill="#94faff" d="M25 7H26V5H30V7H28V10H27V11H25Z"/>
+<path fill="#fff" d="M26 7H28V9H26ZM23 5H24V6H23ZM31 3H32V5H31ZM32 8H34V9H32Z"/>
+<!-- Robe -->
+<path fill="#362863" d="M11 19H22V23H24V27H25V29H27V32H22V33H8V32H5V30H7V26H9V22H11Z"/>
+<path fill="#7950d3" d="M11 19H22V24H21V27H23V29H25V31H8V29H10V26H11Z"/>
+<path fill="#b595ff" d="M10 20H16V23H14V26H12V29H10V31H7V30H8V27H9V23H10ZM19 22H22V27H20V25H19Z"/>
+<path fill="#f6c66f" d="M7 30H13V28H15V27H17V29H19V30H25V31H18V30H16V29H15V30H13V31H7Z"/>
+<path fill="#29203f" d="M15 23H18V28H15ZM11 31H15V33H11ZM19 31H23V33H19Z"/>
+<path fill="#6decea" d="M15 21H18V24H15Z"/>
+<path fill="#9775e7" d="M7 20H11V26H5V24H4V22H7ZM21 20H25V22H29V26H23V24H21Z"/>
+<path fill="#ffba7a" d="M4 21H7V24H4ZM26 21H29V24H26Z"/>
+<!-- Hood, eyes and silver trim -->
+<path fill="#6a47ab" d="M7 13H24V19H22V21H19V22H12V21H9V20H7Z"/>
+<path fill="#171330" d="M9 14H23V19H21V20H12V19H9Z"/>
+<path fill="#8dfeff" d="M12 16H14V19H12ZM19 16H21V19H19Z"/>
+<path fill="#d6b6ff" d="M8 17H10V19H12V21H9V20H8ZM21 19H23V21H21V22H18V21H21Z"/>
+<!-- Crooked hat with gold band -->
+<path fill="#433577" d="M3 12H7V10H9V7H11V5H13V3H16V2H23V1H25V4H23V6H20V8H22V10H24V12H26V14H25V15H6V14H3Z"/>
+<path fill="#8860e1" d="M4 12H8V10H10V7H12V5H14V3H17V2H23V1H25V3H22V4H19V7H20V9H22V11H24V13H4Z"/>
+<path fill="#ceb9ff" d="M8 10H10V7H12V5H14V3H17V2H21V3H18V4H15V6H14V8H12V10ZM3 12H10V13H3Z"/>
+<path fill="#ac75cf" d="M17 4H18V8H17Z"/>
+<path fill="#ffce5a" d="M9 10H22V12H9ZM14 8H17V9H18V12H17V13H14V12H13V9H14Z"/>
+<path fill="#8cf9ff" d="M15 9H17V12H15Z"/>
+<path fill="#fff" d="M4 16H5V18H7V19H5V21H4V19H2V18H4Z"/>
+</g></g></g><g transform="translate(42 43)"><path d="M0-14 13-7V7L0 14-13 7V-7Z" fill="#48da9d"/><text x="0" y="7" font-size="18" font-weight="900" text-anchor="middle" fill="#101023">H</text></g><text class="heading" x="69" y="52" font-size="36.0" font-weight="750" text-anchor="start" fill="#e6edf3">HackerRank</text><text class="heading" x="30" y="160" font-size="64.0" font-weight="750" text-anchor="start" fill="#e6edf3">2</text><text class="body" x="82" y="160" font-size="28.0" font-weight="400" text-anchor="start" fill="#b6c2cf">challenges</text><text class="mono" x="30" y="93" font-size="26.0" font-weight="500" text-anchor="start" fill="#b4a5ff">MAGE</text><text class="mono" x="30" y="230" font-size="29.0" font-weight="500" text-anchor="start" fill="#b6c2cf">11 points</text>
+</svg>

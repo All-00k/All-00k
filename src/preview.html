@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{name}} · Profile arcade</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080f19">
+<style>
+* { box-sizing:border-box }
+:root {
+ color-scheme:dark; --inset:104px; --night:#080f19; --panel:#101e2c; --line:#31465a;
+ --ink:#e6edf3; --muted:#acb9c7; --gold:#f1bb5f; --signal:#48d8c4; --accent:var(--gold);
+ --gap:clamp(12px,1.55vw,17px); --radius:13px;
+ --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+ --ease:cubic-bezier(.22,.7,.2,1);
+}
+body { margin:0; background:var(--night); color:var(--ink); font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; -webkit-font-smoothing:antialiased }
+body:has(#hackerrank:checked) { --accent:#b4a5ff }
+body:has(#gfg:checked) { --accent:var(--signal) }
+/* Copper and teal traces stay behind the content. Each side shares one path set. */
+.backdrop {
+ position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden;
+ background:radial-gradient(ellipse at 0 22%,#0d343d88,transparent 50%),
+ radial-gradient(ellipse at 99% 82%,#18233b,transparent 55%),#070e18;
+}
+.backdrop::before,.backdrop::after { content:""; position:absolute; inset:-100px 0 }
+.backdrop::before {
+ background:radial-gradient(ellipse 39% 50% at 0 82%,var(--accent),transparent),
+ radial-gradient(ellipse 45% 55% at 100% 20%,var(--signal),transparent); opacity:.135;
+}
+.backdrop::after {
+ background:radial-gradient(circle,#a6cde733 1px,transparent 1.15px) 0 0/26px 26px;
+ mask-image:linear-gradient(90deg,#000,transparent 43% 57%,#000);
+}
+.board { position:absolute; top:0; left:0; height:100%; width:clamp(220px,27vw,490px);
+ color:var(--signal); opacity:.55; mask-image:linear-gradient(90deg,#000,transparent 95%) }
+.board:last-child { left:auto; right:0; color:var(--accent); transform:rotate(180deg) }
+.wrap { width:min(92%,860px); margin-inline:auto }
+header,section,footer,article,fieldset label,#stats a { scroll-margin-top:var(--inset) }
+img,picture { display:block; max-width:100%; height:auto }
+img { width:100% }
+a { color:inherit; text-decoration:none }
+a:focus-visible,label:has(:focus-visible) { outline:3px solid var(--ink); outline-offset:5px }
+label { position:relative; cursor:pointer }
+input { position:absolute; left:50%; top:50%; margin:0; width:1px; height:1px; opacity:0; pointer-events:none }
+.skip { position:fixed; top:-100px; left:10px; z-index:6; padding:12px 18px; background:var(--panel) }
+.skip:focus { top:10px }
+nav { position:sticky; top:0; z-index:4; background:#080f19f7; border-bottom:1px solid #232c37 }
+.bar,.brand,.navlinks,.pause,nav a { display:flex; align-items:center }
+.bar { min-height:72px; justify-content:space-between; gap:18px }
+nav a,.pause { min-height:44px }
+.brand { gap:11px; font:600 16px/1.3 var(--mono) }
+.brand img { width:36px; height:36px; border:1px solid #5a4524; border-radius:50% }
+.navlinks { gap:clamp(21px,3.5vw,44px); color:var(--muted); font-weight:500; font-size:15px }
+nav a:hover,.pause:hover,footer a:hover { color:var(--accent) }
+.pause { min-width:100px; justify-content:center; gap:10px; border:1px solid var(--line); border-radius:10px; background:var(--panel); color:var(--muted); font:600 14px var(--mono) }
+.pause::before { content:""; width:4px; height:13px; border-inline:3px solid var(--accent) }
+.pause:has(:checked)::before { width:0; height:0; border:7px solid transparent; border-left:11px solid var(--accent); border-right:0 }
+.pause:has(:checked) .off,.on,.fixed,.current { display:none }
+.pause:has(:checked) .on,body:has(#freeze:checked) .fixed { display:block }
+body:has(#freeze:checked) .live { display:none }
+.track { position:absolute; left:20px; right:20px; bottom:-2px; height:2px; pointer-events:none }
+.fill { position:absolute; width:100%; height:100%; transform-origin:left; transform:scaleX(0); background:var(--accent) }
+.track i { position:absolute; top:-3px; width:8px; height:8px; background:var(--night); border:1.5px solid #455364; border-radius:50% }
+.track i:nth-of-type(1){left:25%}.track i:nth-of-type(2){left:50%}.track i:nth-of-type(3){left:75%}.track i:last-of-type{left:100%}
+.runner { display:block; position:relative }
+.runner svg { position:absolute; left:-16px; top:-15px; width:32px; height:32px; filter:drop-shadow(0 2px #070c19) }
+.runner svg,.chosen span,.actions a:not(.go) { display:none }
+body:has(#leetcode:checked) .leetcode,body:has(#hackerrank:checked) .hackerrank,body:has(#gfg:checked) .gfg { display:flex }
+main { padding:clamp(22px,2.5vw,34px) 0 38px }
+header { position:relative; isolation:isolate; overflow:hidden; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius) }
+.landscape { position:absolute; z-index:-1; bottom:0; width:100% }
+.landscape img { aspect-ratio:5/2 }
+.intro { min-height:clamp(310px,36.8vw,344px); display:flex; flex-direction:column; align-items:flex-start; justify-content:center; padding:clamp(23px,2.3vw,30px) 4.5% }
+.meta { display:flex; align-items:center; gap:9px; color:var(--gold); margin:0; font:500 clamp(13px,1.3vw,15px)/1.5 var(--mono) }
+.meta::before { content:"//"; color:#bb9152; margin-right:2px }
+.lives { height:16px; width:62px; margin-left:12px }
+h1 { margin:clamp(14px,1.6vw,19px) 0 0; width:50% }
+h1 svg { width:100%; display:block; overflow:visible }
+.tag { margin:clamp(13px,1.35vw,18px) 0 clamp(17px,1.8vw,21px); color:#cbd4de; font-size:clamp(17px,1.85vw,20px); line-height:1.42; letter-spacing:-.02em }
+.start,.actions a { display:flex; align-items:center; justify-content:center; gap:12px; min-height:46px; padding:9px 21px; border-radius:10px; font:600 15px/1.4 var(--mono) }
+.start { background:var(--gold); color:#10171f }
+.start svg { width:13px; fill:currentColor }
+.start:hover { background:#ffcb77; box-shadow:0 6px 24px #e0a84722 }
+section { display:grid; grid-template-columns:minmax(0,1fr); gap:var(--gap); margin-top:clamp(28px,3.5vw,40px) }
+#characters { margin-top:clamp(24px,3vw,32px) }
+h2 { display:flex; align-items:center; gap:22px; font-size:clamp(21px,2.15vw,26px); line-height:1.32; font-weight:650; margin:0; letter-spacing:-.035em }
+h2::after { content:""; flex:1; height:7px; background:radial-gradient(circle at 4px 50%,var(--accent) 0 3px,transparent 3.5px),linear-gradient(var(--line),var(--line)) 4px center/100% 1px no-repeat }
+fieldset { border:0; padding:0; margin:0; min-width:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gap) }
+fieldset label { display:block; border-radius:var(--radius) }
+fieldset label:has(:checked) { box-shadow:0 0 0 1.8px var(--accent),0 5px 20px #0002 }
+fieldset label::after { content:""; position:absolute; top:9%; right:4%; width:10px; height:10px; border-radius:50%; border:1px solid #516373 }
+fieldset label:has(:checked)::after { background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 15%,transparent) }
+fieldset label:hover:not(:has(:checked)),article a:hover,#stats a:hover,footer a:hover:has(img) { box-shadow:0 0 0 1.5px #576a7d,0 9px 25px #0003 }
+.actions,footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:13px }
+.selection { display:flex; flex-direction:column; justify-content:center; align-items:center; gap:13px; border-radius:var(--radius);
+ background:linear-gradient(115deg,#112031cc,#0c1725dd); border:1px dashed #42586c }
+.chosen { color:var(--accent); font:600 14px/1.4 var(--mono) }
+.chosen span { gap:9px; align-items:center }
+.chosen span::before { content:""; width:7px; height:7px; border-radius:50%; background:currentColor; box-shadow:0 0 10px currentColor }
+.actions a { padding-inline:14px; border:1px solid #334050; background:var(--panel); font-size:14px }
+.actions .go { background:var(--accent); color:#10171f; border-color:var(--accent) }
+.go span { font:16px/1 sans-serif }
+.actions a:hover { border-color:var(--accent); filter:brightness(1.09) }
+article a,#stats a { display:block; border-radius:var(--radius) }
+footer { margin-top:40px; padding-top:28px; border-top:1px solid var(--line); font:500 14px var(--mono) }
+footer a { display:flex; min-height:44px; align-items:center; border-radius:10px }
+footer img { height:44px; width:auto }
+footer>a:last-child { margin-left:14px; color:var(--muted) }
+#gameplay { grid-template-columns:repeat(2,minmax(0,1fr)) }
+#gameplay h2 { grid-column:1/-1 }
+#gameplay article:last-of-type:nth-of-type(odd) { grid-column:1/-1; justify-self:center; width:calc((100% - var(--gap))/2) }
+@media(min-width:701px) and (max-width:918px){
+ .navlinks { gap:20px; font-size:14px }
+ .landscape { width:108%; left:-2% }
+ h1 { width:53% }
+ fieldset label { border-radius:10px }
+ .actions a { font-size:13px; padding-inline:12px }
+}
+@media(max-width:700px){
+ :root { --inset:122px; --radius:10px; --gap:clamp(9px,2.6vw,14px) }
+ .wrap { width:91% }
+ .bar { display:grid; grid-template-columns:1fr auto; padding:6px 0 3px; gap:0 }
+ .navlinks { grid-column:1/-1; grid-row:2; justify-content:space-between; gap:6px; font-size:clamp(13px,3.5vw,15px) }
+ .brand img { width:31px; height:31px }
+ .pause { font-size:12px; min-width:91px }
+ .intro { min-height:0; padding:24px 6% 58vw }
+ .landscape { width:183%; left:-79% }
+ h1 { width:100%; margin-top:19px }
+ .tag { font-size:clamp(16px,4.3vw,21px); margin:12px 0 18px }
+ .start { min-height:44px; font-size:14px; padding-inline:18px }
+ .meta { font-size:13px } .lives { height:14px; width:54px }
+ .board { width:38vw; opacity:.42 }
+ .selection { gap:clamp(6px,2vw,14px) }
+ .chosen { font-size:clamp(11px,2.9vw,15px) }
+ .chosen span { gap:5px }
+ .actions { flex-direction:column-reverse; gap:6px; align-self:stretch; padding:0 6% }
+ .actions a { width:100% }
+ .actions a { padding-inline:4px; font-size:clamp(11.5px,3.2vw,14px); gap:5px }
+ .runner svg { width:26px; height:26px; top:-12px; left:-13px }
+ footer { gap:9px; margin-top:26px }
+ footer>a:last-child { justify-content:center; margin:8px 0; width:100% }
+}
+@keyframes flow { from {stroke-dashoffset:0} to {stroke-dashoffset:-731} }
+@keyframes tide { from {transform:translateY(-4%); opacity:.09} to {transform:translateY(5%); opacity:.2} }
+@keyframes parallax { to {transform:translateY(-78px)} }
+@keyframes charge { 0% {stroke-dashoffset:20} 28%,100% {stroke-dashoffset:-104} }
+@keyframes travel { to { transform:translateX(100%) } }
+@keyframes gain { to { transform:scaleX(1) } }
+@keyframes arrive { from { transform:translateY(22px); opacity:.65 } to { transform:none; opacity:1 } }
+@keyframes hop { 0%,100% {transform:translateY(0)} 50% {transform:translateY(-5px)} }
+@media(prefers-reduced-motion:no-preference){
+ .pulse use { animation:flow 10s linear infinite }
+ .pulse use:nth-child(2) { animation-delay:-3.7s }
+ .pulse use:nth-child(3) { animation-delay:-7s }
+ body:not(:has(#freeze:checked)) .backdrop::before { animation:tide 11s ease-in-out infinite alternate }
+ html:not(:has(#freeze:checked)) { scroll-behavior:smooth }
+ body:not(:has(#freeze:checked)) .current { display:inline; stroke:#48e6d3; stroke-width:3.6; stroke-dasharray:16 120; stroke-dashoffset:20; animation:charge 5s linear infinite; filter:drop-shadow(0 0 3px #37cebc) }
+ body:not(:has(#freeze:checked)) :is(label,a) { transition:transform .26s var(--ease),box-shadow .26s var(--ease),background-color .22s,color .22s,border-color .22s }
+ @media(hover:hover){
+  body:not(:has(#freeze:checked)) :is(fieldset label,article a,.start):hover { transform:translateY(-3px) }
+ }
+ @supports(animation-timeline:scroll()){
+   body:not(:has(#freeze:checked)) .backdrop::after { animation:parallax auto linear both; animation-timeline:scroll(root block) }
+   .runner { animation:travel auto linear both; animation-timeline:scroll(root block) }
+   .runner svg { animation:hop auto ease-in-out 16; animation-timeline:scroll(root block) }
+   .fill { animation:gain auto linear both; animation-timeline:scroll(root block) }
+   article,#stats a { animation:arrive auto var(--ease) both; animation-timeline:view(block); animation-range:entry 0% entry 50% }
+ }
+}
+body:has(#freeze:checked) * { animation:none }
+body:has(#freeze:checked) .track { display:none }
+@media(prefers-reduced-motion:reduce){
+ .pause,.track,.live { display:none }
+ .fixed { display:block }
+}
+</style>
+</head>
+<body id="menu">
+<div class="backdrop" aria-hidden="true">
+ <svg class="board" viewBox="0 0 320 790" preserveAspectRatio="none">{{circuit}}</svg>
+ <svg class="board" viewBox="0 0 320 790" preserveAspectRatio="none"><use href="#circuit"/></svg>
+</div>
+<a class="skip" href="#characters">Skip to character select</a>
+<nav aria-label="Game menu">
+ <div class="bar wrap">
+  <a class="brand" href="#menu" aria-label="@{{github}} · Back to start"><img src="{{avatar}}" alt="" width="36" height="36">@{{github}}</a>
+  <div class="navlinks">{{menu}}</div>
+  <label class="pause"><input type="checkbox" id="freeze" aria-label="Pause motion"><span class="off">Pause</span><span class="on">Resume</span></label>
+ </div>
+ <div class="track" aria-hidden="true"><div class="fill"></div><i></i><i></i><i></i><i></i><span class="runner">{{players}}</span></div>
+</nav>
+<main class="wrap">
+<header>
+ <div class="landscape" aria-hidden="true">{{skyline}}</div>
+ <div class="intro">
+  <p class="meta">{{location}}
+   <svg class="lives" aria-hidden="true" viewBox="0 0 100 26">
+   <g id="heart"><path fill="#ef806c" d="M4 0H12V4H16V0H24V4H28V14H24V18H20V22H16V26H12V22H8V18H4V14H0V4H4Z"/></g>
+   <use href="#heart" x="36"/><use href="#heart" x="72"/></svg>
+  </p>
+  <h1 aria-label="{{name}}"><svg viewBox="0 0 544 152" aria-hidden="true">{{wordmark}}</svg></h1>
+  <p class="tag">{{tagline}}</p>
+  <a class="start" href="#characters"><svg aria-hidden="true" viewBox="0 0 14 18"><path d="M1 1L13 9 1 17Z"/></svg>Start game</a>
+ </div>
+</header>
+{{content}}
+<footer id="links">{{links}}<a href="#menu">↑ Back to start</a></footer>
+</main>
+</body>
+</html>

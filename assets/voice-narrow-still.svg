@@ -1,0 +1,257 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="608" height="444" viewBox="0 0 608 444" role="img" aria-label="Level 03 · who_joined — A Discord bot that says your name when you join a voice channel. Python · discord.py · SQLite. Open repository.">
+<title>Level 03 · who_joined — A Discord bot that says your name when you join a voice channel. Python · discord.py · SQLite. Open repository.</title>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.heading{letter-spacing:-.65px}
+.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+.still-player,.current{display:none}
+@media not all{
+@keyframes breathe{to{transform:translateY(.65px)}}
+@keyframes ready{0%,68%,100%{transform:rotate(-1deg)}82%{transform:rotate(-23deg)}}
+.breathe{animation:breathe 1.85s ease-in-out infinite alternate}
+.wrist{transform-origin:1px 2px;animation:ready 6.6s ease-in-out infinite}
+@keyframes float{to{transform:translateY(-5px)}}
+@keyframes twinkle{from{opacity:.26}to{opacity:.92}}
+@keyframes charge{0%{stroke-dashoffset:20}28%,100%{stroke-dashoffset:-104}}
+.current{display:inline;stroke:#48e6d3;stroke-width:3.6;stroke-dasharray:16 120;stroke-dashoffset:20;animation:charge 5s linear infinite;filter:drop-shadow(0 0 3px #37cebc)}
+.idle{animation:float 2.4s ease-in-out infinite alternate}
+.glint{animation:twinkle 2.8s ease-in-out infinite alternate}
+}
+@media all{.motion{display:none}.still-player{display:inline}}
+</style>
+<rect x="1" y="1" width="606" height="442" rx="18" fill="#111821" stroke="#2b3745" stroke-width="2"/><text class="heading" x="24" y="49" font-size="33.0" font-weight="750" text-anchor="start" fill="#e6edf3">who_joined</text><text class="mono" x="543" y="45" font-size="22.0" font-weight="500" text-anchor="end" fill="#b4a5ff">LVL 03</text><g transform="translate(563 26)"><path stroke="#b4a5ff" stroke-width="2.8" fill="none" stroke-linejoin="round" stroke-linecap="round" d="M0 19 19 0M2 0H19V17"/></g><text class="body" x="24" y="93" font-size="26.0" font-weight="400" text-anchor="start" fill="#b6c2cf">A Discord bot that says your name</text><text class="body" x="24" y="125" font-size="26.0" font-weight="400" text-anchor="start" fill="#b6c2cf">when you join a voice channel.</text><text class="mono" x="24" y="173" font-size="22.0" font-weight="500" text-anchor="start" fill="#9aa7b4">Python · discord.py · SQLite</text><defs><clipPath id="window"><rect width="584" height="224" rx="10"/></clipPath></defs>
+<g transform="translate(12 208) scale(1)" clip-path="url(#window)"><defs>
+    <linearGradient id="sunset" x2="0" y2="1">
+<stop offset="0" stop-color="#ffba4d"/>
+<stop offset="0.5" stop-color="#f5794e"/>
+<stop offset="1" stop-color="#ad4760"/></linearGradient>
+    <linearGradient id="blurple" x2="0" y2="1">
+<stop offset="0" stop-color="#929cfe"/>
+<stop offset="0.5" stop-color="#5865f2"/>
+<stop offset="1" stop-color="#4946bc"/></linearGradient>
+    <linearGradient id="active" x2="1" y2="0">
+<stop offset="0" stop-color="#474c91"/>
+<stop offset="0.5" stop-color="#3a4071"/>
+<stop offset="1" stop-color="#333756"/></linearGradient>
+    <clipPath id="portrait">
+<circle cx="0" cy="0" r="19" fill="white" /></clipPath>
+  </defs>
+<rect x="0" y="0" width="584" height="224" rx="0" fill="#202128" />
+<rect x="0" y="0" width="584" height="44" rx="0" fill="#191a21" />
+<rect x="17" y="7" width="33" height="30" rx="10" fill="#5865f2" />
+<g transform="translate(33.5 22) scale(0.56)">
+<path d="M-17-11Q-12-15-6-15L-5-12Q0-13 5-12L6-15Q12-15 17-11Q23-1 22 9Q17 13 11 15L8 11Q12 10 14 8L13 7Q0 14-13 7L-14 8Q-12 10-8 11L-11 15Q-17 13-22 9Q-23-1-17-11Z" fill="#fff" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="-7.4" cy="0" r="3.8" fill="#5865f2" />
+<circle cx="7.4" cy="0" r="3.8" fill="#5865f2" /></g>
+<text x="62" y="28" fill="#d4d6e2" font-size="15" font-weight="750" letter-spacing="1">VOICE CHANNELS</text>
+<path d="M218 19l5 5 5-5" fill="none" stroke="#abafbe" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="399" y="26" width="3.3" height="4" rx="1" fill="#57e69e" />
+<rect x="404" y="22.5" width="3.3" height="7.5" rx="1" fill="#57e69e" />
+<rect x="409" y="19" width="3.3" height="11" rx="1" fill="#57e69e" />
+<rect x="414" y="15.5" width="3.3" height="14.5" rx="1" fill="#57e69e" />
+<text x="426" y="28" fill="#57e69e" font-size="16.2" font-weight="650" >Voice Connected</text>
+<g transform="translate(0 72) scale(1)">
+<g transform="translate(36 0) scale(0.86)">
+<path d="M-13-5H-8L-1-11V11L-8 5H-13Z" fill="#abafbe" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M4-5Q9 0 4 5M8-9Q17 0 8 9" fill="none" stroke="#abafbe" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" /></g>
+<text x="61" y="7" fill="#abafbe" font-size="20" font-weight="650" >General</text>
+<g class="motion" id="channel-0" opacity="1">
+
+      <rect x="10" y="-25" width="564" height="50" rx="10" fill="url(#active)" />
+<rect x="10" y="-14" width="4" height="28" rx="2" fill="#939cff" />
+      <g transform="translate(36 0) scale(0.86)">
+<path d="M-13-5H-8L-1-11V11L-8 5H-13Z" fill="#f6f7ff" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M4-5Q9 0 4 5M8-9Q17 0 8 9" fill="none" stroke="#f6f7ff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" /></g>
+<text x="61" y="7" fill="#f6f7ff" font-size="20" font-weight="650" >General</text></g></g>
+<g transform="translate(0 128) scale(1)">
+<g transform="translate(36 0) scale(0.86)">
+<path d="M-13-5H-8L-1-11V11L-8 5H-13Z" fill="#abafbe" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M4-5Q9 0 4 5M8-9Q17 0 8 9" fill="none" stroke="#abafbe" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" /></g>
+<text x="61" y="7" fill="#abafbe" font-size="20" font-weight="650" >Gaming</text>
+<g class="motion" id="channel-1" opacity="0">
+
+      <rect x="10" y="-25" width="564" height="50" rx="10" fill="url(#active)" />
+<rect x="10" y="-14" width="4" height="28" rx="2" fill="#939cff" />
+      <g transform="translate(36 0) scale(0.86)">
+<path d="M-13-5H-8L-1-11V11L-8 5H-13Z" fill="#f6f7ff" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M4-5Q9 0 4 5M8-9Q17 0 8 9" fill="none" stroke="#f6f7ff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" /></g>
+<text x="61" y="7" fill="#f6f7ff" font-size="20" font-weight="650" >Gaming</text></g></g>
+<g transform="translate(0 184) scale(1)">
+<g transform="translate(36 0) scale(0.86)">
+<path d="M-13-5H-8L-1-11V11L-8 5H-13Z" fill="#abafbe" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M4-5Q9 0 4 5M8-9Q17 0 8 9" fill="none" stroke="#abafbe" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" /></g>
+<text x="61" y="7" fill="#abafbe" font-size="20" font-weight="650" >Study</text>
+<g class="motion" id="channel-2" opacity="0">
+
+      <rect x="10" y="-25" width="564" height="50" rx="10" fill="url(#active)" />
+<rect x="10" y="-14" width="4" height="28" rx="2" fill="#939cff" />
+      <g transform="translate(36 0) scale(0.86)">
+<path d="M-13-5H-8L-1-11V11L-8 5H-13Z" fill="#f6f7ff" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M4-5Q9 0 4 5M8-9Q17 0 8 9" fill="none" stroke="#f6f7ff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" /></g>
+<text x="61" y="7" fill="#f6f7ff" font-size="20" font-weight="650" >Study</text></g></g>
+<g class="still">
+<rect x="10" y="47" width="564" height="50" rx="10" fill="url(#active)" />
+<g transform="translate(36 72) scale(0.86)">
+<path d="M-13-5H-8L-1-11V11L-8 5H-13Z" fill="#f6f7ff" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M4-5Q9 0 4 5M8-9Q17 0 8 9" fill="none" stroke="#f6f7ff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" /></g>
+<text x="61" y="79" fill="#f6f7ff" font-size="20" font-weight="650" >General</text></g>
+<style>.still{display:none}@media all{.still{display:inline}.moving{display:none}}</style>
+    <g class="moving">
+<g id="pirate-user">
+<g transform="translate(0 72)">
+
+<g transform="translate(203 0) scale(1)">
+<circle cx="0" cy="0" r="21" fill="#151622" />
+<circle cx="0" cy="0" r="19.3" fill="url(#sunset)" />
+<g clip-path="url(#portrait)">
+<g transform="translate(0 2.6) scale(1.22)">
+<path d="M-6.7 7.8L9.8 5.8L9.8 12.5L-6.7 14.5Z" fill="#c73b40" stroke="#c73b40" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-10.6 5.2L-6.7 7.8L-6.7 14.5L-10.6 11.9Z" fill="#7e2b3b" stroke="#7e2b3b" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-6.7 7.8L-10.6 5.2L5.9 3.3L9.8 5.8Z" fill="#db8083" stroke="#db8083" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-6.7 -1.9L8.9 -3.7L8.9 8.8L-6.7 10.6Z" fill="#742f3e" stroke="#742f3e" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-10.6 -4.4L-6.7 -1.9L-6.7 10.6L-10.6 8.1Z" fill="#4c233a" stroke="#4c233a" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-6.7 -1.9L-10.6 -4.4L5 -6.2L8.9 -3.7Z" fill="#a57882" stroke="#a57882" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-4.1 -0.6L9.7 -2.2L9.7 8.4L-4.1 10Z" fill="#ffab68" stroke="#ffab68" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-8 -3.1L-4.1 -0.6L-4.1 10L-8 7.4Z" fill="#9f6e53" stroke="#9f6e53" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-4.1 -0.6L-8 -3.1L5.8 -4.8L9.7 -2.2Z" fill="#ffc89d" stroke="#ffc89d" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-3.2 7.9L8.8 6.5L8.8 10.4L-3.2 11.8Z" fill="#803534" stroke="#803534" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-6.3 5.9L-3.2 7.9L-3.2 11.8L-6.3 9.8Z" fill="#532734" stroke="#532734" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-3.2 7.9L-6.3 5.9L5.7 4.5L8.8 6.5Z" fill="#ac7c7b" stroke="#ac7c7b" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-4.9 1.5L-3 1.3L-3 6.1L-4.9 6.3Z" fill="#ad413b" stroke="#ad413b" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-5.6 1L-4.9 1.5L-4.9 6.3L-5.6 5.8Z" fill="#6e2e38" stroke="#6e2e38" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-4.9 1.5L-5.6 1L-3.8 0.8L-3 1.3Z" fill="#ca8480" stroke="#ca8480" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-2.1 0.3L3.5 -0.4L3.5 5.4L-2.1 6Z" fill="#201e35" stroke="#201e35" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-2.5 0L-2.1 0.3L-2.1 6L-2.5 5.8Z" fill="#1a1935" stroke="#1a1935" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-2.1 0.3L-2.5 0L3.1 -0.6L3.5 -0.4Z" fill="#6e6d7c" stroke="#6e6d7c" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M6.2 0.3L8.1 0L8.1 3.4L6.2 3.6Z" fill="#241d30" stroke="#241d30" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M5.8 0L6.2 0.3L6.2 3.6L5.8 3.4Z" fill="#1c1932" stroke="#1c1932" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M6.2 0.3L5.8 0L7.7 -0.2L8.1 0Z" fill="#716c78" stroke="#716c78" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M2.6 7.5L7.2 6.9L7.2 8.6L2.6 9.1Z" fill="#fff6da" stroke="#fff6da" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M2.2 7.2L2.6 7.5L2.6 9.1L2.2 8.8Z" fill="#9f9b98" stroke="#9f9b98" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M2.6 7.5L2.2 7.2L6.8 6.7L7.2 6.9Z" fill="#fff9e7" stroke="#fff9e7" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-5.9 -2.3L10.6 -4.3L10.6 -0.9L-5.9 1Z" fill="#f44636" stroke="#f44636" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-10.2 -5.1L-5.9 -2.3L-5.9 1L-10.2 -1.7Z" fill="#993135" stroke="#993135" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-5.9 -2.3L-10.2 -5.1L6.3 -7L10.6 -4.3Z" fill="#f8877c" stroke="#f8877c" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-6.3 -9.3L10.2 -11.2L10.2 -4.5L-6.3 -2.6Z" fill="#564389" stroke="#564389" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-10.2 -11.8L-6.3 -9.3L-6.3 -2.6L-10.2 -5.1Z" fill="#3a2f67" stroke="#3a2f67" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-6.3 -9.3L-10.2 -11.8L6.3 -13.8L10.2 -11.2Z" fill="#9185b2" stroke="#9185b2" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-8.3 -4.6L13.8 -7.2L13.8 -3.4L-8.3 -0.8Z" fill="#3f355f" stroke="#3f355f" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-13.4 -7.9L-8.3 -4.6L-8.3 -0.8L-13.4 -4.1Z" fill="#2c274e" stroke="#2c274e" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-8.3 -4.6L-13.4 -7.9L8.7 -10.5L13.8 -7.2Z" fill="#827c97" stroke="#827c97" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-8.3 -5.6L13.8 -8.2L13.8 -6.8L-8.3 -4.2Z" fill="#ffc654" stroke="#ffc654" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-13.4 -8.9L-8.3 -5.6L-8.3 -4.2L-13.4 -7.5Z" fill="#9f7e47" stroke="#9f7e47" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-8.3 -5.6L-13.4 -8.9L8.7 -11.5L13.8 -8.2Z" fill="#ffda90" stroke="#ffda90" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-2.6 -9.9L8.5 -11.2L8.5 -3.5L-2.6 -2.3Z" fill="#493868" stroke="#493868" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-3.8 -10.7L-2.6 -9.9L-2.6 -2.3L-3.8 -3Z" fill="#322953" stroke="#322953" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-2.6 -9.9L-3.8 -10.7L7.3 -12L8.5 -11.2Z" fill="#897e9d" stroke="#897e9d" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<g transform="translate(2 -11) scale(1)">
+<path d="M-3-1H3V3H1.8V4.5H-1.8V3H-3Z" fill="#fff8e3" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="-2.2" y="0.3" width="1.6" height="1.6" rx="0" fill="#1c1c46" />
+<rect x="0.6" y="0.3" width="1.6" height="1.6" rx="0" fill="#1c1c46" /></g></g></g>
+<circle cx="14" cy="14" r="5.1" fill="#57e69e" stroke="#202128" stroke-width="2"/></g>
+<text x="232" y="6.5" fill="#f6f7ff" font-size="18.5" font-weight="650" >All-00k</text></g></g>
+<g id="who-joined-bot">
+<g transform="translate(0 72)">
+
+<g transform="translate(340 0) scale(1)">
+<circle cx="0" cy="0" r="18.5" fill="url(#blurple)" />
+<path d="M0 -8L0 -13" fill="none" stroke="#f6f7ff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="0" cy="-13" r="2.1" fill="#57e69e" />
+<rect x="-14" y="-3" width="28" height="9" rx="3" fill="#babfff" />
+<rect x="-11.5" y="-8" width="23" height="19" rx="5" fill="#f6f7ff" />
+<rect x="-9" y="-5" width="18" height="12" rx="4" fill="#292553" />
+<g transform="translate(0 1) scale(1)">
+<g>
+
+<rect x="-5" y="-2.6" width="3.4" height="5.2" rx="1.5" fill="#57e69e" />
+<rect x="1.6" y="-2.6" width="3.4" height="5.2" rx="1.5" fill="#57e69e" /></g></g></g>
+<text x="370" y="6.5" fill="#f6f7ff" font-size="18" font-weight="650" >who_joined</text>
+<rect x="474" y="-10" width="43" height="20" rx="5" fill="#5865f2" />
+<text x="495.5" y="4.6" fill="white" font-size="13" font-weight="750" text-anchor="middle">BOT</text>
+<g id="speaking">
+
+<circle cx="340" cy="0" r="21" fill="none" stroke="#57e69e" stroke-width="2.75"/>
+<g transform="translate(534 0) scale(1)">
+<g>
+
+<rect x="-1.8" y="-8" width="3.6" height="16" rx="1.8" fill="#57e69e" /></g></g>
+<g transform="translate(540 0) scale(1)">
+<g>
+
+<rect x="-1.8" y="-12" width="3.6" height="24" rx="1.8" fill="#57e69e" /></g></g>
+<g transform="translate(546 0) scale(1)">
+<g>
+
+<rect x="-1.8" y="-12" width="3.6" height="24" rx="1.8" fill="#57e69e" /></g></g>
+<g transform="translate(552 0) scale(1)">
+<g>
+
+<rect x="-1.8" y="-8" width="3.6" height="16" rx="1.8" fill="#57e69e" /></g></g></g></g></g></g>
+    <g class="still">
+<g transform="translate(0 72) scale(1)">
+<g transform="translate(203 0) scale(1)">
+<circle cx="0" cy="0" r="21" fill="#151622" />
+<circle cx="0" cy="0" r="19.3" fill="url(#sunset)" />
+<g clip-path="url(#portrait)">
+<g transform="translate(0 2.6) scale(1.22)">
+<path d="M-6.7 7.8L9.8 5.8L9.8 12.5L-6.7 14.5Z" fill="#c73b40" stroke="#c73b40" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-10.6 5.2L-6.7 7.8L-6.7 14.5L-10.6 11.9Z" fill="#7e2b3b" stroke="#7e2b3b" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-6.7 7.8L-10.6 5.2L5.9 3.3L9.8 5.8Z" fill="#db8083" stroke="#db8083" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-6.7 -1.9L8.9 -3.7L8.9 8.8L-6.7 10.6Z" fill="#742f3e" stroke="#742f3e" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-10.6 -4.4L-6.7 -1.9L-6.7 10.6L-10.6 8.1Z" fill="#4c233a" stroke="#4c233a" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-6.7 -1.9L-10.6 -4.4L5 -6.2L8.9 -3.7Z" fill="#a57882" stroke="#a57882" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-4.1 -0.6L9.7 -2.2L9.7 8.4L-4.1 10Z" fill="#ffab68" stroke="#ffab68" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-8 -3.1L-4.1 -0.6L-4.1 10L-8 7.4Z" fill="#9f6e53" stroke="#9f6e53" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-4.1 -0.6L-8 -3.1L5.8 -4.8L9.7 -2.2Z" fill="#ffc89d" stroke="#ffc89d" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-3.2 7.9L8.8 6.5L8.8 10.4L-3.2 11.8Z" fill="#803534" stroke="#803534" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-6.3 5.9L-3.2 7.9L-3.2 11.8L-6.3 9.8Z" fill="#532734" stroke="#532734" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-3.2 7.9L-6.3 5.9L5.7 4.5L8.8 6.5Z" fill="#ac7c7b" stroke="#ac7c7b" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-4.9 1.5L-3 1.3L-3 6.1L-4.9 6.3Z" fill="#ad413b" stroke="#ad413b" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-5.6 1L-4.9 1.5L-4.9 6.3L-5.6 5.8Z" fill="#6e2e38" stroke="#6e2e38" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-4.9 1.5L-5.6 1L-3.8 0.8L-3 1.3Z" fill="#ca8480" stroke="#ca8480" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-2.1 0.3L3.5 -0.4L3.5 5.4L-2.1 6Z" fill="#201e35" stroke="#201e35" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-2.5 0L-2.1 0.3L-2.1 6L-2.5 5.8Z" fill="#1a1935" stroke="#1a1935" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-2.1 0.3L-2.5 0L3.1 -0.6L3.5 -0.4Z" fill="#6e6d7c" stroke="#6e6d7c" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M6.2 0.3L8.1 0L8.1 3.4L6.2 3.6Z" fill="#241d30" stroke="#241d30" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M5.8 0L6.2 0.3L6.2 3.6L5.8 3.4Z" fill="#1c1932" stroke="#1c1932" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M6.2 0.3L5.8 0L7.7 -0.2L8.1 0Z" fill="#716c78" stroke="#716c78" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M2.6 7.5L7.2 6.9L7.2 8.6L2.6 9.1Z" fill="#fff6da" stroke="#fff6da" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M2.2 7.2L2.6 7.5L2.6 9.1L2.2 8.8Z" fill="#9f9b98" stroke="#9f9b98" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M2.6 7.5L2.2 7.2L6.8 6.7L7.2 6.9Z" fill="#fff9e7" stroke="#fff9e7" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-5.9 -2.3L10.6 -4.3L10.6 -0.9L-5.9 1Z" fill="#f44636" stroke="#f44636" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-10.2 -5.1L-5.9 -2.3L-5.9 1L-10.2 -1.7Z" fill="#993135" stroke="#993135" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-5.9 -2.3L-10.2 -5.1L6.3 -7L10.6 -4.3Z" fill="#f8877c" stroke="#f8877c" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-6.3 -9.3L10.2 -11.2L10.2 -4.5L-6.3 -2.6Z" fill="#564389" stroke="#564389" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-10.2 -11.8L-6.3 -9.3L-6.3 -2.6L-10.2 -5.1Z" fill="#3a2f67" stroke="#3a2f67" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-6.3 -9.3L-10.2 -11.8L6.3 -13.8L10.2 -11.2Z" fill="#9185b2" stroke="#9185b2" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-8.3 -4.6L13.8 -7.2L13.8 -3.4L-8.3 -0.8Z" fill="#3f355f" stroke="#3f355f" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-13.4 -7.9L-8.3 -4.6L-8.3 -0.8L-13.4 -4.1Z" fill="#2c274e" stroke="#2c274e" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-8.3 -4.6L-13.4 -7.9L8.7 -10.5L13.8 -7.2Z" fill="#827c97" stroke="#827c97" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-8.3 -5.6L13.8 -8.2L13.8 -6.8L-8.3 -4.2Z" fill="#ffc654" stroke="#ffc654" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-13.4 -8.9L-8.3 -5.6L-8.3 -4.2L-13.4 -7.5Z" fill="#9f7e47" stroke="#9f7e47" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-8.3 -5.6L-13.4 -8.9L8.7 -11.5L13.8 -8.2Z" fill="#ffda90" stroke="#ffda90" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-2.6 -9.9L8.5 -11.2L8.5 -3.5L-2.6 -2.3Z" fill="#493868" stroke="#493868" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-3.8 -10.7L-2.6 -9.9L-2.6 -2.3L-3.8 -3Z" fill="#322953" stroke="#322953" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-2.6 -9.9L-3.8 -10.7L7.3 -12L8.5 -11.2Z" fill="#897e9d" stroke="#897e9d" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
+<g transform="translate(2 -11) scale(1)">
+<path d="M-3-1H3V3H1.8V4.5H-1.8V3H-3Z" fill="#fff8e3" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="-2.2" y="0.3" width="1.6" height="1.6" rx="0" fill="#1c1c46" />
+<rect x="0.6" y="0.3" width="1.6" height="1.6" rx="0" fill="#1c1c46" /></g></g></g>
+<circle cx="14" cy="14" r="5.1" fill="#57e69e" stroke="#202128" stroke-width="2"/></g>
+<text x="232" y="6.5" fill="#f6f7ff" font-size="18.5" font-weight="650" >All-00k</text>
+<g transform="translate(340 0) scale(1)">
+<circle cx="0" cy="0" r="18.5" fill="url(#blurple)" />
+<path d="M0 -8L0 -13" fill="none" stroke="#f6f7ff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="0" cy="-13" r="2.1" fill="#57e69e" />
+<rect x="-14" y="-3" width="28" height="9" rx="3" fill="#babfff" />
+<rect x="-11.5" y="-8" width="23" height="19" rx="5" fill="#f6f7ff" />
+<rect x="-9" y="-5" width="18" height="12" rx="4" fill="#292553" />
+<g transform="translate(0 1) scale(1)">
+<g>
+<rect x="-5" y="-2.6" width="3.4" height="5.2" rx="1.5" fill="#57e69e" />
+<rect x="1.6" y="-2.6" width="3.4" height="5.2" rx="1.5" fill="#57e69e" /></g></g></g>
+<text x="370" y="6.5" fill="#f6f7ff" font-size="18" font-weight="650" >who_joined</text>
+<rect x="474" y="-10" width="43" height="20" rx="5" fill="#5865f2" />
+<text x="495.5" y="4.6" fill="white" font-size="13" font-weight="750" text-anchor="middle">BOT</text></g></g>
+</g>
+</svg>

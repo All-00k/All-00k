@@ -1,6 +1,7 @@
 preview/
-node_modules/
+/target/
 .env
 .env.*
 .DS_Store
 Thumbs.db
+/.agents/skills/

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="172" height="50" viewBox="0 0 172 50" role="img" aria-label="Links">
+<title>Links</title>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.heading{letter-spacing:-.65px}
+.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+.still-player,.current{display:none}
+@media(prefers-reduced-motion:no-preference){
+@keyframes breathe{to{transform:translateY(.65px)}}
+@keyframes ready{0%,68%,100%{transform:rotate(-1deg)}82%{transform:rotate(-23deg)}}
+.breathe{animation:breathe 1.85s ease-in-out infinite alternate}
+.wrist{transform-origin:1px 2px;animation:ready 6.6s ease-in-out infinite}
+@keyframes float{to{transform:translateY(-5px)}}
+@keyframes twinkle{from{opacity:.26}to{opacity:.92}}
+@keyframes charge{0%{stroke-dashoffset:20}28%,100%{stroke-dashoffset:-104}}
+.current{display:inline;stroke:#48e6d3;stroke-width:3.6;stroke-dasharray:16 120;stroke-dashoffset:20;animation:charge 5s linear infinite;filter:drop-shadow(0 0 3px #37cebc)}
+.idle{animation:float 2.4s ease-in-out infinite alternate}
+.glint{animation:twinkle 2.8s ease-in-out infinite alternate}
+}
+@media(prefers-reduced-motion:reduce){.motion{display:none}.still-player{display:inline}}
+</style>
+<rect x="1" y="1" width="170" height="48" rx="12" fill="#111821" stroke="#303e4d" stroke-width="2"/><g transform="translate(53 25) scale(.85)"><g stroke="#e7ae51" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M-3-4 3-10A6 6 0 0 1 11-2L5 4M3 4-3 10A6 6 0 0 1-11 2L-5-4M-5 5 5-5"/></g></g><text class="mono" x="73" y="32" font-size="19.0" font-weight="500" text-anchor="start" fill="#e6edf3">Links</text>
+</svg>

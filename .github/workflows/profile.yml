@@ -8,7 +8,13 @@ on:
     branches: [main]
     paths:
       - profile.json
-      - scripts/**
+      - src/**
+      - art/**
+      - engine/**
+      - assets/arena-player.png
+      - Cargo.toml
+      - Cargo.lock
+      - build.rs
       - .github/workflows/profile.yml
 
 permissions:
@@ -24,15 +30,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: node scripts/build.mjs
-      - run: node --test scripts/check.test.mjs
+      - uses: actions/checkout@v6
+      - run: cargo test --locked
+      - run: cargo run --locked
       - name: Save changed images and public data
         run: |
-          git add -- README.md assets
+          git add -- README.md index.html assets
           if git diff --cached --quiet; then
             echo "No changes to publish."
             exit 0

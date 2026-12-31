@@ -1,0 +1,270 @@
+use super::{
+    data::{self, Data, Profile},
+    engine, publish, render,
+};
+use std::path::Path;
+
+fn fixture() -> (Profile, Data) {
+    let p = data::profile().unwrap();
+    let data = data::load(Path::new(env!("CARGO_MANIFEST_DIR")), &p, true).unwrap();
+    (p, data)
+}
+
+#[test]
+fn original_card_clocks_and_sprite_loops() {
+    let (p, _) = fixture();
+    // Animation counts and principal clocks from the original five scenes.
+    for (id, count, period) in [
+        ("arena", 70, "10.8s"),
+        ("air", 23, "10.112s"),
+        ("voice", 11, "10.8s"),
+        ("jump", 42, "11.66s"),
+        ("form", 39, "12s"),
+    ] {
+        let project = p.projects.iter().find(|p| p.id == id).unwrap();
+        for wide in [true, false] {
+            let img = render::project(project, wide, 1).unwrap();
+            let doc = roxmltree::Document::parse(&img.svg).unwrap();
+            let tracks: Vec<_> = doc
+                .descendants()
+                .filter(|n| matches!(n.tag_name().name(), "animate" | "animateTransform"))
+                .collect();
+            assert_eq!(tracks.len(), count, "{id}");
+            assert!(tracks.iter().any(|n| n.attribute("dur") == Some(period)));
+            let pirate = doc
+                .descendants()
+                .find(|n| n.attribute("data-actor") == Some("pirate"));
+            if matches!(id, "air" | "form" | "jump") {
+                let motion = pirate
+                    .unwrap()
+                    .descendants()
+                    .find(|n| n.attribute("type") == Some("translate"))
+                    .unwrap();
+                let values = motion
+                    .attribute("values")
+                    .unwrap()
+                    .split(';')
+                    .collect::<Vec<_>>();
+                assert_eq!(values.first(), values.last());
+                assert_eq!(motion.attribute("dur"), Some(period));
+                assert!(img.svg.contains("#pose-stand"));
+            }
+        }
+    }
+}
+#[test]
+fn jaff_jump_has_original_height_and_landings() {
+    let path = engine::player("form").unwrap();
+    let doc = roxmltree::Document::parse(&path).unwrap();
+    let values = doc
+        .descendants()
+        .find(|n| n.attribute("type") == Some("translate"))
+        .unwrap()
+        .attribute("values")
+        .unwrap();
+    assert_eq!(values.split(';').filter(|v| *v == "59 114").count(), 2);
+    assert!(values.starts_with("59 175;") && values.ends_with(";59 175"));
+    assert!(engine::player("unknown").is_err());
+}
+
+#[test]
+fn preview_is_standalone_and_readme_links_only_public_projects() {
+    let (p, data) = fixture();
+    let page = publish::generate(&p, &data).unwrap();
+    assert!(!page.readme.contains("Tools I use"));
+    for proj in &p.projects {
+        let visible = data.repositories.names.contains(&proj.repo);
+        assert_eq!(
+            page.readme
+                .contains(&format!("https://github.com/{}/{}\"", p.github, proj.repo)),
+            visible
+        );
+        assert_eq!(page.images.contains_key(&proj.id), visible);
+    }
+    for (key, url) in &p.links {
+        if key != "demo" || page.images.contains_key("arena") {
+            assert!(page.readme.contains(&render::esc(url)));
+        }
+    }
+    for key in ["delhi", "characters", "contributions", "recent"] {
+        assert!(page
+            .readme
+            .contains(&format!("srcset=\"assets/{key}-narrow.svg\"")));
+        assert!(page.readme.contains(&format!("src=\"assets/{key}.svg\"")));
+    }
+    assert!(!page.preview.contains("src=\"assets/"));
+    assert!(!page.preview.contains("srcset=\"assets/"));
+    assert!(!page.preview.contains("<script"));
+    assert_eq!(
+        page.preview.matches("data:image/svg+xml;base64,").count(),
+        page.site.matches("assets/").count()
+    );
+    assert!(!page.preview.contains("@font-face"));
+    assert!(!page.site.contains("{{"));
+    assert!(page.site.contains(&render::wordmark(&p.name).unwrap()));
+    assert!(page.images["delhi"]
+        .svg
+        .contains(&render::wordmark(&p.name).unwrap()));
+    let shown: Vec<_> = p
+        .projects
+        .iter()
+        .filter(|p| data.repositories.names.contains(&p.repo))
+        .collect();
+    let pairs = &shown[shown.len() % 2..];
+    for (key, image) in &page.images {
+        let path = format!("assets/{key}.svg");
+        let web = !key.starts_with("nav-")
+            && !matches!(
+                key.trim_end_matches("-still").trim_end_matches("-narrow"),
+                "delhi" | "characters" | "activity" | "projects"
+            );
+        assert_eq!(page.site.contains(&path), web, "Site asset {key}");
+        assert_eq!(
+            page.readme.contains(&path),
+            !key.starts_with("skyline")
+                && !pairs
+                    .iter()
+                    .any(|item| item.id == key.trim_end_matches("-still")),
+            "GitHub asset {key}"
+        );
+        if web {
+            assert!(page.site.contains(&render::esc(&image.alt)) || key.starts_with("skyline"));
+        }
+    }
+}
+#[test]
+fn circuit_type_is_scalable_and_has_a_readable_fallback() {
+    let type_svg = render::wordmark("Alok Singh Yadav").unwrap();
+    assert_eq!(type_svg.matches("marker-start=").count(), 14);
+    assert_eq!(type_svg.matches("class=\"current\"").count(), 14);
+    assert!(engine::circuit("ABCDEFGHIJKLMNOPQRSTUVWXYZ").is_ok());
+    assert!(render::wordmark("D’Angelo & Zoë")
+        .unwrap()
+        .contains("&amp;"));
+}
+
+#[test]
+fn pause_and_reduced_motion_use_matching_frames() {
+    let (p, data) = fixture();
+    let page = publish::generate(&p, &data).unwrap();
+    assert!(page.site.contains(r#"id="freeze""#));
+    assert!(page.site.contains("body:has(#freeze:checked) .fixed"));
+    assert!(page
+        .readme
+        .contains("(prefers-reduced-motion: reduce) and (max-width: 700px)"));
+    for (key, image) in &page.images {
+        if let Some(base) = key.strip_suffix("-still") {
+            let original = &page.images[base];
+            assert_eq!(image.alt, original.alt);
+            assert_eq!(
+                (image.width, image.height),
+                (original.width, original.height)
+            );
+            assert!(!image.svg.contains("<animate"), "{key}");
+            assert!(!image.svg.contains("prefers-reduced-motion"), "{key}");
+            assert!(image.svg.contains("@media all{.motion{display:none}"));
+        } else if image.svg.contains("<animate") || key.starts_with("player-") {
+            assert!(page.images.contains_key(&format!("{key}-still")), "{key}");
+        }
+    }
+}
+
+#[test]
+fn unavailable_sources_and_empty_calendar() {
+    let (p, mut data) = fixture();
+    data.repositories = Default::default();
+    data.leetcode = None;
+    data.gfg = None;
+    data.hackerrank = None;
+    for (_, v) in &mut data.calendar {
+        *v = 0;
+    }
+    let page = publish::generate(&p, &data).unwrap();
+    assert!(!page.readme.contains("#gameplay"));
+    assert!(!page.site.contains("#gameplay\""));
+    assert!(!page.readme.contains(&p.links["demo"]));
+    assert!(page
+        .readme
+        .contains("0 commits on my public repositories over 0 active days"));
+    for (id, _, _, _) in render::CAST {
+        assert!(page.images[&format!("player-{id}")]
+            .svg
+            .contains("View profile"));
+    }
+    data.calendar.swap(0, 1);
+    assert!(data.check(&p.github).is_err());
+    assert!(engine::city(&[], 0).is_err());
+}
+#[test]
+fn public_levels_get_wide_and_compact_versions() {
+    let (p, mut data) = fixture();
+    let proj = &p.projects[1];
+    data.repositories.names = vec![proj.repo.clone()];
+    data.repositories.total = 1;
+    data.repositories.latest.clear();
+    let page = publish::generate(&p, &data).unwrap();
+    assert!(page.images[&proj.id]
+        .svg
+        .contains("viewBox=\"0 0 1200 646\""));
+    assert!(page.images[&format!("{}-narrow", proj.id)]
+        .svg
+        .contains("viewBox=\"0 0 608 444\""));
+    assert!(!page.images.contains_key("link-demo"));
+}
+#[test]
+fn type_fits_longer_text_and_escapes_markup() {
+    let (mut p, _) = fixture();
+    let proj = &mut p.projects[0];
+    let size = |img: render::Image| {
+        let doc = roxmltree::Document::parse(&img.svg).unwrap();
+        doc.descendants()
+            .find(|n| n.attribute("class") == Some("heading"))
+            .unwrap()
+            .attribute("font-size")
+            .unwrap()
+            .parse::<f64>()
+            .unwrap()
+    };
+    let short = size(render::project(proj, false, 1).unwrap());
+    proj.name = "Longer project title with <symbols> & quotes".into();
+    let img = render::project(proj, false, 1).unwrap();
+    assert!(img.svg.contains("&lt;symbols&gt; &amp;"));
+    assert!(size(img) < short);
+    p.name = "Zoë Zhang".into();
+    assert!(render::hero(&p, true).unwrap().svg.contains(">Zoë</text>"));
+}
+
+#[test]
+fn start_menu_and_character_navigation() {
+    let (p, data) = fixture();
+    let page = publish::generate(&p, &data).unwrap();
+    for target in ["menu", "characters", "stats", "links"] {
+        assert!(page.readme.contains(&format!("name=\"{target}\"")));
+        assert!(page.readme.contains(&format!("href=\"#{target}\"")));
+        assert!(page.preview.contains(&format!("id=\"{target}\"")));
+    }
+    for (id, name, role, _) in render::CAST {
+        let key = format!("player-{id}");
+        assert!(page.images[&key].alt.contains(role));
+        assert!(page.images[&format!("{key}-narrow")].alt.contains(name));
+        assert!(page.preview.contains(&format!("Choose {role} for {name}")));
+        assert!(page.site.contains(&format!("body:has(#{id}:checked)")));
+    }
+    assert_eq!(page.site.matches("type=\"radio\"").count(), 3);
+    assert_eq!(page.site.matches(" checked>").count(), 1);
+    assert!(page.site.contains("animation-timeline:scroll(root block)"));
+    assert!(page.site.contains("prefers-reduced-motion:no-preference"));
+    assert!(!page.readme.contains("<script"));
+    assert!(!page.readme.contains("<style"));
+    for (i, proj) in p
+        .projects
+        .iter()
+        .filter(|p| data.repositories.names.contains(&p.repo))
+        .enumerate()
+    {
+        assert!(page.images[&proj.id]
+            .alt
+            .starts_with(&format!("Level {:02}", i + 1)));
+        assert!(page.images.contains_key(&format!("{}-narrow", proj.id)));
+    }
+}

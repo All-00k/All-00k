@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="308" viewBox="0 0 384 308" role="img" aria-label="GeeksforGeeks — Ranger. 22 solved. Score 49">
+<title>GeeksforGeeks — Ranger. 22 solved. Score 49</title>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.heading{letter-spacing:-.65px}
+.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+.still-player,.current{display:none}
+@media(prefers-reduced-motion:no-preference){
+@keyframes breathe{to{transform:translateY(.65px)}}
+@keyframes ready{0%,68%,100%{transform:rotate(-1deg)}82%{transform:rotate(-23deg)}}
+.breathe{animation:breathe 1.85s ease-in-out infinite alternate}
+.wrist{transform-origin:1px 2px;animation:ready 6.6s ease-in-out infinite}
+@keyframes float{to{transform:translateY(-5px)}}
+@keyframes twinkle{from{opacity:.26}to{opacity:.92}}
+@keyframes charge{0%{stroke-dashoffset:20}28%,100%{stroke-dashoffset:-104}}
+.current{display:inline;stroke:#48e6d3;stroke-width:3.6;stroke-dasharray:16 120;stroke-dashoffset:20;animation:charge 5s linear infinite;filter:drop-shadow(0 0 3px #37cebc)}
+.idle{animation:float 2.4s ease-in-out infinite alternate}
+.glint{animation:twinkle 2.8s ease-in-out infinite alternate}
+}
+@media(prefers-reduced-motion:reduce){.motion{display:none}.still-player{display:inline}}
+</style>
+<rect x="1" y="1" width="382" height="306" rx="18" fill="#111821" stroke="#2b3745" stroke-width="2"/><path d="M1 23V48" stroke="#48d8c4" stroke-width="3" stroke-linecap="round"/>
+<g transform="translate(275 149) scale(0.77)"><defs><radialGradient id="aura">
+<stop stop-color="#48d8c4" stop-opacity=".24"/><stop offset="1" stop-color="#48d8c4" stop-opacity="0"/></radialGradient></defs>
+<circle r="159" fill="url(#aura)"/>
+<g fill="none" stroke="#48d8c4" opacity=".3">
+<circle r="109" stroke-width="2" stroke-dasharray="3 10"/>
+<path d="M-86-47A98 98 0 0 1 76-62M89 41A98 98 0 0 1 20 96" stroke-width="3"/>
+</g>
+<g fill="#48d8c4"><circle cx="-86" cy="-47" r="4"/><circle cx="89" cy="41" r="4"/></g>
+<ellipse cy="91" rx="88" ry="16" fill="#0d141c" stroke="#48d8c4" stroke-width="2" stroke-opacity=".62"/>
+<ellipse cy="91" rx="61" ry="10" fill="#48d8c4" opacity=".15"/>
+<g class="idle"><g transform="translate(-100 -102) scale(5.6)" shape-rendering="crispEdges"><!-- Scarf tails and feathered arrows -->
+<path fill="#126361" d="M10 18H14V25H11V27H7V29H3V28H5V26H6V22H9Z"/>
+<path fill="#42d89b" d="M12 19H14V22H11V24H8V26H5V27H1V25H3V23H7V22H9V20H12Z"/>
+<path fill="#e39550" d="M4 11H6V14H8V17H10V20H12V23H10V21H8V18H6V15H4Z"/>
+<path fill="#ffdd81" d="M3 9H5V10H7V15H5V14H3ZM6 8H9V11H8V12H7V10H6Z"/>
+<!-- Tunic and boots -->
+<path fill="#312037" d="M10 20H23V29H24V31H26V33H18V28H16V31H15V33H8V30H10Z"/>
+<path fill="#ab6447" d="M11 28H15V31H9V30H11ZM19 28H23V30H25V31H19Z"/>
+<path fill="#18a77d" d="M10 19H22V25H23V28H19V27H16V28H10Z"/>
+<path fill="#ffdf83" d="M10 24H23V25H10ZM17 23H19V26H17Z"/>
+<path fill="#2c655a" d="M12 21H14V22H16V23H18V24H15V23H13V22H12ZM9 22H12V27H9Z"/>
+<path fill="#99563b" d="M8 24H12V27H8ZM22 23H26V26H22Z"/>
+<path fill="#ffbf7c" d="M8 24H11V26H8ZM24 22H27V25H24Z"/>
+<!-- Forest hood, leaf trim -->
+<path fill="#134353" d="M6 20V11H8V8H10V6H14V4H19V5H22V7H24V10H26V20H23V22H11V21H8V22H5Z"/>
+<path fill="#23bb84" d="M7 19V11H9V8H11V6H14V4H19V5H22V7H23V9H24V11H25V19H22V21H12V20H9V19Z"/>
+<path fill="#83f49f" d="M7 17V11H9V8H11V6H14V5H17V7H14V8H12V10H10V15H9V17ZM19 6H21V8H19Z"/>
+<path fill="#162036" d="M10 14H13V12H16V11H19V12H22V14H24V18H22V20H13V19H10Z"/>
+<path fill="#ccff91" d="M13 15H15V18H13ZM20 15H22V18H20Z"/>
+<path fill="#208a68" d="M10 18H13V19H22V18H24V20H22V21H19V23H14V21H10Z"/>
+<path fill="#78ec9e" d="M11 18H13V19H20V20H14V21H12V20H11Z"/>
+<path fill="#ffe178" d="M11 10H8V9H6V7H4V3H7V4H9V6H11V8H13V11H11Z"/>
+<path fill="#fd9147" d="M5 5H6V6H8V8H10V10H8V9H6V7H5Z"/>
+<!-- Bow -->
+<path fill="#fab453" d="M25 12H27V14H29V16H31V19H32V25H31V28H29V30H27V32H25V30H26V28H28V25H30V19H28V16H26V14H25Z"/>
+<path fill="#ffe79d" d="M30 19H32V24H30Z"/>
+<path fill="#edeeee" d="M25 14H26V22H25ZM25 25H26V30H25ZM23 21H35V22H23ZM33 20H35V23H33Z"/>
+</g></g></g><g transform="translate(36 36)"><path d="M-3-5A7 7 0 1 0-1 0H-9M3-5A7 7 0 1 1 1 0H9M-4 0H5" fill="none" stroke="#51dc93" stroke-width="3"/></g><text class="heading" x="63" y="45" font-size="26.0" font-weight="750" text-anchor="start" fill="#e6edf3">GeeksforGeeks</text><text class="heading" x="24" y="136" font-size="63.0" font-weight="750" text-anchor="start" fill="#e6edf3">22</text><text class="body" x="24" y="168" font-size="24.0" font-weight="400" text-anchor="start" fill="#b6c2cf">solved</text><text class="mono" x="24" y="219" font-size="20.0" font-weight="500" text-anchor="start" fill="#48d8c4">RANGER</text><path d="M24 248H360" stroke="#2b3745" stroke-width="1.5"/><text class="mono" x="24" y="283" font-size="21.0" font-weight="500" text-anchor="start" fill="#b6c2cf">Score 49</text>
+</svg>

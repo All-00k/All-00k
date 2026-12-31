@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="308" viewBox="0 0 384 308" role="img" aria-label="LeetCode — Knight. 108 solved. 55 easy · 48 med · 5 hard">
+<title>LeetCode — Knight. 108 solved. 55 easy · 48 med · 5 hard</title>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.heading{letter-spacing:-.65px}
+.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+.still-player,.current{display:none}
+@media(prefers-reduced-motion:no-preference){
+@keyframes breathe{to{transform:translateY(.65px)}}
+@keyframes ready{0%,68%,100%{transform:rotate(-1deg)}82%{transform:rotate(-23deg)}}
+.breathe{animation:breathe 1.85s ease-in-out infinite alternate}
+.wrist{transform-origin:1px 2px;animation:ready 6.6s ease-in-out infinite}
+@keyframes float{to{transform:translateY(-5px)}}
+@keyframes twinkle{from{opacity:.26}to{opacity:.92}}
+@keyframes charge{0%{stroke-dashoffset:20}28%,100%{stroke-dashoffset:-104}}
+.current{display:inline;stroke:#48e6d3;stroke-width:3.6;stroke-dasharray:16 120;stroke-dashoffset:20;animation:charge 5s linear infinite;filter:drop-shadow(0 0 3px #37cebc)}
+.idle{animation:float 2.4s ease-in-out infinite alternate}
+.glint{animation:twinkle 2.8s ease-in-out infinite alternate}
+}
+@media(prefers-reduced-motion:reduce){.motion{display:none}.still-player{display:inline}}
+</style>
+<rect x="1" y="1" width="382" height="306" rx="18" fill="#111821" stroke="#2b3745" stroke-width="2"/><path d="M1 23V48" stroke="#f1bb5f" stroke-width="3" stroke-linecap="round"/>
+<g transform="translate(275 149) scale(0.77)"><defs><radialGradient id="aura">
+<stop stop-color="#f1bb5f" stop-opacity=".24"/><stop offset="1" stop-color="#f1bb5f" stop-opacity="0"/></radialGradient></defs>
+<circle r="159" fill="url(#aura)"/>
+<g fill="none" stroke="#f1bb5f" opacity=".3">
+<circle r="109" stroke-width="2" stroke-dasharray="3 10"/>
+<path d="M-86-47A98 98 0 0 1 76-62M89 41A98 98 0 0 1 20 96" stroke-width="3"/>
+</g>
+<g fill="#f1bb5f"><circle cx="-86" cy="-47" r="4"/><circle cx="89" cy="41" r="4"/></g>
+<ellipse cy="91" rx="88" ry="16" fill="#0d141c" stroke="#f1bb5f" stroke-width="2" stroke-opacity=".62"/>
+<ellipse cy="91" rx="61" ry="10" fill="#f1bb5f" opacity=".15"/>
+<g class="idle"><g transform="translate(-100 -102) scale(5.6)" shape-rendering="crispEdges"><!-- Plume and cape -->
+<path fill="#8d2c50" d="M10 16H23V23H26V30H23V31H6V27H8V21H10Z"/>
+<path fill="#ef4359" d="M9 24H11V29H8V30H5V28H7V27H9ZM14 7V4H16V2H19V1H25V2H28V4H30V9H29V11H27V8H25V6H22V5H20V7Z"/>
+<path fill="#ff9d67" d="M16 4V2H19V1H25V2H21V3H18V4Z"/>
+<path fill="#b42c51" d="M21 4H25V5H27V6H28V10H27V8H25V6H22V5H21Z"/>
+<!-- Plated boots and breastplate -->
+<path fill="#19162c" d="M10 19H23V27H24V30H26V33H18V29H16V33H8V30H10Z"/>
+<path fill="#ad6f4a" d="M11 27H15V31H9V30H11ZM19 27H23V30H25V31H19Z"/>
+<path fill="#ffce63" d="M10 29H15V30H10ZM19 29H23V30H19Z"/>
+<path fill="#776484" d="M10 19H23V26H10Z"/>
+<path fill="#f9ad39" d="M12 19H22V24H20V25H14V24H12Z"/>
+<path fill="#fff0af" d="M13 20H18V21H15V23H13ZM10 26H23V27H10Z"/>
+<path fill="#f96646" d="M15 25H19V28H15Z"/>
+<!-- Hilt and blade -->
+<path fill="#7a85b1" d="M27 24V18H28V16H29V13H30V11H31V9H33V16H32V19H31V22H30V25Z"/>
+<path fill="#f3feff" d="M26 22V19H27V17H28V14H29V12H30V10H31V8H33V11H32V13H31V15H30V18H29V20H28V22Z"/>
+<path fill="#faab36" d="M24 19H26V21H29V22H32V24H27V26H25V29H23V25H24Z"/>
+<path fill="#ffec95" d="M24 19H26V21H24ZM29 22H32V23H29Z"/>
+<path fill="#ca763c" d="M21 22H25V23H27V27H21Z"/>
+<path fill="#ffdb80" d="M22 22H25V23H26V25H22Z"/>
+<!-- Visor -->
+<path fill="#975036" d="M8 18V10H10V8H13V6H21V8H24V10H26V21H23V23H11V21H8Z"/>
+<path fill="#ffc347" d="M8 18V10H10V8H13V6H21V8H24V10H25V20H22V22H11V20H8Z"/>
+<path fill="#ffec9a" d="M8 14V10H10V8H13V6H17V8H14V9H12V11H11V14ZM18 7H20V12H18Z"/>
+<path fill="#df7826" d="M21 8H24V10H25V13H23V11H21ZM8 14H25V16H8Z"/>
+<path fill="#261937" d="M10 15H24V19H22V21H13V20H10Z"/>
+<path fill="#ffe763" d="M13 16H15V19H13ZM20 16H22V19H20Z"/>
+<path fill="#fff" d="M13 16H14V17H13ZM20 16H21V17H20Z"/>
+<path fill="#fff0aa" d="M8 13H26V14H19V15H17V14H8ZM16 6V5H20V6Z"/>
+<path fill="#fa4a4d" d="M17 10H19V11H20V13H19V14H17V13H16V11H17Z"/>
+<!-- Kite shield -->
+<path fill="#a25b39" d="M3 22H5V21H8V20H10V21H13V22H15V28H13V30H11V32H7V30H5V28H3Z"/>
+<path fill="#ffd464" d="M3 21H6V20H8V19H10V20H12V21H14V27H12V29H10V31H8V30H6V28H4V27H3Z"/>
+<path fill="#cb374d" d="M5 22H8V21H10V22H13V26H11V28H10V29H8V28H7V27H5Z"/>
+<path fill="#ffffbc" d="M8 22H10V24H12V25H10V27H8V25H6V24H8Z"/>
+</g></g></g><g transform="translate(36 36)"><path d="M5 -13-9 1Q-13 5-8 10L-5 12Q0 16 6 10" fill="none" stroke="#ffb441" stroke-width="4"/><path d="M-2 3H11M-6-2Q0-9 7-3" fill="none" stroke="#f3f7ff" stroke-width="3"/></g><text class="heading" x="63" y="45" font-size="26.0" font-weight="750" text-anchor="start" fill="#e6edf3">LeetCode</text><text class="heading" x="24" y="136" font-size="63.0" font-weight="750" text-anchor="start" fill="#e6edf3">108</text><text class="body" x="24" y="168" font-size="24.0" font-weight="400" text-anchor="start" fill="#b6c2cf">solved</text><text class="mono" x="24" y="219" font-size="20.0" font-weight="500" text-anchor="start" fill="#f1bb5f">KNIGHT</text><path d="M24 248H360" stroke="#2b3745" stroke-width="1.5"/><circle cx="28" cy="277" r="4" fill="#48d8c4"/><text class="mono" x="40" y="283" font-size="18.0" font-weight="500" text-anchor="start" fill="#b6c2cf">Easy 55</text><circle cx="142" cy="277" r="4" fill="#f1bb5f"/><text class="mono" x="154" y="283" font-size="18.0" font-weight="500" text-anchor="start" fill="#b6c2cf">Med 48</text><circle cx="256" cy="277" r="4" fill="#f1867b"/><text class="mono" x="268" y="283" font-size="18.0" font-weight="500" text-anchor="start" fill="#b6c2cf">Hard 5</text>
+</svg>
