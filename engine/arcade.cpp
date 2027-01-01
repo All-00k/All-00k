@@ -143,6 +143,10 @@ extern "C" const char *arcade_crystal() noexcept {
 extern "C" const char *arcade_player(const char *id) noexcept {
     return render([&] { return arcade::choreography(id); });
 }
+extern "C" const char *arcade_forecast(const arcade::Point *stops, size_t count,
+                                      double interval, double tail) noexcept {
+    return render([&] { return arcade::forecast(stops, count, interval, tail); });
+}
 extern "C" const char *arcade_city(const uint32_t *counts, size_t n, unsigned offset) noexcept {
     return render([&] { return arcade::city(counts, n, offset); });
 }

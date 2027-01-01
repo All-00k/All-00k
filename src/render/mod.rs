@@ -1,3 +1,4 @@
+mod air;
 mod menu;
 mod stats;
 pub use menu::{character, hero, section, skyline, sprite, CAST};
@@ -218,7 +219,7 @@ pub fn avatar() -> String {
 fn scene(id: &str) -> Result<String> {
     let src = match id {
         "arena" => include_str!("../../art/arena.svg.in"),
-        "air" => include_str!("../../art/air.svg.in"),
+        "air" => return air::scene(),
         "voice" => include_str!("../../art/voice.svg.in"),
         "jump" => include_str!("../../art/jump.svg.in"),
         "form" => include_str!("../../art/form.svg.in"),
@@ -398,11 +399,16 @@ pub fn project(item: &Project, wide: bool, level: usize) -> Result<Image> {
         r##"<defs><clipPath id="window"><rect width="584" height="224" rx="10"/></clipPath></defs>
 <g transform="translate({pad} {top}) scale({scale:.5})" clip-path="url(#window)">{art}</g>"##
     );
+    let description = if item.id == "air" {
+        " A pirate jumps between five locations on a Delhi map. His phone shows a sample AQI forecast for each stop."
+    } else {
+        ""
+    };
     Ok(svg(
         w,
         h,
         &format!(
-            "Level {level:02} · {} — {} {}. Open repository.",
+            "Level {level:02} · {} — {} {}.{description} Open repository.",
             item.name,
             item.copy.join(" "),
             item.tools

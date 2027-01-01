@@ -9,6 +9,7 @@ pub struct Point(pub f64, pub f64);
 extern "C" {
     fn arcade_crystal() -> *const c_char;
     fn arcade_player(id: *const c_char) -> *const c_char;
+    fn arcade_forecast(stops: *const Point, len: usize, interval: f64, tail: f64) -> *const c_char;
     fn arcade_text(value: *const c_char) -> *const c_char;
     fn arcade_city(counts: *const u32, len: usize, offset: u32) -> *const c_char;
     fn arcade_islands(stops: *const Point, len: usize, narrow: i32) -> *const c_char;
@@ -25,6 +26,9 @@ unsafe fn copy(ptr: *const c_char) -> Result<String> {
 pub fn player(id: &str) -> Result<String> {
     let id = CString::new(id)?;
     unsafe { copy(arcade_player(id.as_ptr())) }
+}
+pub fn forecast(stops: &[Point], interval: f64, tail: f64) -> Result<String> {
+    unsafe { copy(arcade_forecast(stops.as_ptr(), stops.len(), interval, tail)) }
 }
 pub fn circuit(value: &str) -> Result<String> {
     let value = CString::new(value)?;

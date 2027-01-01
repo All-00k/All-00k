@@ -38,6 +38,7 @@ struct Step {
 
 using Route = vector<Step>;
 using Track = vector<std::pair<double, string>>;
+constexpr double landing_hold = .082;
 
 // Both halves of a jump share gravity, including jumps to a higher ledge.
 inline Point parabola(Point from, Point to, double height, double t) {
@@ -114,13 +115,13 @@ inline string player(Point start, const Route &route, double scale) {
         case jump: {
             pose("ready", .073);
             point(clock, p);
-            double flight = dt - .155;
+            double flight = dt - (.073 + landing_hold);
             for (int i = 1; i <= 24; i++)
                 point(clock + flight * i / 24, parabola(p, end, h, i / 24.));
             pose("rise", flight * .34);
             pose("float", flight * .32);
             pose("fall", flight * .34);
-            pose("land", .082);
+            pose("land", landing_hold);
             p = end;
             break;
         }
@@ -173,9 +174,26 @@ inline string patrol(const vector<Point> &stops, double scale, double height, do
     return player(stops.front(), route, scale);
 }
 
+// The map visits each stop once. Split the first stop's idle time over
+// the loop boundary so the last landing also gets a full forecast update.
+inline string forecast(const Point *stops, size_t count, double interval, double tail) {
+    constexpr double leap = .8 + landing_hold;
+    if (!stops || count < 2 || tail <= landing_hold || interval <= tail + leap)
+        throw std::invalid_argument("invalid forecast route");
+    Route route;
+    for (size_t i = 0; i < count; ++i) {
+        const Point next = stops[(i + 1) % count];
+        const double rest = interval - leap - (i == 0 ? tail - landing_hold : 0);
+        route.push_back({wait, rest});
+        // Leave enough headroom above the northern neighbourhoods.
+        const double height = std::min(48., std::min(stops[i].y, next.y) - 75.);
+        route.push_back({jump, leap, next, height});
+    }
+    route.push_back({wait, tail - landing_hold});
+    return player(stops[0], route, 2.05);
+}
+
 inline string choreography(const string &id) {
-    if (id == "air")
-        return patrol({{46, 191}, {177, 189}, {292, 173}, {409, 193}, {538, 177}}, 1.35, 19, 1.2);
     if (id == "form")
         return player({59, 175},
                       {{wait, 1.32},

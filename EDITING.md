@@ -34,6 +34,8 @@ The offline build reads `assets/activity.json`. Once the crates are cached, use 
 
 ## How the numbers work
 
+The [Stubble Alert scene](src/render/air.rs) uses illustrative AQI values for five locations. Each forecast has ten samples, eight hours apart. The phone and enlarged screen share a trend line. Edit the stops in route order. The C++ engine uses their coordinates and the same timing as the forecast changes.
+
 [The updater](src/data.rs) uses signed-out GitHub requests. Each listed repository is rechecked for ownership and public visibility. It skips forks and this profile repository. The city counts distinct commits credited to the account on those repositories’ default branches over 365 UTC days. Each tower represents an active day, with gold roofs marking the highest daily total. The four recent pushes use GitHub’s repository timestamps.
 
 The Knight shows LeetCode totals by difficulty. The Mage shows CodeChef problems solved and the current rating when available. The Ranger shows GeeksforGeeks problems solved and coding score. HackerRank remains a footer link. The updater retries temporary errors and keeps the previous snapshot for a failed source. If GitHub is unavailable, the build requires a valid saved calendar and repository list for the same account.

@@ -24,7 +24,7 @@
 
 <p align="center">
 <a href="https://github.com/All-00k/app"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 700px)" srcset="assets/arena-narrow-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/arena-still.svg"><source media="(max-width: 700px)" srcset="assets/arena-narrow.svg"><img src="assets/arena.svg" alt="Level 01 · CodeArena — Challenge a friend to a coding duel. LeetCode solves update the score. React Native · Express · Supabase. Open repository." width="46%"></picture></a>
-<a href="https://github.com/All-00k/stubble-alertt"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 700px)" srcset="assets/air-narrow-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/air-still.svg"><source media="(max-width: 700px)" srcset="assets/air-narrow.svg"><img src="assets/air.svg" alt="Level 02 · Stubble-Alert — A prototype that forecasts Delhi’s air quality across 25 zones for 72 hours. Python · Flask · Keras. Open repository." width="46%"></picture></a>
+<a href="https://github.com/All-00k/stubble-alertt"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 700px)" srcset="assets/air-narrow-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/air-still.svg"><source media="(max-width: 700px)" srcset="assets/air-narrow.svg"><img src="assets/air.svg" alt="Level 02 · Stubble-Alert — A prototype that forecasts Delhi’s air quality across 25 zones for 72 hours. Python · Flask · Keras. A pirate jumps between five locations on a Delhi map. His phone shows a sample AQI forecast for each stop. Open repository." width="46%"></picture></a>
 </p>
 
 <p align="center">

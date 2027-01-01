@@ -11,12 +11,12 @@ fn fixture() -> (Profile, Data) {
 }
 
 #[test]
-fn original_card_clocks_and_sprite_loops() {
+fn project_card_clocks_and_sprite_loops() {
     let (p, _) = fixture();
-    // Animation counts and principal clocks from the original five scenes.
+    // Animation counts and principal clocks for the five scenes.
     for (id, count, period) in [
         ("arena", 70, "10.8s"),
-        ("air", 23, "10.112s"),
+        ("air", 25, "12.5s"),
         ("voice", 11, "10.8s"),
         ("jump", 42, "11.66s"),
         ("form", 39, "12s"),
@@ -50,6 +50,72 @@ fn original_card_clocks_and_sprite_loops() {
                 assert!(img.svg.contains("#pose-stand"));
             }
         }
+    }
+}
+
+#[test]
+fn air_forecasts_switch_when_the_pirate_lands() {
+    let (p, _) = fixture();
+    let project = p.projects.iter().find(|p| p.id == "air").unwrap();
+    for wide in [true, false] {
+        let image = render::project(project, wide, 2).unwrap();
+        let doc = roxmltree::Document::parse(&image.svg).unwrap();
+        let motion = doc
+            .descendants()
+            .find(|n| n.attribute("type") == Some("translate"))
+            .unwrap();
+        let positions: Vec<_> = motion
+            .attribute("keyTimes")
+            .unwrap()
+            .split(';')
+            .map(|s| s.parse::<f64>().unwrap())
+            .zip(motion.attribute("values").unwrap().split(';'))
+            .collect();
+        let cards: Vec<_> = doc
+            .descendants()
+            .filter(|n| n.has_attribute("data-forecast"))
+            .collect();
+        assert_eq!(cards.len(), 5);
+        let mut switches = Vec::new();
+        for card in cards {
+            let name = card.attribute("data-forecast").unwrap();
+            let marker = doc
+                .descendants()
+                .find(|n| n.attribute("data-stop") == Some(name))
+                .unwrap();
+            let pulse = marker
+                .descendants()
+                .find(|n| n.has_tag_name("animate"))
+                .unwrap();
+            let show = card.children().find(|n| n.has_tag_name("animate")).unwrap();
+            for attr in ["values", "keyTimes", "dur"] {
+                assert_eq!(pulse.attribute(attr), show.attribute(attr));
+            }
+            assert_eq!(show.attribute("dur"), motion.attribute("dur"));
+            let times = show.attribute("keyTimes").unwrap().split(';');
+            let values = show.attribute("values").unwrap().split(';');
+            for (time, value) in times.zip(values) {
+                let time: f64 = time.parse().unwrap();
+                if value != "1" || time == 1. {
+                    continue;
+                }
+                let index = positions.iter().position(|(at, _)| *at == time).unwrap();
+                let position = positions[index].1;
+                assert_eq!(
+                    marker.attribute("transform").unwrap(),
+                    format!("translate({position})")
+                );
+                if index > 0 {
+                    assert_ne!(positions[index - 1].1, position);
+                    assert_eq!(positions[index + 1].1, position);
+                    switches.push(time);
+                }
+            }
+        }
+        switches.sort_by(f64::total_cmp);
+        assert_eq!(switches, [0.16, 0.36, 0.56, 0.76, 0.96]);
+        assert!(image.svg.contains(">Stubble Alert</text>"));
+        assert_eq!(image.svg.matches("href=\"#air-trend\"").count(), 2);
     }
 }
 #[test]
