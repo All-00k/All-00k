@@ -21,6 +21,8 @@ Use fine borders and rounded panels. Reserve the pixel art for characters, colle
 - Use Inter for headings, scores and descriptions. Use JetBrains Mono for technical details, class names and action buttons. Provide system fallbacks for SVG viewers.
 - Show LeetCode, CodeChef and GeeksforGeeks in that order. Keep the solved count prominent for each character. Show the CodeChef rating when available.
 - Keep both card sections in two equal columns. The README centers an unpaired card. The interactive page places the selection controls beside the ranger and centers the last odd project.
+- Align card content on an 8-point grid. The wide artwork uses a 416 px column and 24 px insets. Compact artwork uses a 176 px column and 16 px insets. Titles, copy and gameplay windows share the same left edge. The artwork scales with its column.
+- In the interactive view use 32 px gaps on desktop, 24 px on tablets and 16 px on phones. Leave 64, 48 and 40 px respectively between sections. In the README reserve 45% per card and use a 1.5 em gap to fit both cards without custom CSS.
 - Preserve the gameplay scene beneath each caption. At 700 px and below, move the level number above the title and break the stack between tool names.
 
 ## Motion and access

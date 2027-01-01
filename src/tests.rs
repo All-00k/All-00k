@@ -265,10 +265,10 @@ fn public_levels_get_wide_and_compact_versions() {
     let page = publish::generate(&p, &data).unwrap();
     assert!(page.images[&proj.id]
         .svg
-        .contains("viewBox=\"0 0 608 414\""));
+        .contains("viewBox=\"0 0 416 320\""));
     assert!(page.images[&format!("{}-narrow", proj.id)]
         .svg
-        .contains("viewBox=\"0 0 360 450\""));
+        .contains("viewBox=\"0 0 176 248\""));
     assert!(!page.images.contains_key("link-demo"));
 }
 #[test]
@@ -341,9 +341,11 @@ fn compact_cards_keep_odd_entries_and_match_in_both_outputs() {
         data.repositories.latest.clear();
         let page = publish::generate(&p, &data).unwrap();
         assert_eq!(
-            page.readme.matches(r#"width="46%""#).count(),
+            page.readme.matches(r#"width="45%""#).count(),
             count + render::CAST.len()
         );
+        assert_eq!(page.readme.matches("&emsp;&ensp;").count(), 1 + count / 2);
+        assert_eq!(page.readme.matches("<br><br>").count(), 1 + (count - 1) / 2);
         assert_eq!(page.site.matches("<article>").count(), count);
         assert!(!page.site.contains("featured"));
         for key in p.projects[..count]
@@ -357,6 +359,35 @@ fn compact_cards_keep_odd_entries_and_match_in_both_outputs() {
                 assert!(image.svg.contains("id=\"circuit\""));
                 assert!(image.svg.contains("class=\"pulse\""));
                 assert!(page.readme.contains(&format!("assets/{base}.svg")));
+            }
+        }
+    }
+}
+
+#[test]
+fn flashcards_share_columns_and_eight_point_baselines() {
+    let (p, data) = fixture();
+    for (narrow, width, inset) in [(false, 416, 24), (true, 176, 16)] {
+        let cards = (0..render::CAST.len()).map(|i| render::character(&data, i, narrow).unwrap());
+        let levels = p
+            .projects
+            .iter()
+            .enumerate()
+            .map(|(i, item)| render::project(item, !narrow, i + 1).unwrap());
+        for card in cards.chain(levels) {
+            assert_eq!(card.width, width);
+            assert_eq!(card.height % 8, 0);
+            let doc = roxmltree::Document::parse(&card.svg).unwrap();
+            for node in doc
+                .root_element()
+                .children()
+                .filter(|n| n.has_tag_name("text"))
+            {
+                let y: i32 = node.attribute("y").unwrap().parse().unwrap();
+                assert_eq!(y % 8, 0, "{}", card.alt);
+                if node.attribute("class") == Some("body") && node.text() != Some("solved") {
+                    assert_eq!(node.attribute("x").unwrap().parse::<i32>().unwrap(), inset);
+                }
             }
         }
     }

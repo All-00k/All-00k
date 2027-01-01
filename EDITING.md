@@ -30,7 +30,8 @@ The offline build reads `assets/activity.json`. Once the crates are cached, use 
 - [The HTML template](src/preview.html) controls the sticky navigation, radio buttons and scroll animations. The three player sprites in `art/` are shared between the cards and the progress track. Edit the template, then rebuild both HTML outputs.
 - The files in [art](art) are SVG fragments. The renderer inserts the animated pirate at `<!-- player -->` and embeds [the avatar](assets/arena-player.png) at `{{avatar}}`. Keep the avatar in place when regenerating the other assets.
 - [The movement code](engine/motion.hpp) sets the pirate’s route, facing, arc and pose clock. [The artwork](art/pirate.svg.in) contains the matching poses. The card timelines also control coins, crabs, the coding duel, the voice channels and form filling. When changing timing, check the associated effects and [regression tests](src/tests.rs) together.
-- [The C++ renderer](engine/arcade.cpp) draws the circuit lettering and isometric commit map. [The Rust publisher](src/publish.rs) numbers the public levels in profile order. Character and project cards appear in pairs at every width. The README centers each row with 46% per card. At 700 px and below captions reflow. Separate tools with ` · ` to keep each name together.
+- [The C++ renderer](engine/arcade.cpp) draws the circuit lettering and isometric commit map. [The Rust publisher](src/publish.rs) numbers the public levels in profile order. The README centers pairs of 45% cards with a 1.5 em gap and a blank line between rows. At 700 px and below captions reflow. Separate tools with ` · ` to keep each name together.
+- The character and gameplay SVGs share an 8-point grid in [the renderer](src/render/mod.rs). Adjust `card_column` to change the width and text inset for both. The interactive preview uses the same column widths and an 8 px spacing unit in [the HTML template](src/preview.html).
 
 ## How the numbers work
 

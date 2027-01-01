@@ -175,6 +175,16 @@ fn row(links: &[String]) -> String {
     format!("<p align=\"center\">\n{}\n</p>", links.join("\n"))
 }
 
+// README markup cannot rely on CSS grid. At GitHub's default text size
+// the inter-card space is 24px and an empty line gives the same row gap.
+fn card_grid(links: &[String]) -> String {
+    let rows = links
+        .chunks(2)
+        .map(|pair| pair.join("&emsp;&ensp;"))
+        .collect::<Vec<_>>();
+    format!("<p align=\"center\">\n{}\n</p>", rows.join("<br><br>\n"))
+}
+
 pub fn generate(p: &Profile, data: &Data) -> Result<Page> {
     data.check(&p.github)?;
     let mut page = Page::default();
@@ -240,7 +250,7 @@ pub fn generate(p: &Profile, data: &Data) -> Result<Page> {
     let mut players = String::new();
     let mut profiles = String::new();
     let mut selected = String::new();
-    let half = r#"width="46%""#;
+    let half = r#"width="45%""#;
     for (index, (id, name, class, _)) in render::CAST.iter().copied().enumerate() {
         let key = format!("player-{id}");
         page.animated(&key, |n| render::character(data, index, n))?;
@@ -262,7 +272,7 @@ pub fn generate(p: &Profile, data: &Data) -> Result<Page> {
             render::sprite(id)
         );
     }
-    blocks.extend(cards.chunks(2).map(row));
+    blocks.push(card_grid(&cards));
     let next = if public.is_empty() {
         "#stats"
     } else {
@@ -288,7 +298,7 @@ pub fn generate(p: &Profile, data: &Data) -> Result<Page> {
             let card = link(&url, page.web_picture(&item.id, false));
             site += &format!("<article>{card}</article>");
         }
-        blocks.extend(levels.chunks(2).map(row));
+        blocks.push(card_grid(&levels));
         site += "</section>";
     }
     let stats = page.picture("activity", full);

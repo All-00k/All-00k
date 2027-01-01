@@ -289,21 +289,31 @@ pub fn button(id: &str, name: &str) -> Image {
     svg(w, 50, name, body)
 }
 
-/// The profile README can only animate inside the artwork itself. Put
-/// the same signal pattern in a masked corner of each card.
+// Shared 8-point grid. Each pair uses the same column width and inset
+// for the character names, project titles, captions and gameplay windows.
+const UNIT: i32 = 8;
+fn card_column(narrow: bool) -> (i32, i32) {
+    if narrow {
+        (22 * UNIT, 2 * UNIT)
+    } else {
+        (52 * UNIT, 3 * UNIT)
+    }
+}
+
 fn card_frame(w: i32, h: i32, accent: &str) -> String {
+    let radius = if w == card_column(true).0 { 8 } else { 16 };
     let sx = w as f32 / 620.0;
     let sy = h as f32 / 500.0;
     format!(
         r##"<defs>
 <linearGradient id="surface" x2="1" y2="1"><stop stop-color="#112231"/><stop offset="1" stop-color="#0d1625"/></linearGradient>
 <linearGradient id="boardFade"><stop offset=".35" stop-color="black"/><stop offset="1" stop-color="white"/></linearGradient>
-<mask id="fadeMask"><rect width="{w}" height="{h}" rx="18" fill="url(#boardFade)"/></mask>
+<mask id="fadeMask"><rect width="{w}" height="{h}" rx="{radius}" fill="url(#boardFade)"/></mask>
 </defs>
-<rect x="1" y="1" width="{}" height="{}" rx="18" fill="url(#surface)" stroke="#2a4054" stroke-width="2"/>
-<g mask="url(#fadeMask)" opacity=".34" color="{accent}"><g transform="translate({w} 0) scale(-{sx} {sy})">{CIRCUIT}</g></g>"##,
-        w - 2,
-        h - 2
+<rect x=".5" y=".5" width="{}" height="{}" rx="{radius}" fill="url(#surface)" stroke="#30465a"/>
+<g mask="url(#fadeMask)" opacity=".22" color="{accent}"><g transform="translate({w} 0) scale(-{sx} {sy})">{CIRCUIT}</g></g>"##,
+        w - 1,
+        h - 1
     )
 }
 
@@ -335,20 +345,20 @@ pub fn project(item: &Project, wide: bool, level: usize) -> Result<Image> {
         "jump" => GOLD,
         _ => MINT,
     };
-    let (w, h, pad, x) = if wide {
-        (608, 414, 12, 23)
+    let (w, x) = card_column(!wide);
+    let (h, top, ty, level_y) = if wide {
+        (320, 152, 40, 40)
     } else {
-        (360, 450, 10, 17)
+        (248, 176, 48, 24)
     };
     let mut s = card_frame(w, h, accent);
-    let (ty, level_y) = if wide { (46, 42) } else { (77, 34) };
     s += &text(
         x,
         ty,
         &item.name,
         Title,
-        if wide { 32 } else { 33 },
-        if wide { 415 } else { w - 2 * x },
+        if wide { 22 } else { 16 },
+        if wide { 280 } else { w - 2 * x },
         INK,
     );
     s += &label(
@@ -356,8 +366,8 @@ pub fn project(item: &Project, wide: bool, level: usize) -> Result<Image> {
         level_y,
         &format!("LVL {level:02}"),
         Mono,
-        22,
-        120,
+        if wide { 14 } else { 10 },
+        80,
         accent,
         if wide { "end" } else { "start" },
     );
@@ -365,19 +375,17 @@ pub fn project(item: &Project, wide: bool, level: usize) -> Result<Image> {
     let copy = if wide {
         item.copy.clone()
     } else {
-        lines(&item.copy.join(" "), " ", 23)
+        lines(&item.copy.join(" "), " ", 22)
     };
-    let tools = lines(&item.tools, " · ", if wide { 42 } else { 24 });
-    let scale = (w - 2 * pad) as f64 / 584.;
-    let top = h - pad - (224. * scale).round() as i32;
-    let stack_step = if wide { 26 } else { 25 };
-    let stack_start = top - 22 - stack_step * (tools.len() as i32 - 1);
-    let body_y = if wide { 85 } else { 114 };
-    let step =
-        ((stack_start - body_y - 9) / copy.len().max(1) as i32).min(if wide { 31 } else { 29 });
+    let tools = lines(&item.tools, " · ", if wide { 42 } else { 22 });
+    let scale = tw as f64 / 584.;
+    let line_height = if wide { 24 } else { 16 };
+    let stack_start = top - line_height * tools.len() as i32;
+    let body_y = 72;
+    let step = ((stack_start - body_y - UNIT) / copy.len().max(1) as i32).min(line_height);
     let cap = copy
         .iter()
-        .map(|s| fit(s, Body, step - 4, tw) as i32)
+        .map(|s| fit(s, Body, (step - 3).min(if wide { 16 } else { 12 }), tw) as i32)
         .min()
         .unwrap_or(24);
     for (i, line) in copy.iter().enumerate() {
@@ -386,10 +394,10 @@ pub fn project(item: &Project, wide: bool, level: usize) -> Result<Image> {
     for (i, line) in tools.iter().enumerate() {
         s += &text(
             x,
-            stack_start + i as i32 * stack_step,
+            stack_start + i as i32 * line_height,
             line,
             Mono,
-            22,
+            if wide { 14 } else { 10 },
             tw,
             DIM,
         );
@@ -397,7 +405,7 @@ pub fn project(item: &Project, wide: bool, level: usize) -> Result<Image> {
     let art = scene(&item.id)?;
     s += &format!(
         r##"<defs><clipPath id="window"><rect width="584" height="224" rx="10"/></clipPath></defs>
-<g transform="translate({pad} {top}) scale({scale:.5})" clip-path="url(#window)">{art}</g>"##
+<g transform="translate({x} {top}) scale({scale:.5})" clip-path="url(#window)">{art}</g>"##
     );
     let description = if item.id == "air" {
         " A pirate jumps between five locations on a Delhi map. His phone shows a sample AQI forecast for each stop."

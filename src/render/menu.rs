@@ -128,26 +128,34 @@ fn podium(id: &str, accent: &str) -> String {
 
 pub fn character(data: &Data, index: usize, narrow: bool) -> Result<Image> {
     let (id, name, class, accent) = CAST[index];
-    // A shallow two-column card on desktop and a taller card on phones.
-    let (w, h, x, cx, cy, scale) = if narrow {
-        (340, 338, 18, 249, 152, 0.67)
+    let (w, x) = card_column(narrow);
+    let (h, cx, cy, scale) = if narrow {
+        (200, 128, 88, 0.30)
     } else {
-        (600, 222, 28, 471, 113, 0.87)
+        (176, 320, 88, 0.54)
     };
     let mut s = card_frame(w, h, accent);
     s += &format!(
         r#"<g transform="translate({cx} {cy}) scale({scale})">{}</g>"#,
         podium(id, accent)
     );
-    let title_y = if narrow { 46 } else { 49 };
-    s += &group(x + 12, title_y - 10, logo(id).into());
+    let (title_y, icon, inset) = if narrow {
+        (24, 0.48, 8)
+    } else {
+        (40, 0.72, 12)
+    };
+    s += &group(
+        x + inset,
+        title_y - if narrow { 5 } else { 8 },
+        format!(r#"<g transform="scale({icon})">{}</g>"#, logo(id)),
+    );
     s += &text(
-        x + 37,
+        x + if narrow { 24 } else { 32 },
         title_y,
         name,
         Title,
-        if narrow { 31 } else { 33 },
-        if narrow { 225 } else { 328 },
+        if narrow { 15 } else { 22 },
+        if narrow { 112 } else { 208 },
         INK,
     );
     let metric = match id {
@@ -174,37 +182,31 @@ pub fn character(data: &Data, index: usize, narrow: bool) -> Result<Image> {
     };
     let (value, unit, detail) =
         metric.unwrap_or_else(|| ("View profile".into(), "", String::new()));
-    let width = if narrow { 153 } else { 318 };
-    let value_y = 139;
-    let role_y = if narrow { 207 } else { 85 };
+    let width = if narrow { 72 } else { 224 };
+    let role_y = if narrow { 120 } else { 72 };
     s += &text(
         x,
         role_y,
         &class.to_ascii_uppercase(),
         Mono,
-        if narrow { 24 } else { 22 },
+        if narrow { 11 } else { 14 },
         width,
         accent,
     );
     if narrow {
-        s += &text(x, 132, &value, Title, 65, width, INK);
-        s += &text(x, 167, unit, Body, 27, width + 5, BODY);
+        s += &text(x, 72, &value, Title, 32, width, INK);
+        s += &text(x, 96, unit, Body, 13, width, BODY);
     } else {
-        let cap = if unit.is_empty() { width } else { 157 };
-        s += &text(x, value_y, &value, Title, 54, cap, INK);
-        let offset = (fit(&value, Title, 54, cap) * value.len() as f64 * 0.59) as i32 + 13;
-        s += &text(
-            x + offset,
-            value_y - 1,
-            unit,
-            Body,
-            26,
-            width - offset,
-            BODY,
-        );
+        let cap = if unit.is_empty() { width } else { 112 };
+        s += &text(x, 112, &value, Title, 36, cap, INK);
+        if !unit.is_empty() {
+            let advance = fit(&value, Title, 36, cap) * value.len() as f64 * 0.59;
+            let offset = (advance / UNIT as f64).ceil() as i32 * UNIT + UNIT;
+            s += &text(x + offset, 112, unit, Body, 16, width - offset, BODY);
+        }
     }
     if narrow {
-        s += r##"<path d="M18 239H322" stroke="#2d4459" stroke-width="1.6"/>"##;
+        s += r##"<path d="M16 136H160" stroke="#2d4459"/>"##;
     }
     if let (Some(lc), "leetcode") = (&data.leetcode, id) {
         for (i, (name, count, color)) in [
@@ -216,27 +218,27 @@ pub fn character(data: &Data, index: usize, narrow: bool) -> Result<Image> {
         .enumerate()
         {
             if narrow {
-                let center = 64 + i as i32 * 105;
-                s += &label(center, 275, name, Mono, 23, 97, color, "middle");
+                let center = 40 + i as i32 * 48;
+                s += &label(center, 160, name, Mono, 11, 40, color, "middle");
                 s += &label(
                     center,
-                    316,
+                    184,
                     &count.to_string(),
                     Title,
-                    34,
-                    94,
+                    16,
+                    40,
                     INK,
                     "middle",
                 );
             } else {
-                let dx = x + i as i32 * 120;
-                s += &text(dx, 190, &format!("{name} {count}"), Mono, 22, 110, color);
+                let dx = x + i as i32 * 80;
+                s += &text(dx, 152, &format!("{name} {count}"), Mono, 14, 72, color);
             }
         }
     } else if narrow {
-        s += &label(w / 2, 298, &detail, Mono, 29, w - 2 * x, BODY, "middle");
+        s += &label(w / 2, 176, &detail, Mono, 14, w - 2 * x, BODY, "middle");
     } else {
-        s += &text(x, 190, &detail, Mono, 24, width, BODY);
+        s += &text(x, 152, &detail, Mono, 15, width, BODY);
     }
     Ok(svg(
         w,
@@ -248,8 +250,8 @@ pub fn character(data: &Data, index: usize, narrow: bool) -> Result<Image> {
 
 pub fn section(title: &str, narrow: bool) -> Result<Image> {
     let w = if narrow { 640 } else { 1200 };
-    let size = if narrow { 32 } else { 30 };
-    let mut s = format!(r##"<rect width="{w}" height="76" rx="12" fill="#0d131e"/>"##);
-    s += &text(18, 49, title, Title, size, 365, INK);
-    Ok(svg(w, 76, title, s))
+    let inset = if narrow { 16 } else { 40 };
+    let mut s = format!(r##"<rect width="{w}" height="80" rx="16" fill="#0d131e"/>"##);
+    s += &text(inset, 48, title, Title, 32, 368, INK);
+    Ok(svg(w, 80, title, s))
 }

@@ -15,7 +15,10 @@ a[href]:active,label:active { filter:brightness(1.1) }
 :root {
  color-scheme:dark; --inset:104px; --night:#080f19; --panel:#101e2c; --line:#31465a;
  --ink:#e6edf3; --muted:#acb9c7; --gold:#f1bb5f; --signal:#48d8c4; --accent:var(--gold);
- --gap:clamp(12px,1.55vw,17px); --radius:13px;
+ --unit:8px;
+ --gap:calc(4 * var(--unit)); --gutter:var(--gap);
+ --section-space:calc(8 * var(--unit));
+ --radius:16px;
  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
  --ease:cubic-bezier(.22,.7,.2,1);
 }
@@ -40,7 +43,7 @@ body:has(#gfg:checked) { --accent:var(--signal) }
 .board { position:absolute; top:0; left:0; height:100%; width:clamp(220px,27vw,490px);
  color:var(--signal); opacity:.55; mask-image:linear-gradient(90deg,#000,transparent 95%) }
 .board:last-child { left:auto; right:0; color:var(--accent); transform:rotate(180deg) }
-.wrap { width:min(92%,860px); margin-inline:auto }
+.wrap { width:min(864px,100% - 2 * var(--gutter)); margin-inline:auto }
 header,section,footer,article,fieldset label,#stats a { scroll-margin-top:var(--inset) }
 img,picture { display:block; max-width:100%; height:auto }
 img { width:100% }
@@ -72,7 +75,7 @@ body:has(#freeze:checked) .live { display:none }
 .runner svg { position:absolute; left:-16px; top:-15px; width:32px; height:32px; filter:drop-shadow(0 2px #070c19) }
 .runner svg,.chosen span,.actions a:not(.go) { display:none }
 body:has(#leetcode:checked) .leetcode,body:has(#codechef:checked) .codechef,body:has(#gfg:checked) .gfg { display:flex }
-main { padding:clamp(22px,2.5vw,34px) 0 38px }
+main { padding:var(--gutter) 0 var(--section-space) }
 header { position:relative; isolation:isolate; overflow:hidden; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius) }
 .landscape { position:absolute; z-index:-1; bottom:0; width:100% }
 .landscape img { aspect-ratio:5/2 }
@@ -87,44 +90,44 @@ h1 svg { width:100%; display:block; overflow:visible }
 .start { background:var(--gold); color:#10171f }
 .start svg { width:13px; fill:currentColor }
 .start:hover { background:#ffcb77; box-shadow:0 6px 24px #e0a84722 }
-section { display:grid; grid-template-columns:minmax(0,1fr); gap:var(--gap); margin-top:clamp(28px,3.5vw,40px) }
-#characters { margin-top:clamp(24px,3vw,32px) }
-h2 { display:flex; align-items:center; gap:22px; font-size:clamp(23px,2.3vw,29px); line-height:1.32; font-weight:460; margin:0; letter-spacing:-.035em }
+section { display:grid; grid-template-columns:minmax(0,1fr); gap:var(--gap); margin-top:var(--section-space) }
+h2 { font-size:clamp(24px,2.3vw,30px); line-height:40px; font-weight:460; margin:0; letter-spacing:-.035em }
 
 fieldset { border:0; padding:0; margin:0; min-width:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gap) }
 fieldset label { display:block; border-radius:var(--radius) }
 fieldset label:has(:checked) { box-shadow:0 0 0 1.8px var(--accent),0 5px 20px #0002 }
-fieldset label::after { content:""; position:absolute; top:9%; right:4%; width:10px; height:10px; border-radius:50%; border:1px solid #516373 }
+fieldset label::after { content:""; position:absolute; top:16px; right:16px; width:10px; height:10px; border-radius:50%; border:1px solid #516373 }
 fieldset label:has(:checked)::after { background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 15%,transparent) }
 fieldset label:hover:not(:has(:checked)),article a:hover,#stats a:hover,footer a:hover:has(img) { box-shadow:0 0 0 1.5px #576a7d,0 9px 25px #0003 }
-.actions,footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:13px }
-.selection { display:flex; flex-direction:column; justify-content:center; align-items:center; gap:13px; border-radius:var(--radius);
+.actions,footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:16px }
+.selection { display:flex; flex-direction:column; justify-content:center; align-items:center; gap:16px; border-radius:var(--radius);
  background:linear-gradient(115deg,#112031cc,#0c1725dd); border:1px dashed #42586c }
-.chosen { color:var(--accent); font:600 14px/1.4 var(--mono) }
-.chosen span { gap:9px; align-items:center }
+.chosen { color:var(--accent); font:600 14px/24px var(--mono) }
+.chosen span { gap:8px; align-items:center }
 .chosen span::before { content:""; width:7px; height:7px; border-radius:50%; background:currentColor; box-shadow:0 0 10px currentColor }
-.actions a { padding-inline:14px; border:1px solid #334050; background:var(--panel); font-size:14px }
+.actions a { padding-inline:16px; min-height:48px; border:1px solid #334050; background:var(--panel); font-size:14px }
 .actions .go { background:var(--accent); color:#10171f; border-color:var(--accent) }
 
 .actions a:hover { border-color:var(--accent); filter:brightness(1.09) }
 article a,#stats a { display:block; border-radius:var(--radius) }
-footer { margin-top:40px; padding-top:28px; border-top:1px solid var(--line); font:500 14px var(--mono) }
+footer { margin-top:var(--section-space); padding-top:var(--gap); border-top:1px solid var(--line); font:500 14px var(--mono) }
 footer a { display:flex; min-height:44px; align-items:center; border-radius:10px }
 footer img { height:44px; width:auto }
 footer>a:last-child { margin-left:14px; color:var(--muted) }
 #gameplay { grid-template-columns:repeat(2,minmax(0,1fr)) }
 #gameplay h2 { grid-column:1/-1 }
 #gameplay article:last-of-type:nth-of-type(odd) { grid-column:1/-1; justify-self:center; width:calc((100% - var(--gap))/2) }
-@media(min-width:701px) and (max-width:918px){
+@media(min-width:701px) and (max-width:927px){
+ :root { --gap:calc(3 * var(--unit)); --section-space:calc(6 * var(--unit)) }
  .navlinks { gap:20px; font-size:14px }
  .landscape { width:108%; left:-2% }
  h1 { width:49% }
- fieldset label { border-radius:10px }
- .actions a { font-size:13px; padding-inline:12px }
+ .actions a { font-size:13px }
 }
 @media(max-width:700px){
- :root { --inset:122px; --radius:10px; --gap:clamp(9px,2.6vw,14px) }
- .wrap { width:91% }
+ :root { --inset:120px; --radius:8px; --gap:calc(2 * var(--unit)); --section-space:calc(5 * var(--unit)) }
+ h2 { line-height:32px }
+ fieldset label::after { top:8px; right:8px; width:8px; height:8px }
  .bar { display:grid; grid-template-columns:1fr auto; padding:6px 0 3px; gap:0 }
  .navlinks { grid-column:1/-1; grid-row:2; justify-content:space-between; gap:6px; font-size:clamp(13px,3.5vw,15px) }
  .brand img { width:31px; height:31px }
@@ -136,14 +139,12 @@ footer>a:last-child { margin-left:14px; color:var(--muted) }
  .start { min-height:44px; font-size:14px; padding-inline:18px }
  .meta { font-size:13px } .lives { height:14px; width:54px }
  .board { width:38vw; opacity:.42 }
- .selection { gap:clamp(6px,2vw,14px) }
+ .selection { gap:8px }
  .chosen { font-size:clamp(11px,2.9vw,15px) }
- .chosen span { gap:5px }
- .actions { flex-direction:column-reverse; gap:6px; align-self:stretch; padding:0 6% }
- .actions a { width:100% }
- .actions a { padding-inline:4px; font-size:clamp(11.5px,3.2vw,14px); gap:5px }
+ .actions { flex-direction:column-reverse; gap:8px; align-self:stretch; padding-inline:8px }
+ .actions a { width:100%; padding-inline:8px; font-size:clamp(11.5px,3.2vw,14px); gap:8px }
  .runner svg { width:26px; height:26px; top:-12px; left:-13px }
- footer { gap:9px; margin-top:26px }
+ footer { gap:8px }
  footer>a:last-child { justify-content:center; margin:8px 0; width:100% }
 }
 @keyframes flow { from {stroke-dashoffset:0} to {stroke-dashoffset:-731} }
@@ -332,10 +333,10 @@ body:has(#freeze:checked) .track { display:none }
  </div>
 </header>
 <section id="characters"><h2><span>Character select</span></h2>
-<fieldset aria-label="Choose your character"><label><input type="radio" name="player" id="leetcode" aria-label="Choose Knight for LeetCode" checked><picture class="live"><source media="(max-width: 700px)" srcset="assets/player-leetcode-narrow.svg" width="340" height="338"><img src="assets/player-leetcode.svg" alt="LeetCode — Knight. 110 solved. 56 easy · 49 med · 5 hard" width="600" height="222" loading="eager"></picture><picture class="fixed"><source media="(max-width: 700px)" srcset="assets/player-leetcode-narrow-still.svg" width="340" height="338"><img src="assets/player-leetcode-still.svg" alt="LeetCode — Knight. 110 solved. 56 easy · 49 med · 5 hard" width="600" height="222" loading="eager"></picture></label><label><input type="radio" name="player" id="codechef" aria-label="Choose Mage for CodeChef"><picture class="live"><source media="(max-width: 700px)" srcset="assets/player-codechef-narrow.svg" width="340" height="338"><img src="assets/player-codechef.svg" alt="CodeChef — Mage. 5 solved. Unrated" width="600" height="222" loading="eager"></picture><picture class="fixed"><source media="(max-width: 700px)" srcset="assets/player-codechef-narrow-still.svg" width="340" height="338"><img src="assets/player-codechef-still.svg" alt="CodeChef — Mage. 5 solved. Unrated" width="600" height="222" loading="eager"></picture></label><label><input type="radio" name="player" id="gfg" aria-label="Choose Ranger for GeeksforGeeks"><picture class="live"><source media="(max-width: 700px)" srcset="assets/player-gfg-narrow.svg" width="340" height="338"><img src="assets/player-gfg.svg" alt="GeeksforGeeks — Ranger. 23 solved. Score 53" width="600" height="222" loading="eager"></picture><picture class="fixed"><source media="(max-width: 700px)" srcset="assets/player-gfg-narrow-still.svg" width="340" height="338"><img src="assets/player-gfg-still.svg" alt="GeeksforGeeks — Ranger. 23 solved. Score 53" width="600" height="222" loading="eager"></picture></label>
+<fieldset aria-label="Choose your character"><label><input type="radio" name="player" id="leetcode" aria-label="Choose Knight for LeetCode" checked><picture class="live"><source media="(max-width: 700px)" srcset="assets/player-leetcode-narrow.svg" width="176" height="200"><img src="assets/player-leetcode.svg" alt="LeetCode — Knight. 110 solved. 56 easy · 49 med · 5 hard" width="416" height="176" loading="eager"></picture><picture class="fixed"><source media="(max-width: 700px)" srcset="assets/player-leetcode-narrow-still.svg" width="176" height="200"><img src="assets/player-leetcode-still.svg" alt="LeetCode — Knight. 110 solved. 56 easy · 49 med · 5 hard" width="416" height="176" loading="eager"></picture></label><label><input type="radio" name="player" id="codechef" aria-label="Choose Mage for CodeChef"><picture class="live"><source media="(max-width: 700px)" srcset="assets/player-codechef-narrow.svg" width="176" height="200"><img src="assets/player-codechef.svg" alt="CodeChef — Mage. 5 solved. Unrated" width="416" height="176" loading="eager"></picture><picture class="fixed"><source media="(max-width: 700px)" srcset="assets/player-codechef-narrow-still.svg" width="176" height="200"><img src="assets/player-codechef-still.svg" alt="CodeChef — Mage. 5 solved. Unrated" width="416" height="176" loading="eager"></picture></label><label><input type="radio" name="player" id="gfg" aria-label="Choose Ranger for GeeksforGeeks"><picture class="live"><source media="(max-width: 700px)" srcset="assets/player-gfg-narrow.svg" width="176" height="200"><img src="assets/player-gfg.svg" alt="GeeksforGeeks — Ranger. 23 solved. Score 53" width="416" height="176" loading="eager"></picture><picture class="fixed"><source media="(max-width: 700px)" srcset="assets/player-gfg-narrow-still.svg" width="176" height="200"><img src="assets/player-gfg-still.svg" alt="GeeksforGeeks — Ranger. 23 solved. Score 53" width="416" height="176" loading="eager"></picture></label>
 <div class="selection"><div class="chosen" aria-live="polite"><span class="leetcode">Knight selected</span><span class="codechef">Mage selected</span><span class="gfg">Ranger selected</span></div>
 <div class="actions"><a class="leetcode" href="https://leetcode.com/u/alok2676/">LeetCode</a><a class="codechef" href="https://www.codechef.com/users/all00k">CodeChef</a><a class="gfg" href="https://www.geeksforgeeks.org/profile/all00k">GeeksforGeeks</a><a href="#gameplay" class="go">Continue</a></div></div>
-</fieldset></section><section id="gameplay"><h2><span>Gameplay</span></h2><article><a href="https://github.com/All-00k/app"><picture class="live"><source media="(max-width: 700px)" srcset="assets/arena-narrow.svg" width="360" height="450"><img src="assets/arena.svg" alt="Level 01 · CodeArena — Challenge a friend to a coding duel. LeetCode solves update the score. React Native · Express · Supabase. Open repository." width="608" height="414" loading="lazy"></picture><picture class="fixed"><source media="(max-width: 700px)" srcset="assets/arena-narrow-still.svg" width="360" height="450"><img src="assets/arena-still.svg" alt="Level 01 · CodeArena — Challenge a friend to a coding duel. LeetCode solves update the score. React Native · Express · Supabase. Open repository." width="608" height="414" loading="lazy"></picture></a></article><article><a href="https://github.com/All-00k/stubble-alertt"><picture class="live"><source media="(max-width: 700px)" srcset="assets/air-narrow.svg" width="360" height="450"><img src="assets/air.svg" alt="Level 02 · Stubble-Alert — A prototype that forecasts Delhi’s air quality across 25 zones for 72 hours. Python · Flask · Keras. A pirate jumps between five locations on a Delhi map. His phone shows a sample AQI forecast for each stop. Open repository." width="608" height="414" loading="lazy"></picture><picture class="fixed"><source media="(max-width: 700px)" srcset="assets/air-narrow-still.svg" width="360" height="450"><img src="assets/air-still.svg" alt="Level 02 · Stubble-Alert — A prototype that forecasts Delhi’s air quality across 25 zones for 72 hours. Python · Flask · Keras. A pirate jumps between five locations on a Delhi map. His phone shows a sample AQI forecast for each stop. Open repository." width="608" height="414" loading="lazy"></picture></a></article><article><a href="https://github.com/All-00k/who_joined"><picture class="live"><source media="(max-width: 700px)" srcset="assets/voice-narrow.svg" width="360" height="450"><img src="assets/voice.svg" alt="Level 03 · who_joined — A Discord bot that says your name when you join a voice channel. Python · discord.py · SQLite. Open repository." width="608" height="414" loading="lazy"></picture><picture class="fixed"><source media="(max-width: 700px)" srcset="assets/voice-narrow-still.svg" width="360" height="450"><img src="assets/voice-still.svg" alt="Level 03 · who_joined — A Discord bot that says your name when you join a voice channel. Python · discord.py · SQLite. Open repository." width="608" height="414" loading="lazy"></picture></a></article><article><a href="https://github.com/All-00k/2D_Platformer"><picture class="live"><source media="(max-width: 700px)" srcset="assets/jump-narrow.svg" width="360" height="450"><img src="assets/jump.svg" alt="Level 04 · 2D Platformer — Jump across floating platforms and fight crabs with a cutlass. Java · Custom game engine. Open repository." width="608" height="414" loading="lazy"></picture><picture class="fixed"><source media="(max-width: 700px)" srcset="assets/jump-narrow-still.svg" width="360" height="450"><img src="assets/jump-still.svg" alt="Level 04 · 2D Platformer — Jump across floating platforms and fight crabs with a cutlass. Java · Custom game engine. Open repository." width="608" height="414" loading="lazy"></picture></a></article><article><a href="https://github.com/All-00k/JAFF-ext"><picture class="live"><source media="(max-width: 700px)" srcset="assets/form-narrow.svg" width="360" height="450"><img src="assets/form.svg" alt="Level 05 · JAFF — A browser extension that spots form fields and fills them in for you. JavaScript · Browser extension. Open repository." width="608" height="414" loading="lazy"></picture><picture class="fixed"><source media="(max-width: 700px)" srcset="assets/form-narrow-still.svg" width="360" height="450"><img src="assets/form-still.svg" alt="Level 05 · JAFF — A browser extension that spots form fields and fills them in for you. JavaScript · Browser extension. Open repository." width="608" height="414" loading="lazy"></picture></a></article></section><section id="stats"><h2><span>GitHub activity</span></h2><a href="https://github.com/All-00k?tab=repositories&amp;type=source"><picture class="live"><source media="(max-width: 700px)" srcset="assets/contributions-narrow.svg" width="640" height="482"><img src="assets/contributions.svg" alt="35 commits on my public repositories over 9 active days. Peak of 9 commits in one day." width="1200" height="512" loading="lazy"></picture><picture class="fixed"><source media="(max-width: 700px)" srcset="assets/contributions-narrow-still.svg" width="640" height="482"><img src="assets/contributions-still.svg" alt="35 commits on my public repositories over 9 active days. Peak of 9 commits in one day." width="1200" height="512" loading="lazy"></picture></a><a href="https://github.com/All-00k?tab=repositories&amp;type=source"><picture class="live"><source media="(max-width: 700px)" srcset="assets/recent-narrow.svg" width="540" height="509"><img src="assets/recent.svg" alt="Latest project pushes. who_joined 2026-12-28, app 2026-11-02, stubble-alertt 2026-10-28, JAFF-ext 2026-03-07" width="1200" height="317" loading="lazy"></picture><picture class="fixed"><source media="(max-width: 700px)" srcset="assets/recent-narrow-still.svg" width="540" height="509"><img src="assets/recent-still.svg" alt="Latest project pushes. who_joined 2026-12-28, app 2026-11-02, stubble-alertt 2026-10-28, JAFF-ext 2026-03-07" width="1200" height="317" loading="lazy"></picture></a></section>
+</fieldset></section><section id="gameplay"><h2><span>Gameplay</span></h2><article><a href="https://github.com/All-00k/app"><picture class="live"><source media="(max-width: 700px)" srcset="assets/arena-narrow.svg" width="176" height="248"><img src="assets/arena.svg" alt="Level 01 · CodeArena — Challenge a friend to a coding duel. LeetCode solves update the score. React Native · Express · Supabase. Open repository." width="416" height="320" loading="lazy"></picture><picture class="fixed"><source media="(max-width: 700px)" srcset="assets/arena-narrow-still.svg" width="176" height="248"><img src="assets/arena-still.svg" alt="Level 01 · CodeArena — Challenge a friend to a coding duel. LeetCode solves update the score. React Native · Express · Supabase. Open repository." width="416" height="320" loading="lazy"></picture></a></article><article><a href="https://github.com/All-00k/stubble-alertt"><picture class="live"><source media="(max-width: 700px)" srcset="assets/air-narrow.svg" width="176" height="248"><img src="assets/air.svg" alt="Level 02 · Stubble-Alert — A prototype that forecasts Delhi’s air quality across 25 zones for 72 hours. Python · Flask · Keras. A pirate jumps between five locations on a Delhi map. His phone shows a sample AQI forecast for each stop. Open repository." width="416" height="320" loading="lazy"></picture><picture class="fixed"><source media="(max-width: 700px)" srcset="assets/air-narrow-still.svg" width="176" height="248"><img src="assets/air-still.svg" alt="Level 02 · Stubble-Alert — A prototype that forecasts Delhi’s air quality across 25 zones for 72 hours. Python · Flask · Keras. A pirate jumps between five locations on a Delhi map. His phone shows a sample AQI forecast for each stop. Open repository." width="416" height="320" loading="lazy"></picture></a></article><article><a href="https://github.com/All-00k/who_joined"><picture class="live"><source media="(max-width: 700px)" srcset="assets/voice-narrow.svg" width="176" height="248"><img src="assets/voice.svg" alt="Level 03 · who_joined — A Discord bot that says your name when you join a voice channel. Python · discord.py · SQLite. Open repository." width="416" height="320" loading="lazy"></picture><picture class="fixed"><source media="(max-width: 700px)" srcset="assets/voice-narrow-still.svg" width="176" height="248"><img src="assets/voice-still.svg" alt="Level 03 · who_joined — A Discord bot that says your name when you join a voice channel. Python · discord.py · SQLite. Open repository." width="416" height="320" loading="lazy"></picture></a></article><article><a href="https://github.com/All-00k/2D_Platformer"><picture class="live"><source media="(max-width: 700px)" srcset="assets/jump-narrow.svg" width="176" height="248"><img src="assets/jump.svg" alt="Level 04 · 2D Platformer — Jump across floating platforms and fight crabs with a cutlass. Java · Custom game engine. Open repository." width="416" height="320" loading="lazy"></picture><picture class="fixed"><source media="(max-width: 700px)" srcset="assets/jump-narrow-still.svg" width="176" height="248"><img src="assets/jump-still.svg" alt="Level 04 · 2D Platformer — Jump across floating platforms and fight crabs with a cutlass. Java · Custom game engine. Open repository." width="416" height="320" loading="lazy"></picture></a></article><article><a href="https://github.com/All-00k/JAFF-ext"><picture class="live"><source media="(max-width: 700px)" srcset="assets/form-narrow.svg" width="176" height="248"><img src="assets/form.svg" alt="Level 05 · JAFF — A browser extension that spots form fields and fills them in for you. JavaScript · Browser extension. Open repository." width="416" height="320" loading="lazy"></picture><picture class="fixed"><source media="(max-width: 700px)" srcset="assets/form-narrow-still.svg" width="176" height="248"><img src="assets/form-still.svg" alt="Level 05 · JAFF — A browser extension that spots form fields and fills them in for you. JavaScript · Browser extension. Open repository." width="416" height="320" loading="lazy"></picture></a></article></section><section id="stats"><h2><span>GitHub activity</span></h2><a href="https://github.com/All-00k?tab=repositories&amp;type=source"><picture class="live"><source media="(max-width: 700px)" srcset="assets/contributions-narrow.svg" width="640" height="482"><img src="assets/contributions.svg" alt="35 commits on my public repositories over 9 active days. Peak of 9 commits in one day." width="1200" height="512" loading="lazy"></picture><picture class="fixed"><source media="(max-width: 700px)" srcset="assets/contributions-narrow-still.svg" width="640" height="482"><img src="assets/contributions-still.svg" alt="35 commits on my public repositories over 9 active days. Peak of 9 commits in one day." width="1200" height="512" loading="lazy"></picture></a><a href="https://github.com/All-00k?tab=repositories&amp;type=source"><picture class="live"><source media="(max-width: 700px)" srcset="assets/recent-narrow.svg" width="540" height="509"><img src="assets/recent.svg" alt="Latest project pushes. who_joined 2026-12-28, app 2026-11-02, stubble-alertt 2026-10-28, JAFF-ext 2026-03-07" width="1200" height="317" loading="lazy"></picture><picture class="fixed"><source media="(max-width: 700px)" srcset="assets/recent-narrow-still.svg" width="540" height="509"><img src="assets/recent-still.svg" alt="Latest project pushes. who_joined 2026-12-28, app 2026-11-02, stubble-alertt 2026-10-28, JAFF-ext 2026-03-07" width="1200" height="317" loading="lazy"></picture></a></section>
 <footer id="links"><a href="https://www.linkedin.com/in/alok-singh-yadav-95a861372/"><img src="assets/link-linkedin.svg" alt="LinkedIn" height="44"></a><a href="https://www.hackerrank.com/profile/ay879018"><img src="assets/link-hackerrank.svg" alt="HackerRank" height="44"></a><a href="https://codearena-silk.vercel.app/"><img src="assets/link-demo.svg" alt="CodeArena" height="44"></a><a href="#menu">Back to start</a></footer>
 </main>
 </body>
