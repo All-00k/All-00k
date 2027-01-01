@@ -1,9 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="172" height="50" viewBox="0 0 172 50" role="img" aria-label="Gameplay">
 <title>Gameplay</title>
 <style>
-text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
-.heading{letter-spacing:-.65px}
-.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+:root {
+ --ui:"Gravitica Light","Gravitica","Segoe UI",Arial,sans-serif;
+ --head:"Restful Silent","RestfulSilent",Georgia,serif;
+ font-synthesis:none;
+ --small:12px;
+ --regular:16px;
+ --display:24px;
+}
+body,text { font-family:var(--ui); font-weight:300; font-variant-numeric:tabular-nums }
+.heading,.signature { font-family:var(--head); font-weight:400 }
+
 .still-player,.current{display:none}
 @media(prefers-reduced-motion:no-preference){
 @keyframes flow{from{stroke-dashoffset:0}to{stroke-dashoffset:-731}}
@@ -23,5 +31,5 @@ text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Ari
 }
 @media(prefers-reduced-motion:reduce){.motion{display:none}.still-player{display:inline}}
 </style>
-<rect x="1" y="1" width="170" height="48" rx="12" fill="#0e1c2b" stroke="#303e4d" stroke-width="2"/><g transform="translate(37 25) scale(.85)"><g stroke="#48d8c4" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M-10-8Q-6-11 0-8Q8-12 11-6L15 7Q15 13 10 11L5 6H-5L-10 11Q-16 12-15 6Z"/><path d="M-9 0h6M-6-3v6M4 1h.4M8-2h.4"/></g></g><text class="mono" x="57" y="32" font-size="19.0" font-weight="500" text-anchor="start" fill="#e6edf3">Gameplay</text>
+<rect x="1" y="1" width="170" height="48" rx="12" fill="#0e1c2b" stroke="#303e4d" stroke-width="2"/><g transform="translate(49 25) scale(.85)"><g stroke="#48d8c4" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M-10-8Q-6-11 0-8Q8-12 11-6L15 7Q15 13 10 11L5 6H-5L-10 11Q-16 12-15 6Z"/><path d="M-9 0h6M-6-3v6M4 1h.4M8-2h.4"/></g></g><path aria-label="Gameplay" data-family="Gravitica Light" data-size="16" fill="#e6edf3" transform="translate(69.00 31) scale(0.0160000 -0.0160000)" d="M289 -14C410 -14 503 80 503 195L503 365L276 365L276 305L441 305L440 193C439 104 375 46 289 46C178 46 121 128 121 283L121 417C121 572 178 654 289 654C368 654 432 592 440 489L502 489C494 628 413 714 289 714C142 714 58 605 58 414L58 285C58 93 142 -14 289 -14ZM789 -14C846 -14 898 15 931 61L935 61L935 0L998 0L998 500L935 500L935 438L931 438C898 484 846 514 789 514C689 514 609 426 609 318L609 181C609 72 689 -14 789 -14ZM672 184L672 317C672 398 732 457 804 457C871 457 935 398 935 330L935 171C935 101 871 43 804 43C732 43 672 101 672 184ZM1158 0L1221 0L1221 323C1221 399 1261 452 1314 452C1369 452 1402 405 1402 324L1402 0L1467 0L1467 323C1467 401 1506 452 1560 452C1614 452 1648 406 1648 331L1648 0L1711 0L1711 344C1711 450 1658 514 1571 514C1507 514 1464 474 1450 429L1446 429C1431 480 1390 514 1325 514C1273 514 1238 478 1224 441L1221 441L1221 504L1158 504ZM2051 -13C2145 -13 2214 35 2244 116L2174 116C2150 71 2108 45 2051 45C1960 45 1906 110 1906 219L1906 237L2259 237L2259 291C2259 429 2179 515 2051 515C1924 515 1843 428 1843 291L1843 211C1843 73 1923 -13 2051 -13ZM1906 291C1909 394 1963 458 2051 458C2139 458 2193 394 2196 291ZM2394 -200L2457 -200L2457 64L2460 64C2493 17 2545 -14 2603 -14C2703 -14 2783 74 2783 182L2783 319C2783 428 2703 514 2603 514C2545 514 2493 484 2460 437L2457 437L2457 500L2394 500ZM2457 171L2457 330C2457 398 2521 458 2588 458C2660 458 2720 400 2720 317L2720 184C2720 103 2660 44 2588 44C2521 44 2457 103 2457 171ZM2920 0L2983 0L2983 700L2920 700ZM3291 -14C3348 -14 3400 15 3433 61L3437 61L3437 0L3500 0L3500 500L3437 500L3437 438L3433 438C3400 484 3348 514 3291 514C3191 514 3111 426 3111 318L3111 181C3111 72 3191 -14 3291 -14ZM3174 184L3174 317C3174 398 3234 457 3306 457C3373 457 3437 398 3437 330L3437 171C3437 101 3373 43 3306 43C3234 43 3174 101 3174 184ZM3681 -214C3753 -214 3786 -168 3817 -89L4045 500L3981 500L3824 73L3820 73L3660 500L3596 500L3792 -8L3764 -79C3742 -135 3719 -156 3678 -156C3665 -156 3654 -155 3639 -150L3639 -208C3654 -212 3664 -214 3681 -214Z"/>
 </svg>

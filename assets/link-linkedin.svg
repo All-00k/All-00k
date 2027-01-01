@@ -1,9 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="150" height="50" viewBox="0 0 150 50" role="img" aria-label="LinkedIn">
+<svg xmlns="http://www.w3.org/2000/svg" width="152" height="50" viewBox="0 0 152 50" role="img" aria-label="LinkedIn">
 <title>LinkedIn</title>
 <style>
-text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
-.heading{letter-spacing:-.65px}
-.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+:root {
+ --ui:"Gravitica Light","Gravitica","Segoe UI",Arial,sans-serif;
+ --head:"Restful Silent","RestfulSilent",Georgia,serif;
+ font-synthesis:none;
+ --small:12px;
+ --regular:16px;
+ --display:24px;
+}
+body,text { font-family:var(--ui); font-weight:300; font-variant-numeric:tabular-nums }
+.heading,.signature { font-family:var(--head); font-weight:400 }
+
 .still-player,.current{display:none}
 @media(prefers-reduced-motion:no-preference){
 @keyframes flow{from{stroke-dashoffset:0}to{stroke-dashoffset:-731}}
@@ -23,5 +31,5 @@ text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Ari
 }
 @media(prefers-reduced-motion:reduce){.motion{display:none}.still-player{display:inline}}
 </style>
-<rect x="1" y="1" width="148" height="48" rx="12" fill="#0e1c2b" stroke="#303e4d" stroke-width="2"/><g transform="translate(26 25) scale(.85)"><rect x="-13" y="-13" width="26" height="26" rx="4" fill="#70baff"/><text x="0" y="8" font-weight="900" text-anchor="middle" font-size="22" fill="#101023">in</text></g><text class="mono" x="46" y="32" font-size="19.0" font-weight="500" text-anchor="start" fill="#e6edf3">LinkedIn</text>
+<rect x="1" y="1" width="150" height="48" rx="12" fill="#0e1c2b" stroke="#303e4d" stroke-width="2"/><g transform="translate(42 25) scale(.85)"><rect x="-13" y="-13" width="26" height="26" rx="4" fill="#70baff"/><path aria-label="in" data-family="Gravitica Light" data-size="24" fill="#101023" transform="translate(-9.32 8) scale(0.0240000 -0.0240000)" d="M96 0L159 0L159 500L96 500ZM80 668C80 643 101 623 127 623C153 623 174 644 174 668C174 693 152 715 127 715C100 715 80 695 80 668ZM334 0L397 0L397 305C397 398 466 454 533 454C613 454 644 395 644 317L644 0L706 0L706 331C706 439 651 514 548 514C478 514 428 475 400 429L397 429L397 504L334 504Z"/></g><path aria-label="LinkedIn" data-family="Gravitica Light" data-size="16" fill="#e6edf3" transform="translate(62.00 31) scale(0.0160000 -0.0160000)" d="M84 0L484 0L484 60L147 60L147 700L84 700ZM595 0L658 0L658 500L595 500ZM579 668C579 643 600 623 626 623C652 623 673 644 673 668C673 693 651 715 626 715C599 715 579 695 579 668ZM833 0L896 0L896 305C896 398 965 454 1032 454C1112 454 1143 395 1143 317L1143 0L1205 0L1205 331C1205 439 1150 514 1047 514C977 514 927 475 899 429L896 429L896 504L833 504ZM1356 0L1419 0L1419 234L1661 -1L1745 -1L1483 252L1745 500L1661 500L1419 270L1419 700L1356 700ZM2008 -13C2102 -13 2171 35 2201 116L2131 116C2107 71 2065 45 2008 45C1917 45 1863 110 1863 219L1863 237L2216 237L2216 291C2216 429 2136 515 2008 515C1881 515 1800 428 1800 291L1800 211C1800 73 1880 -13 2008 -13ZM1863 291C1866 394 1920 458 2008 458C2096 458 2150 394 2153 291ZM2508 -14C2565 -14 2617 15 2650 61L2654 61L2654 0L2717 0L2717 700L2654 700L2654 438L2650 438C2617 484 2565 514 2508 514C2408 514 2328 426 2328 318L2328 181C2328 72 2408 -14 2508 -14ZM2391 184L2391 317C2391 398 2451 457 2523 457C2590 457 2654 398 2654 330L2654 171C2654 101 2590 43 2523 43C2451 43 2391 101 2391 184ZM2883 0L2946 0L2946 700L2883 700ZM3113 0L3176 0L3176 305C3176 398 3245 454 3312 454C3392 454 3423 395 3423 317L3423 0L3485 0L3485 331C3485 439 3430 514 3327 514C3257 514 3207 475 3179 429L3176 429L3176 504L3113 504Z"/>
 </svg>

@@ -37,12 +37,12 @@ pub fn activity(data: &Data, narrow: bool) -> Result<Image> {
             x,
             y,
             &n.to_string(),
-            Title,
-            if narrow { 43 } else { 49 },
+            Metric,
+            DISPLAY,
             235,
             [MINT, INK, GOLD, INK][i as usize],
         );
-        s += &text(x, y + 34, name, Body, 24, 256, BODY);
+        s += &text(x, y + 34, name, Body, REGULAR, 256, BODY);
     }
     let mut city = engine::city(&counts, start)?;
     let mut last = -5;
@@ -56,8 +56,8 @@ pub fn activity(data: &Data, narrow: bool) -> Result<Image> {
             60 + week * 19,
             257 + week * 8 / 5,
             &month,
-            Mono,
-            if narrow { 33 } else { 19 },
+            Label,
+            if narrow { DISPLAY } else { REGULAR },
             if narrow { 110 } else { 56 },
             DIM,
             "middle",
@@ -71,8 +71,16 @@ pub fn activity(data: &Data, narrow: bool) -> Result<Image> {
     };
     s += &format!(r#"<g transform="{transform}">{city}</g>"#);
     let end = &data.calendar.last().unwrap().0;
-    s += &text(33, h - 29, "Commits over 365 days", Body, 24, 345, BODY);
-    s += &label(w - 34, h - 29, end, Mono, 21, 210, DIM, "end");
+    s += &text(
+        33,
+        h - 29,
+        "Commits over 365 days",
+        Body,
+        REGULAR,
+        345,
+        BODY,
+    );
+    s += &label(w - 34, h - 29, end, Label, REGULAR, 210, DIM, "end");
     Ok(svg(w,h,&format!("{total} commits on my public repositories over {active} active days. Peak of {peak} commits in one day."),s))
 }
 
@@ -99,7 +107,7 @@ pub fn recent(data: &Data, narrow: bool) -> Result<Image> {
     } else {
         (1200, 317)
     };
-    let mut body = frame(w, h) + SPRITE + &text(29, 48, "Recent pushes", Title, 30, 360, INK);
+    let mut body = frame(w, h) + SPRITE + &text(29, 48, "Recent pushes", Title, DISPLAY, 360, INK);
     let mut stops = Vec::new();
     let mut alt = vec![];
     for (i, (repo, date)) in rows.iter().enumerate() {
@@ -128,13 +136,13 @@ pub fn recent(data: &Data, narrow: bool) -> Result<Image> {
             lx,
             ly,
             &name,
-            Mono,
-            24,
+            Label,
+            REGULAR,
             if narrow { 309 } else { 264 },
             INK,
             anchor,
         );
-        body += &label(lx, ly + 34, date, Mono, 20, 216, BODY, anchor);
+        body += &label(lx, ly + 34, date, Label, REGULAR, 216, BODY, anchor);
         alt.push(format!("{repo} {date}"));
     }
     body += &engine::islands(&stops, narrow)?;

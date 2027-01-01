@@ -37,4 +37,6 @@
 <a href="https://codearena-silk.vercel.app/"><img src="assets/link-demo.svg" alt="CodeArena" height="44"></a>
 </p>
 
-<p align="center"><a href="#menu">Back to start</a></p>
+<p align="center">
+<a href="#menu"><img src="assets/nav-menu.svg" alt="Back to start" height="40"></a>
+</p>

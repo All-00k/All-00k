@@ -789,26 +789,26 @@
 <path d="M1-24 -15 3H-3L-8 24 16-5H4L10-24Z" fill="#ffce43" stroke="#9d5225" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" />
 <path d="M1-24 -15 3H-10L6-24Z" fill="#fffbd2" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
 <path d="M-8 24 0 3H-3Z" fill="#fff9bb" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /></g>
-<text x="47" y="31" fill="#fff" font-size="21" font-weight="720" >JAFF Autofill</text>
+<text x="47" y="31" fill="#fff" font-size="24" font-weight="300" >JAFF Autofill</text>
 <rect x="276" y="9" width="141" height="32" rx="7" fill="#50ecc6" />
 <g>
 <animate attributeName="opacity" values="1;1;0;0;1;1" dur="12s" repeatCount="indefinite" keyTimes="0;0.115833;0.125;0.971667;0.983333;1"/>
-<text x="346.5" y="31" fill="#101e43" font-size="17" font-weight="700" text-anchor="middle">Save Profile</text></g>
+<text x="346.5" y="31" fill="#101e43" font-size="16" font-weight="300" text-anchor="middle">Save Profile</text></g>
 <g opacity="0">
 <animate attributeName="opacity" values="0;0;1;1;0;0" dur="12s" repeatCount="indefinite" keyTimes="0;0.1225;0.129167;0.208333;0.215;1"/>
 <g transform="translate(311 25) scale(1)">
 <path d="M-6 0 -2 4 6-5" fill="none" stroke="#101e43" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" /></g>
-<text x="327" y="31" fill="#101e43" font-size="17" font-weight="700" >Saved</text></g>
+<text x="327" y="31" fill="#101e43" font-size="16" font-weight="300" >Saved</text></g>
 <path d="M15 49L416 49" fill="none" stroke="#435689" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
-<text x="19" y="81" fill="#d9eaff" font-size="18" font-weight="550" >First name</text>
+<text x="19" y="81" fill="#d9eaff" font-size="16" font-weight="300" >First name</text>
 <rect x="133" y="57" width="280" height="35" rx="7" fill="#101d39" stroke="#506990" stroke-width="1.6"/>
-<text x="147" y="81" fill="white" font-size="18.5" font-weight="600" >Alok</text>
-<text x="19" y="125" fill="#d9eaff" font-size="18" font-weight="550" >Last name</text>
+<text x="147" y="81" fill="white" font-size="16" font-weight="300" >Alok</text>
+<text x="19" y="125" fill="#d9eaff" font-size="16" font-weight="300" >Last name</text>
 <rect x="133" y="101" width="280" height="35" rx="7" fill="#101d39" stroke="#506990" stroke-width="1.6"/>
-<text x="147" y="125" fill="white" font-size="18.5" font-weight="600" >Singh Yadav</text>
-<text x="19" y="169" fill="#d9eaff" font-size="18" font-weight="550" >Email</text>
+<text x="147" y="125" fill="white" font-size="16" font-weight="300" >Singh Yadav</text>
+<text x="19" y="169" fill="#d9eaff" font-size="16" font-weight="300" >Email</text>
 <rect x="133" y="145" width="280" height="35" rx="7" fill="#101d39" stroke="#506990" stroke-width="1.6"/>
-<text x="147" y="169" fill="white" font-size="18.5" font-weight="600" >alok@example.com</text>
+<text x="147" y="169" fill="white" font-size="16" font-weight="300" >alok@example.com</text>
 <g opacity="0">
 <animate attributeName="opacity" values="0;0;1;1;0;0" dur="12s" repeatCount="indefinite" keyTimes="0;0.005833;0.0175;0.1475;0.159167;1"/>
 <g transform="translate(407 161)">
@@ -828,7 +828,7 @@
 <circle cx="17" cy="21" r="4.1" fill="#ff858d" />
 <circle cx="30" cy="21" r="4.1" fill="#ffcf70" />
 <circle cx="43" cy="21" r="4.1" fill="#50ecc6" />
-<text x="61" y="28" fill="#fff" font-size="18.5" font-weight="680" >Workshop signup</text>
+<text x="61" y="28" fill="#fff" font-size="16" font-weight="300" >Workshop signup</text>
 <g opacity="0">
 <animate attributeName="opacity" values="0;0;1;1;0;0" dur="12s" repeatCount="indefinite" keyTimes="0;0.221667;0.23;0.264167;0.2725;1"/>
 <rect x="292" y="7" width="128" height="28" rx="7" fill="#344e83" />
@@ -836,18 +836,18 @@
 <path d="M1-24 -15 3H-3L-8 24 16-5H4L10-24Z" fill="#ffce43" stroke="#9d5225" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" />
 <path d="M1-24 -15 3H-10L6-24Z" fill="#fffbd2" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
 <path d="M-8 24 0 3H-3Z" fill="#fff9bb" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /></g>
-<text x="343" y="27" fill="#fff" font-size="16" font-weight="760" >JAFF</text></g>
+<text x="343" y="27" fill="#fff" font-size="16" font-weight="300" >JAFF</text></g>
 <g opacity="0">
 <animate attributeName="opacity" values="0;0;1;1;0;0" dur="12s" repeatCount="indefinite" keyTimes="0;0.273333;0.281667;0.410833;0.419167;1"/>
 <rect x="292" y="7" width="128" height="28" rx="7" fill="#cce3ff" />
-<text x="356" y="27" fill="#174788" font-size="16" font-weight="700" text-anchor="middle">Scanning…</text></g>
+<text x="356" y="27" fill="#174788" font-size="16" font-weight="300" text-anchor="middle">Scanning…</text></g>
 <g opacity="0">
 <animate attributeName="opacity" values="0;0;1;1;0;0" dur="12s" repeatCount="indefinite" keyTimes="0;0.419167;0.4275;0.579167;0.5875;1"/>
 <rect x="292" y="7" width="128" height="28" rx="7" fill="#b4ffe7" />
-<text x="356" y="27" fill="#006451" font-size="16" font-weight="700" text-anchor="middle">3 filled</text>
+<text x="356" y="27" fill="#006451" font-size="16" font-weight="300" text-anchor="middle">3 filled</text>
 <g transform="translate(311 21) scale(1)">
 <path d="M-6 0 -2 4 6-5" fill="none" stroke="#006451" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" /></g></g>
-<text x="18" y="70" fill="#304669" font-size="17.5" font-weight="600" >First name</text>
+<text x="18" y="70" fill="#304669" font-size="16" font-weight="300" >First name</text>
 <rect x="128" y="48" width="286" height="32" rx="7" fill="white" stroke="#bacce4" stroke-width="1.6"/>
 <g opacity="0">
 <animate attributeName="opacity" values="0;0;1;1;0;0" dur="12s" repeatCount="indefinite" keyTimes="0;0.2675;0.275833;0.3075;0.315833;1"/>
@@ -859,11 +859,11 @@
 <g data-filled="first" opacity="0">
 <animate attributeName="opacity" values="0;0;1;1;0;0" dur="12s" repeatCount="indefinite" keyTimes="0;0.303333;0.318333;0.976667;0.990833;1"/>
 <rect x="128" y="48" width="286" height="32" rx="7" fill="#ecfcf7" stroke="#62cbb2" stroke-width="1.6"/>
-<text x="141" y="70" fill="#101e43" font-size="18" font-weight="550" >Alok</text>
+<text x="141" y="70" fill="#101e43" font-size="16" font-weight="300" >Alok</text>
 <circle cx="396" cy="64" r="10" fill="#048665" />
 <g transform="translate(396 64) scale(1)">
 <path d="M-6 0 -2 4 6-5" fill="none" stroke="white" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /></g></g>
-<text x="18" y="106" fill="#304669" font-size="17.5" font-weight="600" >Last name</text>
+<text x="18" y="106" fill="#304669" font-size="16" font-weight="300" >Last name</text>
 <rect x="128" y="84" width="286" height="32" rx="7" fill="white" stroke="#bacce4" stroke-width="1.6"/>
 <g opacity="0">
 <animate attributeName="opacity" values="0;0;1;1;0;0" dur="12s" repeatCount="indefinite" keyTimes="0;0.315833;0.324167;0.355833;0.364167;1"/>
@@ -875,11 +875,11 @@
 <g data-filled="last" opacity="0">
 <animate attributeName="opacity" values="0;0;1;1;0;0" dur="12s" repeatCount="indefinite" keyTimes="0;0.351667;0.366667;0.976667;0.990833;1"/>
 <rect x="128" y="84" width="286" height="32" rx="7" fill="#ecfcf7" stroke="#62cbb2" stroke-width="1.6"/>
-<text x="141" y="106" fill="#101e43" font-size="18" font-weight="550" >Singh Yadav</text>
+<text x="141" y="106" fill="#101e43" font-size="16" font-weight="300" >Singh Yadav</text>
 <circle cx="396" cy="100" r="10" fill="#048665" />
 <g transform="translate(396 100) scale(1)">
 <path d="M-6 0 -2 4 6-5" fill="none" stroke="white" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /></g></g>
-<text x="18" y="142" fill="#304669" font-size="17.5" font-weight="600" >Email</text>
+<text x="18" y="142" fill="#304669" font-size="16" font-weight="300" >Email</text>
 <rect x="128" y="120" width="286" height="32" rx="7" fill="white" stroke="#bacce4" stroke-width="1.6"/>
 <g opacity="0">
 <animate attributeName="opacity" values="0;0;1;1;0;0" dur="12s" repeatCount="indefinite" keyTimes="0;0.364167;0.3725;0.404167;0.4125;1"/>
@@ -891,13 +891,13 @@
 <g data-filled="email" opacity="0">
 <animate attributeName="opacity" values="0;0;1;1;0;0" dur="12s" repeatCount="indefinite" keyTimes="0;0.4;0.415;0.976667;0.990833;1"/>
 <rect x="128" y="120" width="286" height="32" rx="7" fill="#ecfcf7" stroke="#62cbb2" stroke-width="1.6"/>
-<text x="141" y="142" fill="#101e43" font-size="18" font-weight="550" >alok@example.com</text>
+<text x="141" y="142" fill="#101e43" font-size="16" font-weight="300" >alok@example.com</text>
 <circle cx="396" cy="136" r="10" fill="#048665" />
 <g transform="translate(396 136) scale(1)">
 <path d="M-6 0 -2 4 6-5" fill="none" stroke="white" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /></g></g>
-<text x="18" y="178" fill="#304669" font-size="17.5" font-weight="600" >Section</text>
+<text x="18" y="178" fill="#304669" font-size="16" font-weight="300" >Section</text>
 <rect x="128" y="156" width="286" height="32" rx="7" fill="#e5edf6" stroke="#cdd9e6" stroke-width="1.6"/>
-<text x="141" y="178" fill="#546783" font-size="18" font-weight="550" >CSE-A</text></g></g>
+<text x="141" y="178" fill="#546783" font-size="16" font-weight="300" >CSE-A</text></g></g>
 <g opacity="0">
 <animate attributeName="opacity" values="0;0;1;1;0;0" dur="12s" repeatCount="indefinite" keyTimes="0;0.591667;0.61;0.956667;0.975;1"/>
 <g transform="translate(0 8)">
@@ -908,7 +908,7 @@
 <circle cx="17" cy="21" r="4.1" fill="#ff858d" />
 <circle cx="30" cy="21" r="4.1" fill="#ffcf70" />
 <circle cx="43" cy="21" r="4.1" fill="#50ecc6" />
-<text x="61" y="28" fill="#fff" font-size="18.5" font-weight="680" >Hackathon entry</text>
+<text x="61" y="28" fill="#fff" font-size="16" font-weight="300" >Hackathon entry</text>
 <g opacity="0">
 <animate attributeName="opacity" values="0;0;1;1;0;0" dur="12s" repeatCount="indefinite" keyTimes="0;0.595833;0.604167;0.638333;0.646667;1"/>
 <rect x="292" y="7" width="128" height="28" rx="7" fill="#344e83" />
@@ -916,18 +916,18 @@
 <path d="M1-24 -15 3H-3L-8 24 16-5H4L10-24Z" fill="#ffce43" stroke="#9d5225" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" />
 <path d="M1-24 -15 3H-10L6-24Z" fill="#fffbd2" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
 <path d="M-8 24 0 3H-3Z" fill="#fff9bb" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /></g>
-<text x="343" y="27" fill="#fff" font-size="16" font-weight="760" >JAFF</text></g>
+<text x="343" y="27" fill="#fff" font-size="16" font-weight="300" >JAFF</text></g>
 <g opacity="0">
 <animate attributeName="opacity" values="0;0;1;1;0;0" dur="12s" repeatCount="indefinite" keyTimes="0;0.6475;0.655833;0.736667;0.745;1"/>
 <rect x="292" y="7" width="128" height="28" rx="7" fill="#cce3ff" />
-<text x="356" y="27" fill="#174788" font-size="16" font-weight="700" text-anchor="middle">Scanning…</text></g>
+<text x="356" y="27" fill="#174788" font-size="16" font-weight="300" text-anchor="middle">Scanning…</text></g>
 <g opacity="0">
 <animate attributeName="opacity" values="0;0;1;1;0;0" dur="12s" repeatCount="indefinite" keyTimes="0;0.745;0.753333;0.956667;0.965;1"/>
 <rect x="292" y="7" width="128" height="28" rx="7" fill="#b4ffe7" />
-<text x="356" y="27" fill="#006451" font-size="16" font-weight="700" text-anchor="middle">2 filled</text>
+<text x="356" y="27" fill="#006451" font-size="16" font-weight="300" text-anchor="middle">2 filled</text>
 <g transform="translate(311 21) scale(1)">
 <path d="M-6 0 -2 4 6-5" fill="none" stroke="#006451" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" /></g></g>
-<text x="18" y="78" fill="#304669" font-size="17.5" font-weight="600" >Email</text>
+<text x="18" y="78" fill="#304669" font-size="16" font-weight="300" >Email</text>
 <rect x="128" y="56" width="286" height="32" rx="7" fill="white" stroke="#bacce4" stroke-width="1.6"/>
 <g opacity="0">
 <animate attributeName="opacity" values="0;0;1;1;0;0" dur="12s" repeatCount="indefinite" keyTimes="0;0.641667;0.65;0.681667;0.69;1"/>
@@ -939,14 +939,14 @@
 <g data-filled="email" opacity="0">
 <animate attributeName="opacity" values="0;0;1;1;0;0" dur="12s" repeatCount="indefinite" keyTimes="0;0.6775;0.6925;0.976667;0.990833;1"/>
 <rect x="128" y="56" width="286" height="32" rx="7" fill="#ecfcf7" stroke="#62cbb2" stroke-width="1.6"/>
-<text x="141" y="78" fill="#101e43" font-size="18" font-weight="550" >alok@example.com</text>
+<text x="141" y="78" fill="#101e43" font-size="16" font-weight="300" >alok@example.com</text>
 <circle cx="396" cy="72" r="10" fill="#048665" />
 <g transform="translate(396 72) scale(1)">
 <path d="M-6 0 -2 4 6-5" fill="none" stroke="white" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /></g></g>
-<text x="18" y="124" fill="#304669" font-size="17.5" font-weight="600" >Section</text>
+<text x="18" y="124" fill="#304669" font-size="16" font-weight="300" >Section</text>
 <rect x="128" y="102" width="286" height="32" rx="7" fill="#e5edf6" stroke="#cdd9e6" stroke-width="1.6"/>
-<text x="141" y="124" fill="#546783" font-size="18" font-weight="550" >CSE-A</text>
-<text x="18" y="170" fill="#304669" font-size="17.5" font-weight="600" >Full name</text>
+<text x="141" y="124" fill="#546783" font-size="16" font-weight="300" >CSE-A</text>
+<text x="18" y="170" fill="#304669" font-size="16" font-weight="300" >Full name</text>
 <rect x="128" y="148" width="286" height="32" rx="7" fill="white" stroke="#bacce4" stroke-width="1.6"/>
 <g opacity="0">
 <animate attributeName="opacity" values="0;0;1;1;0;0" dur="12s" repeatCount="indefinite" keyTimes="0;0.69;0.698333;0.73;0.738333;1"/>
@@ -958,7 +958,7 @@
 <g data-filled="full" opacity="0">
 <animate attributeName="opacity" values="0;0;1;1;0;0" dur="12s" repeatCount="indefinite" keyTimes="0;0.725833;0.740833;0.976667;0.990833;1"/>
 <rect x="128" y="148" width="286" height="32" rx="7" fill="#ecfcf7" stroke="#62cbb2" stroke-width="1.6"/>
-<text x="141" y="170" fill="#101e43" font-size="18" font-weight="550" >Alok Singh Yadav</text>
+<text x="141" y="170" fill="#101e43" font-size="16" font-weight="300" >Alok Singh Yadav</text>
 <circle cx="396" cy="164" r="10" fill="#048665" />
 <g transform="translate(396 164) scale(1)">
 <path d="M-6 0 -2 4 6-5" fill="none" stroke="white" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /></g></g></g></g></g>
@@ -969,29 +969,29 @@
 <circle cx="17" cy="21" r="4.1" fill="#ff858d" />
 <circle cx="30" cy="21" r="4.1" fill="#ffcf70" />
 <circle cx="43" cy="21" r="4.1" fill="#50ecc6" />
-<text x="61" y="28" fill="#fff" font-size="18.5" font-weight="680" >Workshop signup</text>
+<text x="61" y="28" fill="#fff" font-size="16" font-weight="300" >Workshop signup</text>
 <rect x="292" y="7" width="128" height="28" rx="7" fill="#b4ffe7" />
-<text x="356" y="27" fill="#006451" font-size="16" font-weight="700" text-anchor="middle">3 filled</text>
+<text x="356" y="27" fill="#006451" font-size="16" font-weight="300" text-anchor="middle">3 filled</text>
 <g transform="translate(311 21) scale(1)">
 <path d="M-6 0 -2 4 6-5" fill="none" stroke="#006451" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" /></g>
-<text x="18" y="70" fill="#304669" font-size="17.5" font-weight="600" >First name</text>
+<text x="18" y="70" fill="#304669" font-size="16" font-weight="300" >First name</text>
 <rect x="128" y="48" width="286" height="32" rx="7" fill="#ecfcf7" stroke="#62cbb2" stroke-width="1.6"/>
-<text x="141" y="70" fill="#101e43" font-size="18" font-weight="550" >Alok</text>
+<text x="141" y="70" fill="#101e43" font-size="16" font-weight="300" >Alok</text>
 <circle cx="396" cy="64" r="10" fill="#048665" />
 <g transform="translate(396 64) scale(1)">
 <path d="M-6 0 -2 4 6-5" fill="none" stroke="white" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /></g>
-<text x="18" y="106" fill="#304669" font-size="17.5" font-weight="600" >Last name</text>
+<text x="18" y="106" fill="#304669" font-size="16" font-weight="300" >Last name</text>
 <rect x="128" y="84" width="286" height="32" rx="7" fill="#ecfcf7" stroke="#62cbb2" stroke-width="1.6"/>
-<text x="141" y="106" fill="#101e43" font-size="18" font-weight="550" >Singh Yadav</text>
+<text x="141" y="106" fill="#101e43" font-size="16" font-weight="300" >Singh Yadav</text>
 <circle cx="396" cy="100" r="10" fill="#048665" />
 <g transform="translate(396 100) scale(1)">
 <path d="M-6 0 -2 4 6-5" fill="none" stroke="white" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /></g>
-<text x="18" y="142" fill="#304669" font-size="17.5" font-weight="600" >Email</text>
+<text x="18" y="142" fill="#304669" font-size="16" font-weight="300" >Email</text>
 <rect x="128" y="120" width="286" height="32" rx="7" fill="#ecfcf7" stroke="#62cbb2" stroke-width="1.6"/>
-<text x="141" y="142" fill="#101e43" font-size="18" font-weight="550" >alok@example.com</text>
+<text x="141" y="142" fill="#101e43" font-size="16" font-weight="300" >alok@example.com</text>
 <circle cx="396" cy="136" r="10" fill="#048665" />
 <g transform="translate(396 136) scale(1)">
 <path d="M-6 0 -2 4 6-5" fill="none" stroke="white" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" /></g>
-<text x="18" y="178" fill="#304669" font-size="17.5" font-weight="600" >Section</text>
+<text x="18" y="178" fill="#304669" font-size="16" font-weight="300" >Section</text>
 <rect x="128" y="156" width="286" height="32" rx="7" fill="#e5edf6" stroke="#cdd9e6" stroke-width="1.6"/>
-<text x="141" y="178" fill="#546783" font-size="18" font-weight="550" >CSE-A</text></g></g></g>
+<text x="141" y="178" fill="#546783" font-size="16" font-weight="300" >CSE-A</text></g></g></g>

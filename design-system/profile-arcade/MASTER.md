@@ -18,7 +18,8 @@ Use fine borders and rounded panels. Reserve the pixel art for characters, colle
 ## Type and layout
 
 - Build the name from single-stroke circuit traces. Fit each line to its available width. Use system text for unsupported characters.
-- Use Inter for headings, scores and descriptions. Use JetBrains Mono for technical details, class names and action buttons. Provide system fallbacks for SVG viewers.
+- Use Restful Silent Regular for section headings, titles and the introduction. Set text, numbers, labels and controls in Gravitica Light. Keep the native weights and disable synthetic bold and italic.
+- Use only 12, 16 and 24 px in the [shared type styles](../../src/typography.css). Use 12 px for compact details, 16 px for copy and controls and 24 px for titles and key figures. On narrow cards step down a size or wrap at a word boundary. The finished artwork scales with its container.
 - Show LeetCode, CodeChef and GeeksforGeeks in that order. Keep the solved count prominent for each character. Show the CodeChef rating when available.
 - Keep both card sections in two equal columns. The README centers an unpaired card. The interactive page places the selection controls beside the ranger and centers the last odd project.
 - Align card content on an 8-point grid. The wide artwork uses a 416 px column and 24 px insets. Compact artwork uses a 176 px column and 16 px insets. Titles, copy and gameplay windows share the same left edge. The artwork scales with its column.

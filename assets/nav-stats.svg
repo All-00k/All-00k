@@ -1,9 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="172" height="50" viewBox="0 0 172 50" role="img" aria-label="Stats">
 <title>Stats</title>
 <style>
-text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
-.heading{letter-spacing:-.65px}
-.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+:root {
+ --ui:"Gravitica Light","Gravitica","Segoe UI",Arial,sans-serif;
+ --head:"Restful Silent","RestfulSilent",Georgia,serif;
+ font-synthesis:none;
+ --small:12px;
+ --regular:16px;
+ --display:24px;
+}
+body,text { font-family:var(--ui); font-weight:300; font-variant-numeric:tabular-nums }
+.heading,.signature { font-family:var(--head); font-weight:400 }
+
 .still-player,.current{display:none}
 @media(prefers-reduced-motion:no-preference){
 @keyframes flow{from{stroke-dashoffset:0}to{stroke-dashoffset:-731}}
@@ -23,5 +31,5 @@ text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Ari
 }
 @media(prefers-reduced-motion:reduce){.motion{display:none}.still-player{display:inline}}
 </style>
-<rect x="1" y="1" width="170" height="48" rx="12" fill="#0e1c2b" stroke="#303e4d" stroke-width="2"/><g transform="translate(53 25) scale(.85)"><path stroke="#80c1fa" stroke-width="5" stroke-linecap="round" d="M-9 10V0M0 10V-11M9 10V-5"/></g><text class="mono" x="73" y="32" font-size="19.0" font-weight="500" text-anchor="start" fill="#e6edf3">Stats</text>
+<rect x="1" y="1" width="170" height="48" rx="12" fill="#0e1c2b" stroke="#303e4d" stroke-width="2"/><g transform="translate(63 25) scale(.85)"><path stroke="#80c1fa" stroke-width="5" stroke-linecap="round" d="M-9 10V0M0 10V-11M9 10V-5"/></g><path aria-label="Stats" data-family="Gravitica Light" data-size="16" fill="#e6edf3" transform="translate(83.00 31) scale(0.0160000 -0.0160000)" d="M253 -14C385 -14 467 64 467 187C467 289 418 345 295 380L238 396C151 420 112 461 112 526C112 608 166 654 254 654C330 654 382 609 394 535L454 535C445 644 367 714 253 714C129 714 49 639 49 521C49 420 125 364 217 340L274 325C362 302 404 260 404 183C404 99 346 46 254 46C166 46 108 93 95 173L35 173C44 57 126 -14 253 -14ZM805 -7L805 46C725 34 689 61 689 134L689 440L798 440L798 500L689 500L689 648L625 648L625 500L552 500L552 440L625 440L625 130C625 85 635 53 653 31C685 -8 754 -19 805 -7ZM1071 -14C1128 -14 1180 15 1213 61L1217 61L1217 0L1280 0L1280 500L1217 500L1217 438L1213 438C1180 484 1128 514 1071 514C971 514 891 426 891 318L891 181C891 72 971 -14 1071 -14ZM954 184L954 317C954 398 1014 457 1086 457C1153 457 1217 398 1217 330L1217 171C1217 101 1153 43 1086 43C1014 43 954 101 954 184ZM1649 -7L1649 46C1569 34 1533 61 1533 134L1533 440L1642 440L1642 500L1533 500L1533 648L1469 648L1469 500L1396 500L1396 440L1469 440L1469 130C1469 85 1479 53 1497 31C1529 -8 1598 -19 1649 -7ZM1921 -14C2035 -14 2108 46 2108 138C2108 209 2065 252 1973 273L1903 289C1836 304 1809 331 1809 375C1809 428 1853 462 1920 462C1981 462 2023 435 2036 388L2096 388C2083 466 2018 514 1922 514C1815 514 1746 458 1746 371C1746 301 1789 253 1874 234L1950 217C2014 203 2045 177 2045 129C2045 75 1994 39 1924 39C1859 39 1813 67 1798 115L1733 115C1746 35 1817 -14 1921 -14Z"/>
 </svg>

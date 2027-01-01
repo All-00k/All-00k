@@ -72,13 +72,13 @@ pub fn hero(p: &Profile, narrow: bool) -> Result<Image> {
         r##"<image href="{}" width="46" height="46" clip-path="url(#portrait)"/>"##,
         avatar()
     );
-    hud += &text(58, 31, &format!("@{}", p.github), Mono, 24, 155, GOLD);
+    hud += &text(58, 31, &format!("@{}", p.github), Label, 24, 155, GOLD);
     for i in 0..3 {
         hud += &group(223+i*29,12,r##"<path transform="scale(.8)" fill="#ef806c" d="M4 0H12V4H16V0H24V4H28V14H24V18H20V22H16V26H12V22H8V18H4V14H0V4H4Z"/>"##.into());
     }
     s += &group(left, 39, hud);
     s += &group(left, 114, wordmark(&p.name)?);
-    s += &text(left, 316, &p.tagline, Body, 32, 525, INK);
+    s += &text(left, 316, &p.tagline, Signature, DISPLAY, 525, INK);
     let lx = w - 224;
     s += &group(
         lx,
@@ -87,11 +87,11 @@ pub fn hero(p: &Profile, narrow: bool) -> Result<Image> {
             r##"<path fill="none" stroke="{MINT}" stroke-width="2.3" d="M9 23S0 14 0 9a9 9 0 1 1 18 0Q18 14 9 23Z"/><circle cx="9" cy="9" r="3" fill="{MINT}"/>"##
         ),
     );
-    s += &text(lx + 30, 68, &p.location, Mono, 22, 175, BODY);
+    s += &text(lx + 30, 68, &p.location, Label, DISPLAY, 175, BODY);
     let play = format!(
         r##"<rect width="246" height="64" rx="13" fill="{GOLD}"/>
 <path d="M29 20L48 32L29 44Z" fill="{PANEL}"/>"##
-    ) + &text(68, 41, "Start game", Title, 28, 155, PANEL);
+    ) + &text(68, 41, "Start game", Label, DISPLAY, 155, PANEL);
     s += &group(left, 361, play);
     s += &format!(
         r##"</g><rect x="1" y="1" width="{}" height="{}" rx="18" stroke="#293541" stroke-width="2" fill="none"/>"##,
@@ -154,8 +154,8 @@ pub fn character(data: &Data, index: usize, narrow: bool) -> Result<Image> {
         title_y,
         name,
         Title,
-        if narrow { 15 } else { 22 },
-        if narrow { 112 } else { 208 },
+        if narrow { REGULAR } else { DISPLAY },
+        if narrow { 116 } else { 216 },
         INK,
     );
     let metric = match id {
@@ -188,21 +188,21 @@ pub fn character(data: &Data, index: usize, narrow: bool) -> Result<Image> {
         x,
         role_y,
         &class.to_ascii_uppercase(),
-        Mono,
-        if narrow { 11 } else { 14 },
+        Label,
+        if narrow { SMALL } else { REGULAR },
         width,
         accent,
     );
     if narrow {
-        s += &text(x, 72, &value, Title, 32, width, INK);
-        s += &text(x, 96, unit, Body, 13, width, BODY);
+        s += &text(x, 72, &value, Metric, DISPLAY, width, INK);
+        s += &text(x, 96, unit, Body, SMALL, width, BODY);
     } else {
         let cap = if unit.is_empty() { width } else { 112 };
-        s += &text(x, 112, &value, Title, 36, cap, INK);
+        s += &text(x, 112, &value, Metric, DISPLAY, cap, INK);
         if !unit.is_empty() {
-            let advance = fit(&value, Title, 36, cap) * value.len() as f64 * 0.59;
+            let advance = f64::from(fit(&value, Metric, DISPLAY, cap)) * advance(&value, Metric);
             let offset = (advance / UNIT as f64).ceil() as i32 * UNIT + UNIT;
-            s += &text(x + offset, 112, unit, Body, 16, width - offset, BODY);
+            s += &text(x + offset, 112, unit, Body, REGULAR, width - offset, BODY);
         }
     }
     if narrow {
@@ -219,26 +219,34 @@ pub fn character(data: &Data, index: usize, narrow: bool) -> Result<Image> {
         {
             if narrow {
                 let center = 40 + i as i32 * 48;
-                s += &label(center, 160, name, Mono, 11, 40, color, "middle");
+                s += &label(center, 160, name, Label, SMALL, 40, color, "middle");
                 s += &label(
                     center,
                     184,
                     &count.to_string(),
-                    Title,
-                    16,
+                    Metric,
+                    REGULAR,
                     40,
                     INK,
                     "middle",
                 );
             } else {
                 let dx = x + i as i32 * 80;
-                s += &text(dx, 152, &format!("{name} {count}"), Mono, 14, 72, color);
+                s += &text(
+                    dx,
+                    152,
+                    &format!("{name} {count}"),
+                    Label,
+                    REGULAR,
+                    72,
+                    color,
+                );
             }
         }
     } else if narrow {
-        s += &label(w / 2, 176, &detail, Mono, 14, w - 2 * x, BODY, "middle");
+        s += &label(w / 2, 176, &detail, Label, SMALL, w - 2 * x, BODY, "middle");
     } else {
-        s += &text(x, 152, &detail, Mono, 15, width, BODY);
+        s += &text(x, 152, &detail, Label, REGULAR, width, BODY);
     }
     Ok(svg(
         w,
@@ -249,9 +257,9 @@ pub fn character(data: &Data, index: usize, narrow: bool) -> Result<Image> {
 }
 
 pub fn section(title: &str, narrow: bool) -> Result<Image> {
-    let w = if narrow { 640 } else { 1200 };
-    let inset = if narrow { 16 } else { 40 };
-    let mut s = format!(r##"<rect width="{w}" height="80" rx="16" fill="#0d131e"/>"##);
-    s += &text(inset, 48, title, Title, 32, 368, INK);
-    Ok(svg(w, 80, title, s))
+    let w = if narrow { 400 } else { 864 };
+    let inset = if narrow { 8 } else { 32 };
+    let mut s = format!(r##"<rect width="{w}" height="56" rx="12" fill="#0d131e"/>"##);
+    s += &text(inset, 36, title, Title, DISPLAY, 368, INK);
+    Ok(svg(w, 56, title, s))
 }

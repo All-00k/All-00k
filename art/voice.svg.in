@@ -21,18 +21,18 @@
 <path d="M-17-11Q-12-15-6-15L-5-12Q0-13 5-12L6-15Q12-15 17-11Q23-1 22 9Q17 13 11 15L8 11Q12 10 14 8L13 7Q0 14-13 7L-14 8Q-12 10-8 11L-11 15Q-17 13-22 9Q-23-1-17-11Z" fill="#fff" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
 <circle cx="-7.4" cy="0" r="3.8" fill="#5865f2" />
 <circle cx="7.4" cy="0" r="3.8" fill="#5865f2" /></g>
-<text x="62" y="28" fill="#d4d6e2" font-size="15" font-weight="750" letter-spacing="1">VOICE CHANNELS</text>
+<text x="62" y="28" fill="#d4d6e2" font-size="16" font-weight="300" letter-spacing="1">VOICE CHANNELS</text>
 <path d="M218 19l5 5 5-5" fill="none" stroke="#abafbe" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
 <rect x="399" y="26" width="3.3" height="4" rx="1" fill="#57e69e" />
 <rect x="404" y="22.5" width="3.3" height="7.5" rx="1" fill="#57e69e" />
 <rect x="409" y="19" width="3.3" height="11" rx="1" fill="#57e69e" />
 <rect x="414" y="15.5" width="3.3" height="14.5" rx="1" fill="#57e69e" />
-<text x="426" y="28" fill="#57e69e" font-size="16.2" font-weight="650" >Voice Connected</text>
+<text x="426" y="28" fill="#57e69e" font-size="16" font-weight="300" >Voice Connected</text>
 <g transform="translate(0 72) scale(1)">
 <g transform="translate(36 0) scale(0.86)">
 <path d="M-13-5H-8L-1-11V11L-8 5H-13Z" fill="#abafbe" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
 <path d="M4-5Q9 0 4 5M8-9Q17 0 8 9" fill="none" stroke="#abafbe" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" /></g>
-<text x="61" y="7" fill="#abafbe" font-size="20" font-weight="650" >General</text>
+<text x="61" y="7" fill="#abafbe" font-size="16" font-weight="300" >General</text>
 <g class="motion" id="channel-0" opacity="1">
 <animate attributeName="opacity" values="1;1;0;0;0;0;0;0;1;1" dur="10.8s" repeatCount="indefinite" keyTimes="0;0.137037;0.158333;0.387037;0.408333;0.637037;0.658333;0.887037;0.908333;1"/>
       <rect x="10" y="-25" width="564" height="50" rx="10" fill="url(#active)" />
@@ -40,12 +40,12 @@
       <g transform="translate(36 0) scale(0.86)">
 <path d="M-13-5H-8L-1-11V11L-8 5H-13Z" fill="#f6f7ff" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
 <path d="M4-5Q9 0 4 5M8-9Q17 0 8 9" fill="none" stroke="#f6f7ff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" /></g>
-<text x="61" y="7" fill="#f6f7ff" font-size="20" font-weight="650" >General</text></g></g>
+<text x="61" y="7" fill="#f6f7ff" font-size="16" font-weight="300" >General</text></g></g>
 <g transform="translate(0 128) scale(1)">
 <g transform="translate(36 0) scale(0.86)">
 <path d="M-13-5H-8L-1-11V11L-8 5H-13Z" fill="#abafbe" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
 <path d="M4-5Q9 0 4 5M8-9Q17 0 8 9" fill="none" stroke="#abafbe" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" /></g>
-<text x="61" y="7" fill="#abafbe" font-size="20" font-weight="650" >Gaming</text>
+<text x="61" y="7" fill="#abafbe" font-size="16" font-weight="300" >Gaming</text>
 <g class="motion" id="channel-1" opacity="0">
 <animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0" dur="10.8s" repeatCount="indefinite" keyTimes="0;0.137037;0.158333;0.387037;0.408333;0.637037;0.658333;0.887037;0.908333;1"/>
       <rect x="10" y="-25" width="564" height="50" rx="10" fill="url(#active)" />
@@ -53,12 +53,12 @@
       <g transform="translate(36 0) scale(0.86)">
 <path d="M-13-5H-8L-1-11V11L-8 5H-13Z" fill="#f6f7ff" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
 <path d="M4-5Q9 0 4 5M8-9Q17 0 8 9" fill="none" stroke="#f6f7ff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" /></g>
-<text x="61" y="7" fill="#f6f7ff" font-size="20" font-weight="650" >Gaming</text></g></g>
+<text x="61" y="7" fill="#f6f7ff" font-size="16" font-weight="300" >Gaming</text></g></g>
 <g transform="translate(0 184) scale(1)">
 <g transform="translate(36 0) scale(0.86)">
 <path d="M-13-5H-8L-1-11V11L-8 5H-13Z" fill="#abafbe" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
 <path d="M4-5Q9 0 4 5M8-9Q17 0 8 9" fill="none" stroke="#abafbe" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" /></g>
-<text x="61" y="7" fill="#abafbe" font-size="20" font-weight="650" >Study</text>
+<text x="61" y="7" fill="#abafbe" font-size="16" font-weight="300" >Study</text>
 <g class="motion" id="channel-2" opacity="0">
 <animate attributeName="opacity" values="0;0;0;0;1;1;0;0;0;0" dur="10.8s" repeatCount="indefinite" keyTimes="0;0.137037;0.158333;0.387037;0.408333;0.637037;0.658333;0.887037;0.908333;1"/>
       <rect x="10" y="-25" width="564" height="50" rx="10" fill="url(#active)" />
@@ -66,13 +66,13 @@
       <g transform="translate(36 0) scale(0.86)">
 <path d="M-13-5H-8L-1-11V11L-8 5H-13Z" fill="#f6f7ff" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
 <path d="M4-5Q9 0 4 5M8-9Q17 0 8 9" fill="none" stroke="#f6f7ff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" /></g>
-<text x="61" y="7" fill="#f6f7ff" font-size="20" font-weight="650" >Study</text></g></g>
+<text x="61" y="7" fill="#f6f7ff" font-size="16" font-weight="300" >Study</text></g></g>
 <g class="still">
 <rect x="10" y="47" width="564" height="50" rx="10" fill="url(#active)" />
 <g transform="translate(36 72) scale(0.86)">
 <path d="M-13-5H-8L-1-11V11L-8 5H-13Z" fill="#f6f7ff" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
 <path d="M4-5Q9 0 4 5M8-9Q17 0 8 9" fill="none" stroke="#f6f7ff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" /></g>
-<text x="61" y="79" fill="#f6f7ff" font-size="20" font-weight="650" >General</text></g>
+<text x="61" y="79" fill="#f6f7ff" font-size="16" font-weight="300" >General</text></g>
 <style>.still{display:none}@media(prefers-reduced-motion:reduce){.still{display:inline}.moving{display:none}}</style>
     <g class="moving">
 <g id="pirate-user">
@@ -127,7 +127,7 @@
 <rect x="-2.2" y="0.3" width="1.6" height="1.6" rx="0" fill="#1c1c46" />
 <rect x="0.6" y="0.3" width="1.6" height="1.6" rx="0" fill="#1c1c46" /></g></g></g>
 <circle cx="14" cy="14" r="5.1" fill="#57e69e" stroke="#202128" stroke-width="2"/></g>
-<text x="232" y="6.5" fill="#f6f7ff" font-size="18.5" font-weight="650" >All-00k</text></g></g>
+<text x="232" y="6.5" fill="#f6f7ff" font-size="16" font-weight="300" >All-00k</text></g></g>
 <g id="who-joined-bot">
 <g transform="translate(0 72)">
 <animateTransform attributeName="transform" type="translate" values="0 72;0 72;0 128;0 128;0 184;0 184;0 128;0 128;0 72;0 72" dur="10.8s" repeatCount="indefinite" keyTimes="0;0.203704;0.238889;0.453704;0.488889;0.703704;0.738889;0.953704;0.988889;1" calcMode="spline" keySplines="0 0 1 1;.26 .02 .18 1;0 0 1 1;.26 .02 .18 1;0 0 1 1;.26 .02 .18 1;0 0 1 1;.26 .02 .18 1;0 0 1 1"/>
@@ -143,9 +143,9 @@
 <animateTransform attributeName="transform" type="scale" values="1 1;1 1;1 .1;1 1;1 1" keyTimes="0;.72;.75;.78;1" dur="2.7s" repeatCount="indefinite"/>
 <rect x="-5" y="-2.6" width="3.4" height="5.2" rx="1.5" fill="#57e69e" />
 <rect x="1.6" y="-2.6" width="3.4" height="5.2" rx="1.5" fill="#57e69e" /></g></g></g>
-<text x="370" y="6.5" fill="#f6f7ff" font-size="18" font-weight="650" >who_joined</text>
+<text x="370" y="6.5" fill="#f6f7ff" font-size="16" font-weight="300" >who_joined</text>
 <rect x="474" y="-10" width="43" height="20" rx="5" fill="#5865f2" />
-<text x="495.5" y="4.6" fill="white" font-size="13" font-weight="750" text-anchor="middle">BOT</text>
+<text x="495.5" y="4.6" fill="white" font-size="12" font-weight="300" text-anchor="middle">BOT</text>
 <g id="speaking">
 <animate attributeName="opacity" values="1;1;0;0;1;1;0;0;1;1;0;0;1;1;0;0;1;1" dur="10.8s" repeatCount="indefinite" keyTimes="0;0.096296;0.114815;0.238889;0.248148;0.346296;0.364815;0.488889;0.498148;0.596296;0.614815;0.738889;0.748148;0.846296;0.864815;0.988889;0.998148;1"/>
 <circle cx="340" cy="0" r="21" fill="none" stroke="#57e69e" stroke-width="2.75"/>
@@ -216,7 +216,7 @@
 <rect x="-2.2" y="0.3" width="1.6" height="1.6" rx="0" fill="#1c1c46" />
 <rect x="0.6" y="0.3" width="1.6" height="1.6" rx="0" fill="#1c1c46" /></g></g></g>
 <circle cx="14" cy="14" r="5.1" fill="#57e69e" stroke="#202128" stroke-width="2"/></g>
-<text x="232" y="6.5" fill="#f6f7ff" font-size="18.5" font-weight="650" >All-00k</text>
+<text x="232" y="6.5" fill="#f6f7ff" font-size="16" font-weight="300" >All-00k</text>
 <g transform="translate(340 0) scale(1)">
 <circle cx="0" cy="0" r="18.5" fill="url(#blurple)" />
 <path d="M0 -8L0 -13" fill="none" stroke="#f6f7ff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
@@ -228,6 +228,6 @@
 <g>
 <rect x="-5" y="-2.6" width="3.4" height="5.2" rx="1.5" fill="#57e69e" />
 <rect x="1.6" y="-2.6" width="3.4" height="5.2" rx="1.5" fill="#57e69e" /></g></g></g>
-<text x="370" y="6.5" fill="#f6f7ff" font-size="18" font-weight="650" >who_joined</text>
+<text x="370" y="6.5" fill="#f6f7ff" font-size="16" font-weight="300" >who_joined</text>
 <rect x="474" y="-10" width="43" height="20" rx="5" fill="#5865f2" />
-<text x="495.5" y="4.6" fill="white" font-size="13" font-weight="750" text-anchor="middle">BOT</text></g></g>
+<text x="495.5" y="4.6" fill="white" font-size="12" font-weight="300" text-anchor="middle">BOT</text></g></g>

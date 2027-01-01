@@ -1,9 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="161" height="50" viewBox="0 0 161 50" role="img" aria-label="CodeArena">
+<svg xmlns="http://www.w3.org/2000/svg" width="152" height="50" viewBox="0 0 152 50" role="img" aria-label="CodeArena">
 <title>CodeArena</title>
 <style>
-text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
-.heading{letter-spacing:-.65px}
-.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+:root {
+ --ui:"Gravitica Light","Gravitica","Segoe UI",Arial,sans-serif;
+ --head:"Restful Silent","RestfulSilent",Georgia,serif;
+ font-synthesis:none;
+ --small:12px;
+ --regular:16px;
+ --display:24px;
+}
+body,text { font-family:var(--ui); font-weight:300; font-variant-numeric:tabular-nums }
+.heading,.signature { font-family:var(--head); font-weight:400 }
+
 .still-player,.current{display:none}
 @media(prefers-reduced-motion:no-preference){
 @keyframes flow{from{stroke-dashoffset:0}to{stroke-dashoffset:-731}}
@@ -23,5 +31,5 @@ text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Ari
 }
 @media(prefers-reduced-motion:reduce){.motion{display:none}.still-player{display:inline}}
 </style>
-<rect x="1" y="1" width="159" height="48" rx="12" fill="#0e1c2b" stroke="#303e4d" stroke-width="2"/><g transform="translate(26 25) scale(.85)"><path d="M-7-6-13 0-7 6M7-6 13 0 7 6M3-11-3 11" fill="none" stroke="#5fe8df" stroke-width="3"/></g><text class="mono" x="46" y="32" font-size="18.8" font-weight="500" text-anchor="start" fill="#e6edf3">CodeArena</text>
+<rect x="1" y="1" width="150" height="48" rx="12" fill="#0e1c2b" stroke="#303e4d" stroke-width="2"/><g transform="translate(36 25) scale(.85)"><path d="M-7-6-13 0-7 6M7-6 13 0 7 6M3-11-3 11" fill="none" stroke="#5fe8df" stroke-width="3"/></g><path aria-label="CodeArena" data-family="Gravitica Light" data-size="16" fill="#e6edf3" transform="translate(56.00 31) scale(0.0160000 -0.0160000)" d="M289 -14C410 -14 503 73 503 195L503 198L440 198L440 195C440 104 375 46 289 46C178 46 121 128 121 283L121 414C121 571 178 654 289 654C372 654 440 586 440 492L440 489L502 489L502 492C502 625 414 714 289 714C142 714 58 605 58 414L58 285C58 93 142 -14 289 -14ZM812 -14C934 -14 1012 73 1012 210L1012 290C1012 428 935 514 812 514C690 514 612 427 612 290L612 210C612 72 689 -14 812 -14ZM675 218L675 282C675 389 725 456 812 456C899 456 949 389 949 282L949 218C949 109 900 44 812 44C725 44 675 109 675 218ZM1306 -14C1363 -14 1415 15 1448 61L1452 61L1452 0L1515 0L1515 700L1452 700L1452 438L1448 438C1415 484 1363 514 1306 514C1206 514 1126 426 1126 318L1126 181C1126 72 1206 -14 1306 -14ZM1189 184L1189 317C1189 398 1249 457 1321 457C1388 457 1452 398 1452 330L1452 171C1452 101 1388 43 1321 43C1249 43 1189 101 1189 184ZM1860 -13C1954 -13 2023 35 2053 116L1983 116C1959 71 1917 45 1860 45C1769 45 1715 110 1715 219L1715 237L2068 237L2068 291C2068 429 1988 515 1860 515C1733 515 1652 428 1652 291L1652 211C1652 73 1732 -13 1860 -13ZM1715 291C1718 394 1772 458 1860 458C1948 458 2002 394 2005 291ZM2140 0L2203 0L2269 195L2572 195L2638 0L2701 0L2463 700L2378 700ZM2289 255L2417 633L2425 633L2552 255ZM2798 2L2861 2L2861 270C2861 368 2948 437 3047 437L3047 500C2953 500 2895 452 2864 394L2861 394L2861 500L2798 500ZM3333 -13C3427 -13 3496 35 3526 116L3456 116C3432 71 3390 45 3333 45C3242 45 3188 110 3188 219L3188 237L3541 237L3541 291C3541 429 3461 515 3333 515C3206 515 3125 428 3125 291L3125 211C3125 73 3205 -13 3333 -13ZM3188 291C3191 394 3245 458 3333 458C3421 458 3475 394 3478 291ZM3676 0L3739 0L3739 305C3739 398 3808 454 3875 454C3955 454 3986 395 3986 317L3986 0L4048 0L4048 331C4048 439 3993 514 3890 514C3820 514 3770 475 3742 429L3739 429L3739 504L3676 504ZM4347 -14C4404 -14 4456 15 4489 61L4493 61L4493 0L4556 0L4556 500L4493 500L4493 438L4489 438C4456 484 4404 514 4347 514C4247 514 4167 426 4167 318L4167 181C4167 72 4247 -14 4347 -14ZM4230 184L4230 317C4230 398 4290 457 4362 457C4429 457 4493 398 4493 330L4493 171C4493 101 4429 43 4362 43C4290 43 4230 101 4230 184Z"/>
 </svg>

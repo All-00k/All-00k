@@ -1,0 +1,10 @@
+:root {
+ --ui:"Gravitica Light","Gravitica","Segoe UI",Arial,sans-serif;
+ --head:"Restful Silent","RestfulSilent",Georgia,serif;
+ font-synthesis:none;
+ --small:12px;
+ --regular:16px;
+ --display:24px;
+}
+body,text { font-family:var(--ui); font-weight:300; font-variant-numeric:tabular-nums }
+.heading,.signature { font-family:var(--head); font-weight:400 }

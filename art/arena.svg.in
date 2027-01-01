@@ -625,10 +625,10 @@
 <path d="M5-11 -7 1Q-9 4-5 7L-2 10Q2 13 7 8" fill="none" stroke="#fff9ed" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" />
 <path d="M-6 0Q-1-9 6-4" fill="none" stroke="#ffad31" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" />
 <path d="M-0.5 3L9 3" fill="none" stroke="#bcc7da" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /></g>
-<text x="228" y="40" fill="#fff9ed" font-size="19" font-weight="700" >LeetCode</text>
+<text x="228" y="40" fill="#fff9ed" font-size="16" font-weight="300" >LeetCode</text>
 <rect x="324" y="22" width="64" height="24" rx="12" fill="#522438" />
-<text x="356" y="39.6" fill="#ff8a9e" font-size="16" font-weight="700" text-anchor="middle">Hard</text>
-<text x="292" y="68" fill="#f1f4ff" font-size="19" font-weight="720" text-anchor="middle" letter-spacing="-.35">42. Trapping Rain Water</text>
+<text x="356" y="39.6" fill="#ff8a9e" font-size="16" font-weight="300" text-anchor="middle">Hard</text>
+<text x="292" y="68" fill="#f1f4ff" font-size="16" font-weight="300" text-anchor="middle" letter-spacing="-.35">42. Trapping Rain Water</text>
 <path d="M182 139L402 139" fill="none" stroke="#444a7c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
 <g opacity="0">
 <animate attributeName="opacity" values="0;0;1;1;0;0" dur="10.8s" repeatCount="indefinite" keyTimes="0;0.018519;0.025926;0.546296;0.553704;1"/>
@@ -947,7 +947,7 @@
 <g transform="translate(129 -101) scale(1)">
 <rect x="-22" y="-14" width="45" height="28" rx="8" fill="#fff9ed" />
 <path d="M-13 10 -16 20 -3 12Z" fill="#fff9ed" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
-<text x="0" y="5" fill="#10132c" font-size="15" font-weight="900" text-anchor="middle">GG!</text></g></g></g>
+<text x="0" y="5" fill="#10132c" font-size="16" font-weight="300" text-anchor="middle">GG!</text></g></g></g>
 <g transform="translate(584 151) scale(-1 1)">
 <rect x="10" y="-84" width="54" height="91" rx="10" fill="#151931" stroke="#333456" stroke-width="3"/>
 <rect x="13" y="-72" width="6" height="56" rx="3" fill="#ffca53" />
@@ -1002,16 +1002,16 @@
 <path d="M0 8 -11-3 -11-7 -6-10 -2-9 0-6 3-9 8-10 11-6 11-2Z" fill="#f34e6b" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /></g></g></g>
 <rect x="0" y="159" width="584" height="65" rx="0" fill="#10132a" />
 <path d="M0 159L584 159" fill="none" stroke="#424973" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
-<text x="21" y="188" fill="#54f2dc" font-size="20" font-weight="760" >Pirate</text>
+<text x="21" y="188" fill="#54f2dc" font-size="16" font-weight="300" >Pirate</text>
 <g>
 <animate attributeName="opacity" values="1;1;0;0;1;1" dur="10.8s" repeatCount="indefinite" keyTimes="0;0.525926;0.535185;0.964815;0.977778;1"/>
-<text x="249" y="187" fill="#d7dbf9" font-size="16.5" font-weight="650" text-anchor="end">Coding…</text></g>
+<text x="249" y="187" fill="#d7dbf9" font-size="16" font-weight="300" text-anchor="end">Coding…</text></g>
 <g opacity="0">
 <animate attributeName="opacity" values="0;0;1;1;0;0" dur="10.8s" repeatCount="indefinite" keyTimes="0;0.533333;0.540741;0.769444;0.776852;1"/>
-<text x="249" y="187" fill="#d7dbf9" font-size="16.5" font-weight="650" text-anchor="end">Testing…</text></g>
+<text x="249" y="187" fill="#d7dbf9" font-size="16" font-weight="300" text-anchor="end">Testing…</text></g>
 <g opacity="0">
 <animate attributeName="opacity" values="0;0;1;1;0;0" dur="10.8s" repeatCount="indefinite" keyTimes="0;0.774074;0.781481;0.959259;0.966667;1"/>
-<text x="249" y="187" fill="#64f2b5" font-size="16.5" font-weight="650" text-anchor="end">Accepted</text>
+<text x="249" y="187" fill="#64f2b5" font-size="16" font-weight="300" text-anchor="end">Accepted</text>
 <path d="M157 181l4 4 8-10" fill="none" stroke="#64f2b5" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" /></g>
 <rect x="21" y="198" width="20.5" height="8" rx="2" fill="#333854" />
 <rect x="21" y="198" width="20.5" height="8" rx="2" fill="#54f2dc" />
@@ -1061,16 +1061,16 @@
 <animate attributeName="opacity" values="0;0;1;1;0;0" dur="10.8s" repeatCount="indefinite" keyTimes="0;0.774074;0.781481;0.960185;0.967593;1"/>
 <rect x="228" y="198" width="20.5" height="8" rx="2" fill="#54f2dc" />
 <rect x="228" y="198" width="20.5" height="2" rx="1" fill="#fff" opacity=".36"/></g>
-<text x="335" y="188" fill="#ffca53" font-size="20" font-weight="760" >All-00k</text>
+<text x="335" y="188" fill="#ffca53" font-size="16" font-weight="300" >All-00k</text>
 <g>
 <animate attributeName="opacity" values="1;1;0;0;1;1" dur="10.8s" repeatCount="indefinite" keyTimes="0;0.475926;0.485185;0.964815;0.977778;1"/>
-<text x="563" y="187" fill="#d7dbf9" font-size="16.5" font-weight="650" text-anchor="end">Coding…</text></g>
+<text x="563" y="187" fill="#d7dbf9" font-size="16" font-weight="300" text-anchor="end">Coding…</text></g>
 <g opacity="0">
 <animate attributeName="opacity" values="0;0;1;1;0;0" dur="10.8s" repeatCount="indefinite" keyTimes="0;0.483333;0.490741;0.640741;0.648148;1"/>
-<text x="563" y="187" fill="#d7dbf9" font-size="16.5" font-weight="650" text-anchor="end">Testing…</text></g>
+<text x="563" y="187" fill="#d7dbf9" font-size="16" font-weight="300" text-anchor="end">Testing…</text></g>
 <g opacity="0">
 <animate attributeName="opacity" values="0;0;1;1;0;0" dur="10.8s" repeatCount="indefinite" keyTimes="0;0.64537;0.652778;0.959259;0.966667;1"/>
-<text x="563" y="187" fill="#64f2b5" font-size="16.5" font-weight="650" text-anchor="end">Accepted</text>
+<text x="563" y="187" fill="#64f2b5" font-size="16" font-weight="300" text-anchor="end">Accepted</text>
 <path d="M471 181l4 4 8-10" fill="none" stroke="#64f2b5" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" /></g>
 <rect x="335" y="198" width="20.5" height="8" rx="2" fill="#333854" />
 <rect x="335" y="198" width="20.5" height="8" rx="2" fill="#ffca53" />
@@ -1124,7 +1124,7 @@
 <g>
 <animate attributeName="opacity" values="1;1;0;0;1;1" dur="10.8s" repeatCount="indefinite" keyTimes="0;0.641667;0.651852;0.959259;0.973148;1"/>
 <path d="M0-28 26-14 26 13 0 28 -26 13 -26-14Z" fill="#282849" stroke="#7578a6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
-<text x="0" y="7" fill="#fff9ed" font-size="20" font-weight="900" text-anchor="middle" font-style="italic">VS</text></g>
+<text x="0" y="7" fill="#fff9ed" font-size="16" font-weight="300" text-anchor="middle" font-style="italic">VS</text></g>
 <g opacity="0">
 <animate attributeName="opacity" values="0;0;1;1;0;0" dur="10.8s" repeatCount="indefinite" keyTimes="0;0.65;0.657407;0.957407;0.964815;1"/>
 <path d="M-11-11H-18Q-18 2-8 2M11-11H18Q18 2 8 2" fill="none" stroke="#ffca53" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
@@ -1752,10 +1752,10 @@
 <path d="M5-11 -7 1Q-9 4-5 7L-2 10Q2 13 7 8" fill="none" stroke="#fff9ed" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" />
 <path d="M-6 0Q-1-9 6-4" fill="none" stroke="#ffad31" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" />
 <path d="M-0.5 3L9 3" fill="none" stroke="#bcc7da" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /></g>
-<text x="228" y="40" fill="#fff9ed" font-size="19" font-weight="700" >LeetCode</text>
+<text x="228" y="40" fill="#fff9ed" font-size="16" font-weight="300" >LeetCode</text>
 <rect x="324" y="22" width="64" height="24" rx="12" fill="#522438" />
-<text x="356" y="39.6" fill="#ff8a9e" font-size="16" font-weight="700" text-anchor="middle">Hard</text>
-<text x="292" y="68" fill="#f1f4ff" font-size="19" font-weight="720" text-anchor="middle" letter-spacing="-.35">42. Trapping Rain Water</text>
+<text x="356" y="39.6" fill="#ff8a9e" font-size="16" font-weight="300" text-anchor="middle">Hard</text>
+<text x="292" y="68" fill="#f1f4ff" font-size="16" font-weight="300" text-anchor="middle" letter-spacing="-.35">42. Trapping Rain Water</text>
 <path d="M182 139L402 139" fill="none" stroke="#444a7c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
 <g opacity="0">
 <g opacity=".64">
@@ -2036,7 +2036,7 @@
 <g transform="translate(129 -101) scale(1)">
 <rect x="-22" y="-14" width="45" height="28" rx="8" fill="#fff9ed" />
 <path d="M-13 10 -16 20 -3 12Z" fill="#fff9ed" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
-<text x="0" y="5" fill="#10132c" font-size="15" font-weight="900" text-anchor="middle">GG!</text></g></g></g>
+<text x="0" y="5" fill="#10132c" font-size="16" font-weight="300" text-anchor="middle">GG!</text></g></g></g>
 <g transform="translate(584 151) scale(-1 1)">
 <rect x="10" y="-84" width="54" height="91" rx="10" fill="#151931" stroke="#333456" stroke-width="3"/>
 <rect x="13" y="-72" width="6" height="56" rx="3" fill="#ffca53" />
@@ -2087,13 +2087,13 @@
 <path d="M0 8 -11-3 -11-7 -6-10 -2-9 0-6 3-9 8-10 11-6 11-2Z" fill="#f34e6b" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /></g></g></g>
 <rect x="0" y="159" width="584" height="65" rx="0" fill="#10132a" />
 <path d="M0 159L584 159" fill="none" stroke="#424973" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
-<text x="21" y="188" fill="#54f2dc" font-size="20" font-weight="760" >Pirate</text>
+<text x="21" y="188" fill="#54f2dc" font-size="16" font-weight="300" >Pirate</text>
 <g>
-<text x="249" y="187" fill="#d7dbf9" font-size="16.5" font-weight="650" text-anchor="end">Coding…</text></g>
+<text x="249" y="187" fill="#d7dbf9" font-size="16" font-weight="300" text-anchor="end">Coding…</text></g>
 <g opacity="0">
-<text x="249" y="187" fill="#d7dbf9" font-size="16.5" font-weight="650" text-anchor="end">Testing…</text></g>
+<text x="249" y="187" fill="#d7dbf9" font-size="16" font-weight="300" text-anchor="end">Testing…</text></g>
 <g opacity="0">
-<text x="249" y="187" fill="#64f2b5" font-size="16.5" font-weight="650" text-anchor="end">Accepted</text>
+<text x="249" y="187" fill="#64f2b5" font-size="16" font-weight="300" text-anchor="end">Accepted</text>
 <path d="M157 181l4 4 8-10" fill="none" stroke="#64f2b5" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" /></g>
 <rect x="21" y="198" width="20.5" height="8" rx="2" fill="#333854" />
 <rect x="21" y="198" width="20.5" height="8" rx="2" fill="#54f2dc" />
@@ -2134,13 +2134,13 @@
 <g opacity="0">
 <rect x="228" y="198" width="20.5" height="8" rx="2" fill="#54f2dc" />
 <rect x="228" y="198" width="20.5" height="2" rx="1" fill="#fff" opacity=".36"/></g>
-<text x="335" y="188" fill="#ffca53" font-size="20" font-weight="760" >All-00k</text>
+<text x="335" y="188" fill="#ffca53" font-size="16" font-weight="300" >All-00k</text>
 <g>
-<text x="563" y="187" fill="#d7dbf9" font-size="16.5" font-weight="650" text-anchor="end">Coding…</text></g>
+<text x="563" y="187" fill="#d7dbf9" font-size="16" font-weight="300" text-anchor="end">Coding…</text></g>
 <g opacity="0">
-<text x="563" y="187" fill="#d7dbf9" font-size="16.5" font-weight="650" text-anchor="end">Testing…</text></g>
+<text x="563" y="187" fill="#d7dbf9" font-size="16" font-weight="300" text-anchor="end">Testing…</text></g>
 <g opacity="0">
-<text x="563" y="187" fill="#64f2b5" font-size="16.5" font-weight="650" text-anchor="end">Accepted</text>
+<text x="563" y="187" fill="#64f2b5" font-size="16" font-weight="300" text-anchor="end">Accepted</text>
 <path d="M471 181l4 4 8-10" fill="none" stroke="#64f2b5" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" /></g>
 <rect x="335" y="198" width="20.5" height="8" rx="2" fill="#333854" />
 <rect x="335" y="198" width="20.5" height="8" rx="2" fill="#ffca53" />
@@ -2184,7 +2184,7 @@
 <g transform="translate(292 187) scale(1)">
 <g>
 <path d="M0-28 26-14 26 13 0 28 -26 13 -26-14Z" fill="#282849" stroke="#7578a6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
-<text x="0" y="7" fill="#fff9ed" font-size="20" font-weight="900" text-anchor="middle" font-style="italic">VS</text></g>
+<text x="0" y="7" fill="#fff9ed" font-size="16" font-weight="300" text-anchor="middle" font-style="italic">VS</text></g>
 <g opacity="0">
 <path d="M-11-11H-18Q-18 2-8 2M11-11H18Q18 2 8 2" fill="none" stroke="#ffca53" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
 <path d="M-12-15H12Q12 0 3 5V10H9V14H-9V10H-3V5Q-12 0-12-15Z" fill="#ffca53" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />

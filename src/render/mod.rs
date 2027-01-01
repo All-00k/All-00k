@@ -9,6 +9,7 @@ use crate::{
     engine, Result,
 };
 use base64::{engine::general_purpose::STANDARD, Engine};
+pub const TYPOGRAPHY: &str = include_str!("../typography.css");
 
 const INK: &str = "#e6edf3";
 const BODY: &str = "#b6c2cf";
@@ -72,13 +73,12 @@ impl Image {
 
 fn svg(w: i32, h: i32, alt: &str, body: String) -> Image {
     let title = esc(alt);
+    let typography = TYPOGRAPHY;
     let source = format!(
         r##"<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{title}">
 <title>{title}</title>
 <style>
-text{{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}}
-.heading{{letter-spacing:-.65px}}
-.mono{{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}}
+{typography}
 .still-player,.current{{display:none}}
 @media(prefers-reduced-motion:no-preference){{
 @keyframes flow{{from{{stroke-dashoffset:0}}to{{stroke-dashoffset:-731}}}}
@@ -125,17 +125,22 @@ fn frame(w: i32, h: i32) -> String {
 enum Face {
     Title,
     Body,
-    Mono,
+    Label,
+    Metric,
+    Signature,
 }
 use Face::*;
 
-// Use a conservative set of advance widths for system font fallbacks.
-// The viewBox handles continuous scaling. Recompute caps for narrow layouts.
-fn fit(text: &str, face: Face, cap: i32, width: i32) -> f64 {
-    let units: f64 = text
-        .chars()
+const SMALL: i32 = 12;
+const REGULAR: i32 = 16;
+const DISPLAY: i32 = 24;
+
+// Choose a smaller step for a long label. Never generate a fourth size.
+fn advance(text: &str, face: Face) -> f64 {
+    text.chars()
         .map(|c| match face {
-            Mono => 0.625,
+            Metric if c.is_ascii_digit() => 0.59,
+            Title if c.is_ascii_lowercase() => 0.52,
             _ => match c {
                 ' ' | '.' | ',' | 'i' | 'l' | '!' | ':' | '\'' | '’' | '·' => 0.29,
                 't' | 'f' | 'r' | 'j' | 'I' | '-' | '(' | ')' => 0.4,
@@ -145,8 +150,14 @@ fn fit(text: &str, face: Face, cap: i32, width: i32) -> f64 {
                 _ => 0.59,
             },
         })
-        .sum();
-    (f64::from(width) / units.max(1.0)).min(f64::from(cap))
+        .sum()
+}
+fn fit(text: &str, face: Face, cap: i32, width: i32) -> i32 {
+    let units = advance(text, face);
+    [DISPLAY, REGULAR, SMALL]
+        .into_iter()
+        .find(|&px| px <= cap && units * f64::from(px) <= f64::from(width))
+        .unwrap_or(SMALL)
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -162,12 +173,19 @@ fn label(
 ) -> String {
     let size = fit(s, face, cap, width);
     let (class, weight) = match face {
-        Title => ("heading", 650),
-        Body => ("body", 400),
-        Mono => ("mono", 500),
+        Title => ("heading", 400),
+        Body => ("body", 300),
+        Label => ("label", 300),
+        Metric => ("metric", 300),
+        Signature => ("signature", 400),
+    };
+    let length = if advance(s, face) * f64::from(size) > f64::from(width) {
+        format!(r#" textLength="{width}" lengthAdjust="spacingAndGlyphs""#)
+    } else {
+        String::new()
     };
     format!(
-        r#"<text class="{class}" x="{x}" y="{y}" font-size="{size:.1}" font-weight="{weight}" text-anchor="{anchor}" fill="{color}">{}</text>"#,
+        r#"<text class="{class}" x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" text-anchor="{anchor}" data-max="{width}" fill="{color}"{length}>{}</text>"#,
         esc(s)
     )
 }
@@ -192,7 +210,7 @@ pub fn wordmark(name: &str) -> Result<String> {
         let y = 6 + row as i32 * 79;
         let caps = line.to_ascii_uppercase();
         if !caps.bytes().all(|c| c.is_ascii_uppercase() || c == b' ') {
-            out += &text(3, y + 54, line, Title, 62, 538, GOLD);
+            out += &text(3, y + 54, line, Title, DISPLAY, 538, GOLD);
             continue;
         }
         let units = caps
@@ -240,6 +258,9 @@ fn scene(id: &str) -> Result<String> {
 
 fn logo(id: &str) -> &'static str {
     match id {
+        "menu" => {
+            r##"<path d="M-10 0 0-10 10 0M0-10V11" fill="none" stroke="#e7ae51" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>"##
+        }
         "characters" => {
             r##"<g fill="none" stroke="#e7ae51" stroke-width="2.5"><circle cy="-6" r="6"/><path d="M-11 12v-3a11 7 0 0 1 22 0v3Z"/></g>"##
         }
@@ -253,7 +274,7 @@ fn logo(id: &str) -> &'static str {
             r##"<g stroke="#e7ae51" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M-3-4 3-10A6 6 0 0 1 11-2L5 4M3 4-3 10A6 6 0 0 1-11 2L-5-4M-5 5 5-5"/></g>"##
         }
         "linkedin" => {
-            r##"<rect x="-13" y="-13" width="26" height="26" rx="4" fill="#70baff"/><text x="0" y="8" font-weight="900" text-anchor="middle" font-size="22" fill="#101023">in</text>"##
+            r##"<rect x="-13" y="-13" width="26" height="26" rx="4" fill="#70baff"/><text x="0" y="8" font-weight="300" text-anchor="middle" font-size="24" fill="#101023">in</text>"##
         }
         "leetcode" => {
             r##"<path d="M5 -13-9 1Q-13 5-8 10L-5 12Q0 16 6 10" fill="none" stroke="#ffb441" stroke-width="4"/><path d="M-2 3H11M-6-2Q0-9 7-3" fill="none" stroke="#f3f7ff" stroke-width="3"/>"##
@@ -262,7 +283,7 @@ fn logo(id: &str) -> &'static str {
             r##"<path d="M-3-5A7 7 0 1 0-1 0H-9M3-5A7 7 0 1 1 1 0H9M-4 0H5" fill="none" stroke="#51dc93" stroke-width="3"/>"##
         }
         "hackerrank" => {
-            r##"<path d="M0-14 13-7V7L0 14-13 7V-7Z" fill="#48da9d"/><text x="0" y="7" font-size="18" font-weight="900" text-anchor="middle" fill="#101023">H</text>"##
+            r##"<path d="M0-14 13-7V7L0 14-13 7V-7Z" fill="#48da9d"/><text x="0" y="7" font-size="16" font-weight="300" text-anchor="middle" fill="#101023">H</text>"##
         }
         "codechef" => {
             r##"<path d="M-9 6V1A5 5 0 0 1-6-9Q0-16 6-9A5 5 0 0 1 9 1V6ZM-9 10H9" fill="none" stroke="#efad84" stroke-width="3"/>"##
@@ -273,19 +294,21 @@ fn logo(id: &str) -> &'static str {
     }
 }
 pub fn button(id: &str, name: &str) -> Image {
-    let natural = 62 + name.len() as i32 * 11;
-    let w = if matches!(id, "characters" | "gameplay" | "stats" | "links") {
+    let w = if matches!(id, "characters" | "gameplay" | "stats" | "links" | "menu") {
         172
     } else {
-        natural
+        152
     };
-    let offset = (w - natural) / 2;
+    // Center the icon and caption together. Gravitica Light is narrower
+    // than the conservative advance used to fit fallback text.
+    let caption = (advance(name, Label) * f64::from(REGULAR) * 0.78).round() as i32;
+    let offset = (w - 64 - caption) / 2;
     let body = format!(
         r##"<rect x="1" y="1" width="{}" height="48" rx="12" fill="{PANEL}" stroke="#303e4d" stroke-width="2"/><g transform="translate({} 25) scale(.85)">{}</g>"##,
         w - 2,
         26 + offset,
         logo(id)
-    ) + &text(46 + offset, 32, name, Mono, 19, natural - 55, INK);
+    ) + &text(46 + offset, 31, name, Label, REGULAR, w - 48, INK);
     svg(w, 50, name, body)
 }
 
@@ -357,7 +380,7 @@ pub fn project(item: &Project, wide: bool, level: usize) -> Result<Image> {
         ty,
         &item.name,
         Title,
-        if wide { 22 } else { 16 },
+        if wide { DISPLAY } else { REGULAR },
         if wide { 280 } else { w - 2 * x },
         INK,
     );
@@ -365,8 +388,8 @@ pub fn project(item: &Project, wide: bool, level: usize) -> Result<Image> {
         if wide { w - x } else { x },
         level_y,
         &format!("LVL {level:02}"),
-        Mono,
-        if wide { 14 } else { 10 },
+        Label,
+        if wide { REGULAR } else { SMALL },
         80,
         accent,
         if wide { "end" } else { "start" },
@@ -385,9 +408,9 @@ pub fn project(item: &Project, wide: bool, level: usize) -> Result<Image> {
     let step = ((stack_start - body_y - UNIT) / copy.len().max(1) as i32).min(line_height);
     let cap = copy
         .iter()
-        .map(|s| fit(s, Body, (step - 3).min(if wide { 16 } else { 12 }), tw) as i32)
+        .map(|s| fit(s, Body, if wide { REGULAR } else { SMALL }, tw))
         .min()
-        .unwrap_or(24);
+        .unwrap_or(REGULAR);
     for (i, line) in copy.iter().enumerate() {
         s += &text(x, body_y + i as i32 * step, line, Body, cap, tw, BODY);
     }
@@ -396,8 +419,8 @@ pub fn project(item: &Project, wide: bool, level: usize) -> Result<Image> {
             x,
             stack_start + i as i32 * line_height,
             line,
-            Mono,
-            if wide { 14 } else { 10 },
+            Label,
+            if wide { REGULAR } else { SMALL },
             tw,
             DIM,
         );

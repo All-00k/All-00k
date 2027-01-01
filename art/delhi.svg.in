@@ -499,7 +499,7 @@
 <rect x="87" y="173" width="34" height="2" rx="0" fill="#ffd193" />
 <circle cx="104" cy="84" r="7" fill="#bc6052" />
 <circle cx="104" cy="84" r="4" fill="#f4a36c" />
-<text x="59" y="43" fill="#83455a" font-size="11" font-weight="800" text-anchor="middle" letter-spacing="2">INDIA</text></g>
+<text x="59" y="43" fill="#83455a" font-size="12" font-weight="300" text-anchor="middle" letter-spacing="2">INDIA</text></g>
 <path d="M1075 270V236Q1074 218 1098 208Q1123 219 1121 236V270Z" fill="#463657" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
 <path d="M1098 212L1098 198" fill="none" stroke="#463657" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
 <path d="M1129 270V236Q1128 218 1152 208Q1177 219 1175 236V270Z" fill="#463657" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />

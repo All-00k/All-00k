@@ -1,9 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480" role="img" aria-label="A pirate on the rooftops of Delhi at dusk.">
 <title>A pirate on the rooftops of Delhi at dusk.</title>
 <style>
-text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
-.heading{letter-spacing:-.65px}
-.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+:root {
+ --ui:"Gravitica Light","Gravitica","Segoe UI",Arial,sans-serif;
+ --head:"Restful Silent","RestfulSilent",Georgia,serif;
+ font-synthesis:none;
+ --small:12px;
+ --regular:16px;
+ --display:24px;
+}
+body,text { font-family:var(--ui); font-weight:300; font-variant-numeric:tabular-nums }
+.heading,.signature { font-family:var(--head); font-weight:400 }
+
 .still-player,.current{display:none}
 @media(prefers-reduced-motion:no-preference){
 @keyframes flow{from{stroke-dashoffset:0}to{stroke-dashoffset:-731}}
@@ -757,7 +765,7 @@ text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Ari
 <rect x="87" y="173" width="34" height="2" rx="0" fill="#ffd193" />
 <circle cx="104" cy="84" r="7" fill="#bc6052" />
 <circle cx="104" cy="84" r="4" fill="#f4a36c" />
-<text x="59" y="43" fill="#83455a" font-size="11" font-weight="800" text-anchor="middle" letter-spacing="2">INDIA</text></g>
+<path aria-label="INDIA" data-family="Gravitica Light" data-size="12" fill="#83455a" transform="translate(45.54 43) scale(0.0120000 -0.0120000)" d="M86 0L149 0L149 700L86 700ZM317 0L380 0L380 576L382 576L687 0L753 0L753 700L690 700L690 124L688 124L381 700L317 700ZM918 0L1095 0C1275 0 1363 116 1363 351C1363 585 1275 700 1095 700L918 700ZM981 60L981 640L1092 640C1235 640 1303 546 1303 350C1303 156 1234 60 1092 60ZM1498 0L1561 0L1561 700L1498 700ZM1665 0L1728 0L1794 195L2097 195L2163 0L2226 0L1988 700L1903 700ZM1814 255L1942 633L1950 633L2077 255Z"/></g>
 <path d="M1075 270V236Q1074 218 1098 208Q1123 219 1121 236V270Z" fill="#463657" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
 <path d="M1098 212L1098 198" fill="none" stroke="#463657" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
 <path d="M1129 270V236Q1128 218 1152 208Q1177 219 1175 236V270Z" fill="#463657" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />

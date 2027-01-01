@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="172" height="50" viewBox="0 0 172 50" role="img" aria-label="Back to start">
+<title>Back to start</title>
+<style>
+:root {
+ --ui:"Gravitica Light","Gravitica","Segoe UI",Arial,sans-serif;
+ --head:"Restful Silent","RestfulSilent",Georgia,serif;
+ font-synthesis:none;
+ --small:12px;
+ --regular:16px;
+ --display:24px;
+}
+body,text { font-family:var(--ui); font-weight:300; font-variant-numeric:tabular-nums }
+.heading,.signature { font-family:var(--head); font-weight:400 }
+
+.still-player,.current{display:none}
+@media(prefers-reduced-motion:no-preference){
+@keyframes flow{from{stroke-dashoffset:0}to{stroke-dashoffset:-731}}
+.pulse use{animation:flow 9s linear infinite}
+.pulse use:nth-child(2){animation-delay:-3s}
+.pulse use:nth-child(3){animation-delay:-6s}
+@keyframes breathe{to{transform:translateY(.65px)}}
+@keyframes ready{0%,68%,100%{transform:rotate(-1deg)}82%{transform:rotate(-23deg)}}
+.breathe{animation:breathe 1.85s ease-in-out infinite alternate}
+.wrist{transform-origin:1px 2px;animation:ready 6.6s ease-in-out infinite}
+@keyframes float{to{transform:translateY(-5px)}}
+@keyframes twinkle{from{opacity:.26}to{opacity:.92}}
+@keyframes charge{0%{stroke-dashoffset:20}28%,100%{stroke-dashoffset:-104}}
+.current{display:inline;stroke:#48e6d3;stroke-width:3.6;stroke-dasharray:16 120;stroke-dashoffset:20;animation:charge 5s linear infinite;filter:drop-shadow(0 0 3px #37cebc)}
+.idle{animation:float 2.4s ease-in-out infinite alternate}
+.glint{animation:twinkle 2.8s ease-in-out infinite alternate}
+}
+@media(prefers-reduced-motion:reduce){.motion{display:none}.still-player{display:inline}}
+</style>
+<rect x="1" y="1" width="170" height="48" rx="12" fill="#0e1c2b" stroke="#303e4d" stroke-width="2"/><g transform="translate(39 25) scale(.85)"><path d="M-10 0 0-10 10 0M0-10V11" fill="none" stroke="#e7ae51" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g><path aria-label="Back to start" data-family="Gravitica Light" data-size="16" fill="#e6edf3" transform="translate(59.00 31) scale(0.0160000 -0.0160000)" d="M84 0L325 0C452 0 529 71 529 187C529 270 483 341 408 364L408 368C471 387 507 449 507 524C507 640 439 700 307 700L84 700ZM147 60L147 330L322 330C411 330 468 274 468 190C468 106 411 60 322 60ZM147 390L147 640L300 640C393 640 446 599 446 518C446 435 396 390 300 390ZM804 -14C861 -14 913 15 946 61L950 61L950 0L1013 0L1013 500L950 500L950 438L946 438C913 484 861 514 804 514C704 514 624 426 624 318L624 181C624 72 704 -14 804 -14ZM687 184L687 317C687 398 747 457 819 457C886 457 950 398 950 330L950 171C950 101 886 43 819 43C747 43 687 101 687 184ZM1357 -14C1461 -14 1531 45 1547 143L1483 143L1481 137C1463 84 1418 44 1355 44C1264 44 1213 109 1213 225L1213 274C1213 390 1264 456 1355 456C1416 456 1466 417 1481 363L1483 356L1547 356C1530 455 1460 514 1357 514C1225 514 1150 431 1150 284L1150 216C1150 71 1226 -14 1357 -14ZM1675 0L1738 0L1738 234L1980 -1L2064 -1L1802 252L2064 500L1980 500L1738 270L1738 700L1675 700ZM2555 -7L2555 46C2475 34 2439 61 2439 134L2439 440L2548 440L2548 500L2439 500L2439 648L2375 648L2375 500L2302 500L2302 440L2375 440L2375 130C2375 85 2385 53 2403 31C2435 -8 2504 -19 2555 -7ZM2850 -14C2972 -14 3050 73 3050 210L3050 290C3050 428 2973 514 2850 514C2728 514 2650 427 2650 290L2650 210C2650 72 2727 -14 2850 -14ZM2713 218L2713 282C2713 389 2763 456 2850 456C2937 456 2987 389 2987 282L2987 218C2987 109 2938 44 2850 44C2763 44 2713 109 2713 218ZM3545 -14C3659 -14 3732 46 3732 138C3732 209 3689 252 3597 273L3527 289C3460 304 3433 331 3433 375C3433 428 3477 462 3544 462C3605 462 3647 435 3660 388L3720 388C3707 466 3642 514 3546 514C3439 514 3370 458 3370 371C3370 301 3413 253 3498 234L3574 217C3638 203 3669 177 3669 129C3669 75 3618 39 3548 39C3483 39 3437 67 3422 115L3357 115C3370 35 3441 -14 3545 -14ZM4069 -7L4069 46C3989 34 3953 61 3953 134L3953 440L4062 440L4062 500L3953 500L3953 648L3889 648L3889 500L3816 500L3816 440L3889 440L3889 130C3889 85 3899 53 3917 31C3949 -8 4018 -19 4069 -7ZM4335 -14C4392 -14 4444 15 4477 61L4481 61L4481 0L4544 0L4544 500L4481 500L4481 438L4477 438C4444 484 4392 514 4335 514C4235 514 4155 426 4155 318L4155 181C4155 72 4235 -14 4335 -14ZM4218 184L4218 317C4218 398 4278 457 4350 457C4417 457 4481 398 4481 330L4481 171C4481 101 4417 43 4350 43C4278 43 4218 101 4218 184ZM4704 2L4767 2L4767 270C4767 368 4854 437 4953 437L4953 500C4859 500 4801 452 4770 394L4767 394L4767 500L4704 500ZM5263 -7L5263 46C5183 34 5147 61 5147 134L5147 440L5256 440L5256 500L5147 500L5147 648L5083 648L5083 500L5010 500L5010 440L5083 440L5083 130C5083 85 5093 53 5111 31C5143 -8 5212 -19 5263 -7Z"/>
+</svg>

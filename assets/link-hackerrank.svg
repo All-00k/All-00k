@@ -1,9 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="172" height="50" viewBox="0 0 172 50" role="img" aria-label="HackerRank">
+<svg xmlns="http://www.w3.org/2000/svg" width="152" height="50" viewBox="0 0 152 50" role="img" aria-label="HackerRank">
 <title>HackerRank</title>
 <style>
-text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
-.heading{letter-spacing:-.65px}
-.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+:root {
+ --ui:"Gravitica Light","Gravitica","Segoe UI",Arial,sans-serif;
+ --head:"Restful Silent","RestfulSilent",Georgia,serif;
+ font-synthesis:none;
+ --small:12px;
+ --regular:16px;
+ --display:24px;
+}
+body,text { font-family:var(--ui); font-weight:300; font-variant-numeric:tabular-nums }
+.heading,.signature { font-family:var(--head); font-weight:400 }
+
 .still-player,.current{display:none}
 @media(prefers-reduced-motion:no-preference){
 @keyframes flow{from{stroke-dashoffset:0}to{stroke-dashoffset:-731}}
@@ -23,5 +31,5 @@ text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Ari
 }
 @media(prefers-reduced-motion:reduce){.motion{display:none}.still-player{display:inline}}
 </style>
-<rect x="1" y="1" width="170" height="48" rx="12" fill="#0e1c2b" stroke="#303e4d" stroke-width="2"/><g transform="translate(26 25) scale(.85)"><path d="M0-14 13-7V7L0 14-13 7V-7Z" fill="#48da9d"/><text x="0" y="7" font-size="18" font-weight="900" text-anchor="middle" fill="#101023">H</text></g><text class="mono" x="46" y="32" font-size="18.7" font-weight="500" text-anchor="start" fill="#e6edf3">HackerRank</text>
+<rect x="1" y="1" width="150" height="48" rx="12" fill="#0e1c2b" stroke="#303e4d" stroke-width="2"/><g transform="translate(32 25) scale(.85)"><path d="M0-14 13-7V7L0 14-13 7V-7Z" fill="#48da9d"/><path aria-label="H" data-family="Gravitica Light" data-size="16" fill="#101023" transform="translate(-4.86 7) scale(0.0160000 -0.0160000)" d="M84 0L147 0L147 320L461 320L461 0L524 0L524 700L461 700L461 380L147 380L147 700L84 700Z"/></g><path aria-label="HackerRank" data-family="Gravitica Light" data-size="16" fill="#e6edf3" transform="translate(52.00 31) scale(0.0160000 -0.0160000)" d="M84 0L147 0L147 320L461 320L461 0L524 0L524 700L461 700L461 380L147 380L147 700L84 700ZM836 -14C893 -14 945 15 978 61L982 61L982 0L1045 0L1045 500L982 500L982 438L978 438C945 484 893 514 836 514C736 514 656 426 656 318L656 181C656 72 736 -14 836 -14ZM719 184L719 317C719 398 779 457 851 457C918 457 982 398 982 330L982 171C982 101 918 43 851 43C779 43 719 101 719 184ZM1389 -14C1493 -14 1563 45 1579 143L1515 143L1513 137C1495 84 1450 44 1387 44C1296 44 1245 109 1245 225L1245 274C1245 390 1296 456 1387 456C1448 456 1498 417 1513 363L1515 356L1579 356C1562 455 1492 514 1389 514C1257 514 1182 431 1182 284L1182 216C1182 71 1258 -14 1389 -14ZM1707 0L1770 0L1770 234L2012 -1L2096 -1L1834 252L2096 500L2012 500L1770 270L1770 700L1707 700ZM2359 -13C2453 -13 2522 35 2552 116L2482 116C2458 71 2416 45 2359 45C2268 45 2214 110 2214 219L2214 237L2567 237L2567 291C2567 429 2487 515 2359 515C2232 515 2151 428 2151 291L2151 211C2151 73 2231 -13 2359 -13ZM2214 291C2217 394 2271 458 2359 458C2447 458 2501 394 2504 291ZM2702 2L2765 2L2765 270C2765 368 2852 437 2951 437L2951 500C2857 500 2799 452 2768 394L2765 394L2765 500L2702 500ZM3056 0L3119 0L3119 305L3255 305L3430 0L3496 0L3322 307C3434 320 3496 389 3496 503C3496 630 3419 700 3283 700L3056 700ZM3119 365L3119 640L3277 640C3388 640 3436 593 3436 503C3436 414 3388 365 3277 365ZM3773 -14C3830 -14 3882 15 3915 61L3919 61L3919 0L3982 0L3982 500L3919 500L3919 438L3915 438C3882 484 3830 514 3773 514C3673 514 3593 426 3593 318L3593 181C3593 72 3673 -14 3773 -14ZM3656 184L3656 317C3656 398 3716 457 3788 457C3855 457 3919 398 3919 330L3919 171C3919 101 3855 43 3788 43C3716 43 3656 101 3656 184ZM4142 0L4205 0L4205 305C4205 398 4274 454 4341 454C4421 454 4452 395 4452 317L4452 0L4514 0L4514 331C4514 439 4459 514 4356 514C4286 514 4236 475 4208 429L4205 429L4205 504L4142 504ZM4665 0L4728 0L4728 234L4970 -1L5054 -1L4792 252L5054 500L4970 500L4728 270L4728 700L4665 700Z"/>
 </svg>

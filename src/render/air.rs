@@ -144,11 +144,11 @@ pub(super) fn scene() -> Result<String> {
         write!(route, r##"<g data-stop="{name}" transform="translate({x} {y})">
             <use href="#air-pad"/>
             <g opacity="{visible}">{show}<use href="#air-active"/></g>
-            <text y="26" fill="#f5f9ff" font-size="16.5" text-anchor="middle" font-weight="700" stroke="#071631" stroke-width="5" stroke-linejoin="round" paint-order="stroke">{name}</text>
+            <text y="26" fill="#f5f9ff" font-size="16" text-anchor="middle" font-weight="300" stroke="#071631" stroke-width="5" stroke-linejoin="round" paint-order="stroke">{name}</text>
         </g>"##).unwrap();
         write!(screen, r##"<g data-forecast="{name}" opacity="{visible}">{show}
-            <text x="480" y="83" text-anchor="middle" font-size="22" font-weight="660" fill="#f4f9ff">{name}</text>
-            <text x="480" y="125" text-anchor="middle" font-weight="830" font-size="44" fill="{color}">{}<tspan dx="7" font-size="20" font-weight="650">AQI</tspan></text>
+            <text x="480" y="83" text-anchor="middle" font-size="16" font-weight="300" fill="#f4f9ff">{name}</text>
+            <text x="480" y="119" text-anchor="middle" font-weight="300" font-size="24" fill="{color}">{} AQI</text>
         </g>"##,samples[0]).unwrap();
     }
     screen += &plot();

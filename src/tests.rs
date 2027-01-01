@@ -165,10 +165,11 @@ fn preview_is_standalone_and_readme_links_only_public_projects() {
         page.preview.matches("data:image/svg+xml;base64,").count(),
         page.site.matches("assets/").count()
     );
-    assert_eq!(page.preview.matches("data:font/woff2;base64,").count(), 2);
+    assert!(!page.preview.contains("data:font/"));
     assert!(!page.preview.contains("url(\"fonts/"));
-    assert!(page.preview.contains("The JetBrains Mono Project Authors"));
-    assert!(page.preview.contains("The Inter Project Authors"));
+    assert!(page.site.contains(r#"data-family="Gravitica Light""#));
+    assert!(page.site.contains(r#"data-family="Restful Silent""#));
+    assert!(!page.site.contains(r#"<span class="typeset"><span><span"#));
     assert!(!page.site.contains("{{"));
     assert!(page.site.contains(&render::wordmark(&p.name).unwrap()));
     assert!(page.images["delhi"]
@@ -192,6 +193,64 @@ fn preview_is_standalone_and_readme_links_only_public_projects() {
         }
     }
 }
+
+#[test]
+fn profile_uses_three_sizes_and_light_or_regular_text() {
+    let (p, data) = fixture();
+    let page = publish::generate(&p, &data).unwrap();
+    let mut sizes = std::collections::BTreeSet::new();
+    for (key, image) in &page.images {
+        let doc = roxmltree::Document::parse(&image.svg).unwrap();
+        for node in doc.descendants() {
+            for attr in ["font-size", "data-size"] {
+                if let Some(size) = node.attribute(attr) {
+                    sizes.insert(size.parse::<u32>().unwrap());
+                }
+            }
+            if let Some(weight) = node.attribute("font-weight") {
+                assert!(matches!(weight, "300" | "400"), "{key} uses {weight}");
+            }
+            if let Some(face) = node.attribute("data-family") {
+                assert!(
+                    matches!(face, "Gravitica Light" | "Restful Silent"),
+                    "{key} uses {face}"
+                );
+            }
+        }
+    }
+    assert_eq!(sizes, [12, 16, 24].into());
+    for token in [
+        "--small:12px",
+        "--regular:16px",
+        "--display:24px",
+        "font-synthesis:none",
+    ] {
+        assert!(page.site.contains(token));
+    }
+}
+
+#[test]
+fn scheduled_rating_and_solved_updates_keep_the_light_numerals() {
+    let (p, mut data) = fixture();
+    data.codechef = Some(data::CodeChef {
+        solved: 872,
+        rating: Some(1643),
+    });
+    let page = publish::generate(&p, &data).unwrap();
+    for key in [
+        "player-codechef",
+        "player-codechef-narrow",
+        "player-codechef-still",
+    ] {
+        let svg = &page.images[key].svg;
+        for label in ["872", "Rating 1643"] {
+            assert!(svg.contains(&format!(
+                r#"aria-label="{label}" data-family="Gravitica Light""#
+            )));
+        }
+    }
+}
+
 #[test]
 fn circuit_type_is_scalable_and_has_a_readable_fallback() {
     let type_svg = render::wordmark("Alok Singh Yadav").unwrap();

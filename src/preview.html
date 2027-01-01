@@ -6,8 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080f19">
 <style>
-@font-face { font-family:Inter; src:url("fonts/inter.woff2") format("woff2"); font-weight:100 900; font-display:swap }
-@font-face { font-family:"JetBrains Mono"; src:url("fonts/jetbrains-mono.woff2") format("woff2"); font-weight:100 800; font-display:swap }
+{{typography}}
 * { box-sizing:border-box }
 html { cursor:default }
 a[href],label { cursor:pointer; -webkit-tap-highlight-color:transparent }
@@ -19,10 +18,9 @@ a[href]:active,label:active { filter:brightness(1.1) }
  --gap:calc(4 * var(--unit)); --gutter:var(--gap);
  --section-space:calc(8 * var(--unit));
  --radius:16px;
- --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
  --ease:cubic-bezier(.22,.7,.2,1);
 }
-body { margin:0; background:var(--night); color:var(--ink); font:16px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; -webkit-font-smoothing:antialiased }
+body { margin:0; background:var(--night); color:var(--ink); font:300 var(--regular)/1.5 var(--ui); -webkit-font-smoothing:antialiased }
 body:has(#codechef:checked) { --accent:#b4a5ff }
 body:has(#gfg:checked) { --accent:var(--signal) }
 /* Copper and teal traces stay behind the content. Each side shares one path set. */
@@ -57,11 +55,11 @@ nav { position:sticky; top:0; z-index:4; overflow-x:clip; background:#080f19f7; 
 .bar,.brand,.navlinks,.pause,nav a { display:flex; align-items:center }
 .bar { min-height:72px; justify-content:space-between; gap:18px }
 nav a,.pause { min-height:44px }
-.brand { gap:11px; font:500 16px/1.3 var(--mono) }
+.brand { gap:11px }
 .brand img { width:36px; height:36px; border:1px solid #5a4524; border-radius:50% }
-.navlinks { gap:clamp(21px,3.5vw,44px); color:var(--muted); font-weight:500; font-size:15px }
+.navlinks { gap:clamp(21px,3.5vw,44px); color:var(--muted) }
 nav a:hover,.pause:hover,footer a:hover { color:var(--accent) }
-.pause { min-width:100px; justify-content:center; gap:10px; border:1px solid var(--line); border-radius:10px; background:var(--panel); color:var(--muted); font:500 14px var(--mono) }
+.pause { min-width:100px; justify-content:center; gap:10px; border:1px solid var(--line); border-radius:10px; background:var(--panel); color:var(--muted) }
 .pause::before { content:""; width:4px; height:13px; border-inline:3px solid var(--accent) }
 .pause:has(:checked)::before { width:0; height:0; border:7px solid transparent; border-left:11px solid var(--accent); border-right:0 }
 .pause:has(:checked) .off,.on,.fixed,.current { display:none }
@@ -73,25 +71,28 @@ body:has(#freeze:checked) .live { display:none }
 .track i:nth-of-type(1){left:25%}.track i:nth-of-type(2){left:50%}.track i:nth-of-type(3){left:75%}.track i:last-of-type{left:100%}
 .runner { display:block; position:relative }
 .runner svg { position:absolute; left:-16px; top:-15px; width:32px; height:32px; filter:drop-shadow(0 2px #070c19) }
-.runner svg,.chosen span,.actions a:not(.go) { display:none }
+.runner svg,.chosen>span,.actions a:not(.go) { display:none }
 body:has(#leetcode:checked) .leetcode,body:has(#codechef:checked) .codechef,body:has(#gfg:checked) .gfg { display:flex }
 main { padding:var(--gutter) 0 var(--section-space) }
 header { position:relative; isolation:isolate; overflow:hidden; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius) }
 .landscape { position:absolute; z-index:-1; bottom:0; width:100% }
 .landscape img { aspect-ratio:5/2 }
 .intro { min-height:clamp(310px,36.8vw,344px); display:flex; flex-direction:column; align-items:flex-start; justify-content:center; padding:clamp(23px,2.3vw,30px) 4.5% }
-.meta { display:flex; align-items:center; gap:9px; color:var(--gold); margin:0; font:500 clamp(13px,1.3vw,15px)/1.5 var(--mono) }
-.meta::before { content:"//"; color:#bb9152; margin-right:2px }
+.meta { display:flex; align-items:center; gap:9px; color:var(--gold); margin:0 }
+.meta::before { content:""; height:.85em; width:.24em; border-inline:1px solid #bb9152; transform:skew(-20deg); margin-inline:3px 5px }
 .lives { height:16px; width:62px; margin-left:12px }
-h1 { margin:clamp(14px,1.6vw,19px) 0 0; width:50% }
+h1 { font-size:var(--display); margin:clamp(14px,1.6vw,19px) 0 0; width:50% }
 h1 svg { width:100%; display:block; overflow:visible }
-.tag { margin:clamp(13px,1.35vw,18px) 0 clamp(17px,1.8vw,21px); color:#cbd4de; font-size:clamp(17px,1.85vw,20px); line-height:1.42; letter-spacing:-.02em }
-.start,.actions a { display:flex; align-items:center; justify-content:center; gap:12px; min-height:46px; padding:9px 21px; border-radius:10px; font:500 15px/1.4 var(--mono) }
+.tag { margin:16px 0 24px; color:#dbe5f0; font-size:var(--display); line-height:1.32; max-width:52% }
+.start,.actions a { display:flex; align-items:center; justify-content:center; gap:12px; min-height:46px; padding:9px 21px; border-radius:10px }
 .start { background:var(--gold); color:#10171f }
-.start svg { width:13px; fill:currentColor }
+.start>svg { width:13px; fill:currentColor }
+.typeset { display:inline-block; position:relative; vertical-align:middle; line-height:1 }
+.typeset>span { position:absolute; inset:0; opacity:0; white-space:nowrap; overflow:hidden }
+.typeset>svg { display:block; overflow:visible }
 .start:hover { background:#ffcb77; box-shadow:0 6px 24px #e0a84722 }
 section { display:grid; grid-template-columns:minmax(0,1fr); gap:var(--gap); margin-top:var(--section-space) }
-h2 { font-size:clamp(24px,2.3vw,30px); line-height:40px; font-weight:460; margin:0; letter-spacing:-.035em }
+h2 { font:400 var(--display)/40px var(--head); margin:0; letter-spacing:-.025em }
 
 fieldset { border:0; padding:0; margin:0; min-width:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gap) }
 fieldset label { display:block; border-radius:var(--radius) }
@@ -102,15 +103,15 @@ fieldset label:hover:not(:has(:checked)),article a:hover,#stats a:hover,footer a
 .actions,footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:16px }
 .selection { display:flex; flex-direction:column; justify-content:center; align-items:center; gap:16px; border-radius:var(--radius);
  background:linear-gradient(115deg,#112031cc,#0c1725dd); border:1px dashed #42586c }
-.chosen { color:var(--accent); font:600 14px/24px var(--mono) }
-.chosen span { gap:8px; align-items:center }
-.chosen span::before { content:""; width:7px; height:7px; border-radius:50%; background:currentColor; box-shadow:0 0 10px currentColor }
-.actions a { padding-inline:16px; min-height:48px; border:1px solid #334050; background:var(--panel); font-size:14px }
+.chosen { color:var(--accent); line-height:24px }
+.chosen>span { gap:8px; align-items:center }
+.chosen>span::before { content:""; width:7px; height:7px; border-radius:50%; background:currentColor; box-shadow:0 0 10px currentColor }
+.actions a { padding-inline:16px; min-height:48px; border:1px solid #334050; background:var(--panel) }
 .actions .go { background:var(--accent); color:#10171f; border-color:var(--accent) }
 
 .actions a:hover { border-color:var(--accent); filter:brightness(1.09) }
 article a,#stats a { display:block; border-radius:var(--radius) }
-footer { margin-top:var(--section-space); padding-top:var(--gap); border-top:1px solid var(--line); font:500 14px var(--mono) }
+footer { margin-top:var(--section-space); padding-top:var(--gap); border-top:1px solid var(--line) }
 footer a { display:flex; min-height:44px; align-items:center; border-radius:10px }
 footer img { height:44px; width:auto }
 footer>a:last-child { margin-left:14px; color:var(--muted) }
@@ -119,30 +120,30 @@ footer>a:last-child { margin-left:14px; color:var(--muted) }
 #gameplay article:last-of-type:nth-of-type(odd) { grid-column:1/-1; justify-self:center; width:calc((100% - var(--gap))/2) }
 @media(min-width:701px) and (max-width:927px){
  :root { --gap:calc(3 * var(--unit)); --section-space:calc(6 * var(--unit)) }
- .navlinks { gap:20px; font-size:14px }
+ .navlinks { gap:20px }
  .landscape { width:108%; left:-2% }
  h1 { width:49% }
- .actions a { font-size:13px }
+ .tag { font-size:var(--regular) }
 }
 @media(max-width:700px){
  :root { --inset:120px; --radius:8px; --gap:calc(2 * var(--unit)); --section-space:calc(5 * var(--unit)) }
  h2 { line-height:32px }
  fieldset label::after { top:8px; right:8px; width:8px; height:8px }
  .bar { display:grid; grid-template-columns:1fr auto; padding:6px 0 3px; gap:0 }
- .navlinks { grid-column:1/-1; grid-row:2; justify-content:space-between; gap:6px; font-size:clamp(13px,3.5vw,15px) }
+ .navlinks { grid-column:1/-1; grid-row:2; justify-content:space-between; gap:6px; font-size:var(--small) }
  .brand img { width:31px; height:31px }
- .pause { font-size:12px; min-width:91px }
+ .pause { font-size:var(--small); min-width:91px }
  .intro { min-height:0; padding:24px 6% 58vw }
  .landscape { width:183%; left:-79% }
  h1 { width:100%; margin-top:19px }
- .tag { font-size:clamp(16px,4.3vw,21px); margin:12px 0 18px }
- .start { min-height:44px; font-size:14px; padding-inline:18px }
- .meta { font-size:13px } .lives { height:14px; width:54px }
+ .tag { font-size:var(--regular); max-width:100%; margin:16px 0 }
+ .start { min-height:44px; padding-inline:18px }
+ .meta { font-size:var(--small) } .lives { height:14px; width:54px }
  .board { width:38vw; opacity:.42 }
  .selection { gap:8px }
- .chosen { font-size:clamp(11px,2.9vw,15px) }
+ .chosen { font-size:var(--small) }
  .actions { flex-direction:column-reverse; gap:8px; align-self:stretch; padding-inline:8px }
- .actions a { width:100%; padding-inline:8px; font-size:clamp(11.5px,3.2vw,14px); gap:8px }
+ .actions a { width:100%; padding-inline:8px; font-size:var(--small); gap:8px }
  .runner svg { width:26px; height:26px; top:-12px; left:-13px }
  footer { gap:8px }
  footer>a:last-child { justify-content:center; margin:8px 0; width:100% }
@@ -206,7 +207,7 @@ body:has(#freeze:checked) .track { display:none }
    <use href="#heart" x="36"/><use href="#heart" x="72"/></svg>
   </p>
   <h1 aria-label="{{name}}"><svg viewBox="0 0 544 152" aria-hidden="true">{{wordmark}}</svg></h1>
-  <p class="tag">{{tagline}}</p>
+  <p class="tag signature">{{tagline}}</p>
   <a class="start" href="#characters"><svg aria-hidden="true" viewBox="0 0 14 18"><path d="M1 1L13 9 1 17Z"/></svg>Start game</a>
  </div>
 </header>
