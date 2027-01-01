@@ -2,7 +2,7 @@ name: Update profile
 
 on:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -10,6 +10,7 @@ on:
       - profile.json
       - src/**
       - art/**
+      - fonts/**
       - engine/**
       - assets/arena-player.png
       - Cargo.toml
@@ -28,11 +29,22 @@ jobs:
   refresh:
     if: github.repository == 'All-00k/All-00k' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v6
-      - run: cargo test --locked
-      - run: cargo run --locked
+      - name: Test data readers, SVG assets and navigation
+        run: cargo test --locked
+      - name: Refresh GitHub, LeetCode, CodeChef and GeeksforGeeks
+        run: cargo run --locked
+      - name: Summarize the rendered cards
+        run: |
+          jq -r '
+            "### Character select",
+            (if .leetcode then "- LeetCode · \(.leetcode.All) solved (\(.leetcode.Easy) easy, \(.leetcode.Medium) medium, \(.leetcode.Hard) hard)" else "- LeetCode unavailable" end),
+            (if .codechef then "- CodeChef · \(.codechef.solved) solved" + (if .codechef.rating then " · rating \(.codechef.rating)" else "" end) else "- CodeChef unavailable" end),
+            (if .gfg then "- GeeksforGeeks · \(.gfg.solved) solved · score \(.gfg.score)" else "- GeeksforGeeks unavailable" end),
+            "- GitHub · \(.repositories.total) public projects · calendar through \(.calendar[-1][0])"
+          ' assets/activity.json >> "$GITHUB_STEP_SUMMARY"
       - name: Save changed images and public data
         run: |
           git add -- README.md index.html assets
@@ -43,4 +55,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update public profile statistics"
+          # A new push to main will run its own refresh. Never overwrite it.
           git push origin HEAD:main

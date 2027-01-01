@@ -1,11 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="540" height="509" viewBox="0 0 540 509" role="img" aria-label="Latest project pushes. who_joined 2026-12-28, app 2026-11-02, stubble-alertt 2026-10-28, JAFF-ext 2026-03-07">
 <title>Latest project pushes. who_joined 2026-12-28, app 2026-11-02, stubble-alertt 2026-10-28, JAFF-ext 2026-03-07</title>
 <style>
-text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
 .heading{letter-spacing:-.65px}
-.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
 .still-player,.current{display:none}
 @media(prefers-reduced-motion:no-preference){
+@keyframes flow{from{stroke-dashoffset:0}to{stroke-dashoffset:-731}}
+.pulse use{animation:flow 9s linear infinite}
+.pulse use:nth-child(2){animation-delay:-3s}
+.pulse use:nth-child(3){animation-delay:-6s}
 @keyframes breathe{to{transform:translateY(.65px)}}
 @keyframes ready{0%,68%,100%{transform:rotate(-1deg)}82%{transform:rotate(-23deg)}}
 .breathe{animation:breathe 1.85s ease-in-out infinite alternate}
@@ -19,7 +23,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 }
 @media(prefers-reduced-motion:reduce){.motion{display:none}.still-player{display:inline}}
 </style>
-<rect x="1" y="1" width="538" height="507" rx="18" fill="#111821" stroke="#2b3745" stroke-width="2"/><defs>
+<rect x="1" y="1" width="538" height="507" rx="18" fill="#0e1c2b" stroke="#2a4054" stroke-width="2"/><defs>
 <g id="p-head">
 <path d="M-11.3 11.7L-5 10.9L-5 12.9L-11.3 13.6Z" fill="#ec4235" stroke="#ec4235" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
 <path d="M-12.1 11.2L-11.3 11.7L-11.3 13.6L-12.1 13.2Z" fill="#942f35" stroke="#942f35" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
@@ -246,7 +250,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <use href="#p-head" transform="translate(2 -27) rotate(0)"/>
 <use href="#p-fist" transform="translate(-10 -9) rotate(0)"/>
 <use href="#p-blade" transform="translate(8 -11) rotate(23)"/></g></defs>
-<text class="heading" x="29" y="48" font-size="30.0" font-weight="750" text-anchor="start" fill="#e6edf3">Recent pushes</text><g transform="translate(55 138)"><g transform="scale(.38 .72)">
+<text class="heading" x="29" y="48" font-size="30.0" font-weight="650" text-anchor="start" fill="#e6edf3">Recent pushes</text><g transform="translate(55 138)"><g transform="scale(.38 .72)">
 <path fill="#172332" d="M-100 0H100V17H81V24H58V31H28V36H-32V31H-67V24H-86V17H-100Z"/>
 <path fill="#2d435a" d="M-100 0H100V14H90V19H67V13H43V24H18V16H-11V25H-31V18H-56V12H-75V21H-91V14H-100Z"/>
 <path fill="#48d8c4" d="M-100 0H100V6H92V9H84V6H51V12H45V6H2V10H-7V6H-41V11H-50V6H-86V10H-91V6H-100Z"/>

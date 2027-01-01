@@ -1,11 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="384" height="308" viewBox="0 0 384 308" role="img" aria-label="HackerRank — Mage. 2 challenges. 11 points">
-<title>HackerRank — Mage. 2 challenges. 11 points</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="222" viewBox="0 0 600 222" role="img" aria-label="CodeChef — Mage. 5 solved. Unrated">
+<title>CodeChef — Mage. 5 solved. Unrated</title>
 <style>
-text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
 .heading{letter-spacing:-.65px}
-.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
 .still-player,.current{display:none}
 @media(prefers-reduced-motion:no-preference){
+@keyframes flow{from{stroke-dashoffset:0}to{stroke-dashoffset:-731}}
+.pulse use{animation:flow 9s linear infinite}
+.pulse use:nth-child(2){animation-delay:-3s}
+.pulse use:nth-child(3){animation-delay:-6s}
 @keyframes breathe{to{transform:translateY(.65px)}}
 @keyframes ready{0%,68%,100%{transform:rotate(-1deg)}82%{transform:rotate(-23deg)}}
 .breathe{animation:breathe 1.85s ease-in-out infinite alternate}
@@ -19,8 +23,41 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 }
 @media(prefers-reduced-motion:reduce){.motion{display:none}.still-player{display:inline}}
 </style>
-<rect x="1" y="1" width="382" height="306" rx="18" fill="#111821" stroke="#2b3745" stroke-width="2"/><path d="M1 23V48" stroke="#b4a5ff" stroke-width="3" stroke-linecap="round"/>
-<g transform="translate(275 149) scale(0.77)"><defs><radialGradient id="aura">
+<defs>
+<linearGradient id="surface" x2="1" y2="1"><stop stop-color="#112231"/><stop offset="1" stop-color="#0d1625"/></linearGradient>
+<linearGradient id="boardFade"><stop offset=".35" stop-color="black"/><stop offset="1" stop-color="white"/></linearGradient>
+<mask id="fadeMask"><rect width="600" height="222" rx="18" fill="url(#boardFade)"/></mask>
+</defs>
+<rect x="1" y="1" width="598" height="220" rx="18" fill="url(#surface)" stroke="#2a4054" stroke-width="2"/>
+<g mask="url(#fadeMask)" opacity=".34" color="#b4a5ff"><g transform="translate(600 0) scale(-0.9677419 0.444)"><g id="circuit" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke-width="1.3" opacity=".36">
+    <path id="run1" d="M-8 67H39L97 125V234L143 280H283"/>
+    <path d="M-8 81H33L85 133V240L138 293H174"/>
+    <path d="M-8 96H26L72 142V245L112 285V378L157 423H206"/>
+    <path d="M-8 213H17L58 254V312"/>
+    <path id="run2" d="M-8 272L43 323V409L90 456H144L207 519H323"/>
+    <path d="M-8 290L30 328V416L83 469H137L200 532H228"/>
+    <path d="M-8 395V465L39 512H94L141 559V599"/>
+    <path d="M-8 482L34 524H86L128 566V604L199 675H275"/>
+    <path id="run3" d="M-8 571H51L92 612V711L144 763H294"/>
+    <path d="M-8 585H44L78 619V716L110 748V800"/>
+    <path d="M-8 675H24L57 708V800"/>
+    <path d="M74-8V28L155 109V196L203 244H266"/>
+  </g>
+  <g class="pulse" stroke-width="2.4" stroke-dasharray="21 710">
+    <use href="#run1"/>
+    <use href="#run2" stroke-dashoffset="221"/>
+    <use href="#run3" stroke-dashoffset="477"/>
+  </g>
+  <g stroke-width="1.6" opacity=".8">
+    <circle cx="97" cy="154" r="4"/><circle cx="174" cy="293" r="4"/>
+    <circle cx="58" cy="312" r="4"/><circle cx="206" cy="423" r="4"/>
+    <circle cx="43" cy="367" r="4"/><circle cx="94" cy="512" r="4"/>
+    <circle cx="141" cy="599" r="4"/><circle cx="92" cy="683" r="4"/>
+    <circle cx="57" cy="747" r="4"/><circle cx="155" cy="196" r="4"/>
+  </g>
+</g>
+</g></g><g transform="translate(471 113) scale(0.87)"><defs><radialGradient id="aura">
 <stop stop-color="#b4a5ff" stop-opacity=".24"/><stop offset="1" stop-color="#b4a5ff" stop-opacity="0"/></radialGradient></defs>
 <circle r="159" fill="url(#aura)"/>
 <g fill="none" stroke="#b4a5ff" opacity=".3">
@@ -58,5 +95,5 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <path fill="#ffce5a" d="M9 10H22V12H9ZM14 8H17V9H18V12H17V13H14V12H13V9H14Z"/>
 <path fill="#8cf9ff" d="M15 9H17V12H15Z"/>
 <path fill="#fff" d="M4 16H5V18H7V19H5V21H4V19H2V18H4Z"/>
-</g></g></g><g transform="translate(36 36)"><path d="M0-14 13-7V7L0 14-13 7V-7Z" fill="#48da9d"/><text x="0" y="7" font-size="18" font-weight="900" text-anchor="middle" fill="#101023">H</text></g><text class="heading" x="63" y="45" font-size="26.0" font-weight="750" text-anchor="start" fill="#e6edf3">HackerRank</text><text class="heading" x="24" y="136" font-size="63.0" font-weight="750" text-anchor="start" fill="#e6edf3">2</text><text class="body" x="24" y="168" font-size="24.0" font-weight="400" text-anchor="start" fill="#b6c2cf">challenges</text><text class="mono" x="24" y="219" font-size="20.0" font-weight="500" text-anchor="start" fill="#b4a5ff">MAGE</text><path d="M24 248H360" stroke="#2b3745" stroke-width="1.5"/><text class="mono" x="24" y="283" font-size="21.0" font-weight="500" text-anchor="start" fill="#b6c2cf">11 points</text>
+</g></g></g><g transform="translate(40 39)"><path d="M-9 6V1A5 5 0 0 1-6-9Q0-16 6-9A5 5 0 0 1 9 1V6ZM-9 10H9" fill="none" stroke="#efad84" stroke-width="3"/></g><text class="heading" x="65" y="49" font-size="33.0" font-weight="650" text-anchor="start" fill="#e6edf3">CodeChef</text><text class="mono" x="28" y="85" font-size="22.0" font-weight="500" text-anchor="start" fill="#b4a5ff">MAGE</text><text class="heading" x="28" y="139" font-size="54.0" font-weight="650" text-anchor="start" fill="#e6edf3">5</text><text class="body" x="72" y="138" font-size="26.0" font-weight="400" text-anchor="start" fill="#b6c2cf">solved</text><text class="mono" x="28" y="190" font-size="24.0" font-weight="500" text-anchor="start" fill="#b6c2cf">Unrated</text>
 </svg>

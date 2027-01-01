@@ -4,38 +4,61 @@
 <meta charset="utf-8">
 <title>Alok Singh Yadav · Profile arcade</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0d1117">
+<meta name="theme-color" content="#080f19">
 <style>
+@font-face { font-family:Inter; src:url("fonts/inter.woff2") format("woff2"); font-weight:100 900; font-display:swap }
+@font-face { font-family:"JetBrains Mono"; src:url("fonts/jetbrains-mono.woff2") format("woff2"); font-weight:100 800; font-display:swap }
 * { box-sizing:border-box }
+html { cursor:default }
+a[href],label { cursor:pointer; -webkit-tap-highlight-color:transparent }
+a[href]:active,label:active { filter:brightness(1.1) }
 :root {
- color-scheme:dark; --inset:104px; --night:#0d1117; --panel:#111821; --line:#2b3745;
+ color-scheme:dark; --inset:104px; --night:#080f19; --panel:#101e2c; --line:#31465a;
  --ink:#e6edf3; --muted:#acb9c7; --gold:#f1bb5f; --signal:#48d8c4; --accent:var(--gold);
- --gap:clamp(14px,1.65vw,20px); --radius:16px;
- --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+ --gap:clamp(12px,1.55vw,17px); --radius:13px;
+ --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
  --ease:cubic-bezier(.22,.7,.2,1);
 }
-body { margin:0; background:var(--night); color:var(--ink); font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; -webkit-font-smoothing:antialiased }
-body:has(#hackerrank:checked) { --accent:#b4a5ff }
+body { margin:0; background:var(--night); color:var(--ink); font:16px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; -webkit-font-smoothing:antialiased }
+body:has(#codechef:checked) { --accent:#b4a5ff }
 body:has(#gfg:checked) { --accent:var(--signal) }
-.wrap { width:min(92%,1072px); margin-inline:auto }
+/* Copper and teal traces stay behind the content. Each side shares one path set. */
+.backdrop {
+ position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden;
+ background:radial-gradient(ellipse at 0 22%,#0d343d88,transparent 50%),
+ radial-gradient(ellipse at 99% 82%,#18233b,transparent 55%),#070e18;
+}
+.backdrop::before,.backdrop::after { content:""; position:absolute; inset:-100px 0 }
+.backdrop::before {
+ background:radial-gradient(ellipse 39% 50% at 0 82%,var(--accent),transparent),
+ radial-gradient(ellipse 45% 55% at 100% 20%,var(--signal),transparent); opacity:.135;
+}
+.backdrop::after {
+ background:radial-gradient(circle,#a6cde733 1px,transparent 1.15px) 0 0/26px 26px;
+ mask-image:linear-gradient(90deg,#000,transparent 43% 57%,#000);
+}
+.board { position:absolute; top:0; left:0; height:100%; width:clamp(220px,27vw,490px);
+ color:var(--signal); opacity:.55; mask-image:linear-gradient(90deg,#000,transparent 95%) }
+.board:last-child { left:auto; right:0; color:var(--accent); transform:rotate(180deg) }
+.wrap { width:min(92%,860px); margin-inline:auto }
 header,section,footer,article,fieldset label,#stats a { scroll-margin-top:var(--inset) }
 img,picture { display:block; max-width:100%; height:auto }
 img { width:100% }
 a { color:inherit; text-decoration:none }
 a:focus-visible,label:has(:focus-visible) { outline:3px solid var(--ink); outline-offset:5px }
-label { position:relative; cursor:pointer }
+label { position:relative }
 input { position:absolute; left:50%; top:50%; margin:0; width:1px; height:1px; opacity:0; pointer-events:none }
 .skip { position:fixed; top:-100px; left:10px; z-index:6; padding:12px 18px; background:var(--panel) }
 .skip:focus { top:10px }
-nav { position:sticky; top:0; z-index:4; background:#0d1117f7; border-bottom:1px solid #232c37 }
+nav { position:sticky; top:0; z-index:4; overflow-x:clip; background:#080f19f7; border-bottom:1px solid #232c37 }
 .bar,.brand,.navlinks,.pause,nav a { display:flex; align-items:center }
 .bar { min-height:72px; justify-content:space-between; gap:18px }
 nav a,.pause { min-height:44px }
-.brand { gap:11px; font:600 16px/1.3 var(--mono) }
+.brand { gap:11px; font:500 16px/1.3 var(--mono) }
 .brand img { width:36px; height:36px; border:1px solid #5a4524; border-radius:50% }
 .navlinks { gap:clamp(21px,3.5vw,44px); color:var(--muted); font-weight:500; font-size:15px }
 nav a:hover,.pause:hover,footer a:hover { color:var(--accent) }
-.pause { min-width:100px; justify-content:center; gap:10px; border:1px solid var(--line); border-radius:10px; background:var(--panel); color:var(--muted); font:600 14px var(--mono) }
+.pause { min-width:100px; justify-content:center; gap:10px; border:1px solid var(--line); border-radius:10px; background:var(--panel); color:var(--muted); font:500 14px var(--mono) }
 .pause::before { content:""; width:4px; height:13px; border-inline:3px solid var(--accent) }
 .pause:has(:checked)::before { width:0; height:0; border:7px solid transparent; border-left:11px solid var(--accent); border-right:0 }
 .pause:has(:checked) .off,.on,.fixed,.current { display:none }
@@ -47,56 +70,60 @@ body:has(#freeze:checked) .live { display:none }
 .track i:nth-of-type(1){left:25%}.track i:nth-of-type(2){left:50%}.track i:nth-of-type(3){left:75%}.track i:last-of-type{left:100%}
 .runner { display:block; position:relative }
 .runner svg { position:absolute; left:-16px; top:-15px; width:32px; height:32px; filter:drop-shadow(0 2px #070c19) }
-.runner svg,.actions a:not(.go) { display:none }
-body:has(#leetcode:checked) .leetcode,body:has(#hackerrank:checked) .hackerrank,body:has(#gfg:checked) .gfg { display:flex }
+.runner svg,.chosen span,.actions a:not(.go) { display:none }
+body:has(#leetcode:checked) .leetcode,body:has(#codechef:checked) .codechef,body:has(#gfg:checked) .gfg { display:flex }
 main { padding:clamp(22px,2.5vw,34px) 0 38px }
 header { position:relative; isolation:isolate; overflow:hidden; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius) }
 .landscape { position:absolute; z-index:-1; bottom:0; width:100% }
 .landscape img { aspect-ratio:5/2 }
-.intro { min-height:clamp(344px,37vw,430px); display:flex; flex-direction:column; align-items:flex-start; justify-content:center; padding:clamp(25px,3vw,39px) 4.5% }
+.intro { min-height:clamp(310px,36.8vw,344px); display:flex; flex-direction:column; align-items:flex-start; justify-content:center; padding:clamp(23px,2.3vw,30px) 4.5% }
 .meta { display:flex; align-items:center; gap:9px; color:var(--gold); margin:0; font:500 clamp(13px,1.3vw,15px)/1.5 var(--mono) }
 .meta::before { content:"//"; color:#bb9152; margin-right:2px }
 .lives { height:16px; width:62px; margin-left:12px }
-h1 { margin:clamp(17px,1.9vw,23px) 0 0; width:50% }
+h1 { margin:clamp(14px,1.6vw,19px) 0 0; width:50% }
 h1 svg { width:100%; display:block; overflow:visible }
-.tag { margin:clamp(13px,1.35vw,18px) 0 clamp(20px,2.1vw,26px); color:#cbd4de; font-size:clamp(17px,1.85vw,22px); line-height:1.42; letter-spacing:-.02em }
-.start,.actions a { display:flex; align-items:center; justify-content:center; gap:12px; min-height:46px; padding:9px 21px; border-radius:10px; font:600 15px/1.4 var(--mono) }
+.tag { margin:clamp(13px,1.35vw,18px) 0 clamp(17px,1.8vw,21px); color:#cbd4de; font-size:clamp(17px,1.85vw,20px); line-height:1.42; letter-spacing:-.02em }
+.start,.actions a { display:flex; align-items:center; justify-content:center; gap:12px; min-height:46px; padding:9px 21px; border-radius:10px; font:500 15px/1.4 var(--mono) }
 .start { background:var(--gold); color:#10171f }
 .start svg { width:13px; fill:currentColor }
 .start:hover { background:#ffcb77; box-shadow:0 6px 24px #e0a84722 }
-section { display:grid; grid-template-columns:minmax(0,1fr); gap:var(--gap); margin-top:clamp(34px,4.5vw,54px) }
-#characters { margin-top:clamp(28px,3.25vw,38px) }
-h2 { display:flex; align-items:center; gap:22px; font-size:clamp(21px,2.15vw,26px); line-height:1.32; font-weight:650; margin:0; letter-spacing:-.035em }
-h2::after { content:""; flex:1; height:7px; background:radial-gradient(circle at 4px 50%,var(--accent) 0 3px,transparent 3.5px),linear-gradient(var(--line),var(--line)) 4px center/100% 1px no-repeat }
-fieldset { border:0; padding:0; margin:0; min-width:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--gap) }
+section { display:grid; grid-template-columns:minmax(0,1fr); gap:var(--gap); margin-top:clamp(28px,3.5vw,40px) }
+#characters { margin-top:clamp(24px,3vw,32px) }
+h2 { display:flex; align-items:center; gap:22px; font-size:clamp(23px,2.3vw,29px); line-height:1.32; font-weight:460; margin:0; letter-spacing:-.035em }
+
+fieldset { border:0; padding:0; margin:0; min-width:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gap) }
 fieldset label { display:block; border-radius:var(--radius) }
 fieldset label:has(:checked) { box-shadow:0 0 0 1.8px var(--accent),0 5px 20px #0002 }
-fieldset label::after { content:""; position:absolute; top:9%; right:6%; width:10px; height:10px; border-radius:50%; border:1px solid #516373 }
+fieldset label::after { content:""; position:absolute; top:9%; right:4%; width:10px; height:10px; border-radius:50%; border:1px solid #516373 }
 fieldset label:has(:checked)::after { background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 15%,transparent) }
 fieldset label:hover:not(:has(:checked)),article a:hover,#stats a:hover,footer a:hover:has(img) { box-shadow:0 0 0 1.5px #576a7d,0 9px 25px #0003 }
 .actions,footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:13px }
-.actions { margin-top:3px }
-.actions a { border:1px solid #334050; background:var(--panel); font-size:14px }
+.selection { display:flex; flex-direction:column; justify-content:center; align-items:center; gap:13px; border-radius:var(--radius);
+ background:linear-gradient(115deg,#112031cc,#0c1725dd); border:1px dashed #42586c }
+.chosen { color:var(--accent); font:600 14px/1.4 var(--mono) }
+.chosen span { gap:9px; align-items:center }
+.chosen span::before { content:""; width:7px; height:7px; border-radius:50%; background:currentColor; box-shadow:0 0 10px currentColor }
+.actions a { padding-inline:14px; border:1px solid #334050; background:var(--panel); font-size:14px }
 .actions .go { background:var(--accent); color:#10171f; border-color:var(--accent) }
-.go span { font:16px/1 sans-serif }
+
 .actions a:hover { border-color:var(--accent); filter:brightness(1.09) }
 article a,#stats a { display:block; border-radius:var(--radius) }
 footer { margin-top:40px; padding-top:28px; border-top:1px solid var(--line); font:500 14px var(--mono) }
 footer a { display:flex; min-height:44px; align-items:center; border-radius:10px }
 footer img { height:44px; width:auto }
 footer>a:last-child { margin-left:14px; color:var(--muted) }
-@media(min-width:920px){
- #gameplay { grid-template-columns:repeat(2,minmax(0,1fr)) }
- #gameplay h2,article.featured { grid-column:1/-1 }
-}
+#gameplay { grid-template-columns:repeat(2,minmax(0,1fr)) }
+#gameplay h2 { grid-column:1/-1 }
+#gameplay article:last-of-type:nth-of-type(odd) { grid-column:1/-1; justify-self:center; width:calc((100% - var(--gap))/2) }
 @media(min-width:701px) and (max-width:918px){
  .navlinks { gap:20px; font-size:14px }
  .landscape { width:108%; left:-2% }
- h1 { width:53% }
+ h1 { width:49% }
  fieldset label { border-radius:10px }
+ .actions a { font-size:13px; padding-inline:12px }
 }
 @media(max-width:700px){
- :root { --inset:122px; --radius:14px; --gap:14px }
+ :root { --inset:122px; --radius:10px; --gap:clamp(9px,2.6vw,14px) }
  .wrap { width:91% }
  .bar { display:grid; grid-template-columns:1fr auto; padding:6px 0 3px; gap:0 }
  .navlinks { grid-column:1/-1; grid-row:2; justify-content:space-between; gap:6px; font-size:clamp(13px,3.5vw,15px) }
@@ -108,19 +135,30 @@ footer>a:last-child { margin-left:14px; color:var(--muted) }
  .tag { font-size:clamp(16px,4.3vw,21px); margin:12px 0 18px }
  .start { min-height:44px; font-size:14px; padding-inline:18px }
  .meta { font-size:13px } .lives { height:14px; width:54px }
- fieldset { grid-template-columns:1fr }
- .actions { gap:10px }
- .actions a { padding-inline:10px; font-size:clamp(11.5px,3.2vw,14px); gap:5px }
+ .board { width:38vw; opacity:.42 }
+ .selection { gap:clamp(6px,2vw,14px) }
+ .chosen { font-size:clamp(11px,2.9vw,15px) }
+ .chosen span { gap:5px }
+ .actions { flex-direction:column-reverse; gap:6px; align-self:stretch; padding:0 6% }
+ .actions a { width:100% }
+ .actions a { padding-inline:4px; font-size:clamp(11.5px,3.2vw,14px); gap:5px }
  .runner svg { width:26px; height:26px; top:-12px; left:-13px }
  footer { gap:9px; margin-top:26px }
  footer>a:last-child { justify-content:center; margin:8px 0; width:100% }
 }
+@keyframes flow { from {stroke-dashoffset:0} to {stroke-dashoffset:-731} }
+@keyframes tide { from {transform:translateY(-4%); opacity:.09} to {transform:translateY(5%); opacity:.2} }
+@keyframes parallax { to {transform:translateY(-78px)} }
 @keyframes charge { 0% {stroke-dashoffset:20} 28%,100% {stroke-dashoffset:-104} }
 @keyframes travel { to { transform:translateX(100%) } }
 @keyframes gain { to { transform:scaleX(1) } }
 @keyframes arrive { from { transform:translateY(22px); opacity:.65 } to { transform:none; opacity:1 } }
 @keyframes hop { 0%,100% {transform:translateY(0)} 50% {transform:translateY(-5px)} }
 @media(prefers-reduced-motion:no-preference){
+ .pulse use { animation:flow 10s linear infinite }
+ .pulse use:nth-child(2) { animation-delay:-3.7s }
+ .pulse use:nth-child(3) { animation-delay:-7s }
+ body:not(:has(#freeze:checked)) .backdrop::before { animation:tide 11s ease-in-out infinite alternate }
  html:not(:has(#freeze:checked)) { scroll-behavior:smooth }
  body:not(:has(#freeze:checked)) .current { display:inline; stroke:#48e6d3; stroke-width:3.6; stroke-dasharray:16 120; stroke-dashoffset:20; animation:charge 5s linear infinite; filter:drop-shadow(0 0 3px #37cebc) }
  body:not(:has(#freeze:checked)) :is(label,a) { transition:transform .26s var(--ease),box-shadow .26s var(--ease),background-color .22s,color .22s,border-color .22s }
@@ -128,6 +166,7 @@ footer>a:last-child { margin-left:14px; color:var(--muted) }
   body:not(:has(#freeze:checked)) :is(fieldset label,article a,.start):hover { transform:translateY(-3px) }
  }
  @supports(animation-timeline:scroll()){
+   body:not(:has(#freeze:checked)) .backdrop::after { animation:parallax auto linear both; animation-timeline:scroll(root block) }
    .runner { animation:travel auto linear both; animation-timeline:scroll(root block) }
    .runner svg { animation:hop auto ease-in-out 16; animation-timeline:scroll(root block) }
    .fill { animation:gain auto linear both; animation-timeline:scroll(root block) }
@@ -143,6 +182,38 @@ body:has(#freeze:checked) .track { display:none }
 </style>
 </head>
 <body id="menu">
+<div class="backdrop" aria-hidden="true">
+ <svg class="board" viewBox="0 0 320 790" preserveAspectRatio="none"><g id="circuit" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke-width="1.3" opacity=".36">
+    <path id="run1" d="M-8 67H39L97 125V234L143 280H283"/>
+    <path d="M-8 81H33L85 133V240L138 293H174"/>
+    <path d="M-8 96H26L72 142V245L112 285V378L157 423H206"/>
+    <path d="M-8 213H17L58 254V312"/>
+    <path id="run2" d="M-8 272L43 323V409L90 456H144L207 519H323"/>
+    <path d="M-8 290L30 328V416L83 469H137L200 532H228"/>
+    <path d="M-8 395V465L39 512H94L141 559V599"/>
+    <path d="M-8 482L34 524H86L128 566V604L199 675H275"/>
+    <path id="run3" d="M-8 571H51L92 612V711L144 763H294"/>
+    <path d="M-8 585H44L78 619V716L110 748V800"/>
+    <path d="M-8 675H24L57 708V800"/>
+    <path d="M74-8V28L155 109V196L203 244H266"/>
+  </g>
+  <g class="pulse" stroke-width="2.4" stroke-dasharray="21 710">
+    <use href="#run1"/>
+    <use href="#run2" stroke-dashoffset="221"/>
+    <use href="#run3" stroke-dashoffset="477"/>
+  </g>
+  <g stroke-width="1.6" opacity=".8">
+    <circle cx="97" cy="154" r="4"/><circle cx="174" cy="293" r="4"/>
+    <circle cx="58" cy="312" r="4"/><circle cx="206" cy="423" r="4"/>
+    <circle cx="43" cy="367" r="4"/><circle cx="94" cy="512" r="4"/>
+    <circle cx="141" cy="599" r="4"/><circle cx="92" cy="683" r="4"/>
+    <circle cx="57" cy="747" r="4"/><circle cx="155" cy="196" r="4"/>
+  </g>
+</g>
+</svg>
+ <svg class="board" viewBox="0 0 320 790" preserveAspectRatio="none"><use href="#circuit"/></svg>
+</div>
 <a class="skip" href="#characters">Skip to character select</a>
 <nav aria-label="Game menu">
  <div class="bar wrap">
@@ -185,7 +256,7 @@ body:has(#freeze:checked) .track { display:none }
 <path fill="#ffd464" d="M3 21H6V20H8V19H10V20H12V21H14V27H12V29H10V31H8V30H6V28H4V27H3Z"/>
 <path fill="#cb374d" d="M5 22H8V21H10V22H13V26H11V28H10V29H8V28H7V27H5Z"/>
 <path fill="#ffffbc" d="M8 22H10V24H12V25H10V27H8V25H6V24H8Z"/>
-</svg><svg class="hackerrank" viewBox="0 0 36 36" shape-rendering="crispEdges"><!-- Starlight staff -->
+</svg><svg class="codechef" viewBox="0 0 36 36" shape-rendering="crispEdges"><!-- Starlight staff -->
 <path fill="#7a4e90" d="M27 15H29V32H27Z"/>
 <path fill="#fec95b" d="M27 15H28V31H27ZM25 13H31V16H25ZM24 11H26V14H24ZM30 11H32V14H30ZM26 28H30V30H26Z"/>
 <path fill="#9788ff" d="M25 7H26V5H30V7H31V11H29V13H27V11H25Z"/>
@@ -261,9 +332,11 @@ body:has(#freeze:checked) .track { display:none }
  </div>
 </header>
 <section id="characters"><h2><span>Character select</span></h2>
-<fieldset aria-label="Choose your character"><label><input type="radio" name="player" id="leetcode" aria-label="Choose Knight for LeetCode" checked><picture class="live"><source media="(max-width: 700px)" srcset="assets/player-leetcode-narrow.svg" width="600" height="266"><img src="assets/player-leetcode.svg" alt="LeetCode — Knight. 108 solved. 55 easy · 48 med · 5 hard" width="384" height="308" loading="eager"></picture><picture class="fixed"><source media="(max-width: 700px)" srcset="assets/player-leetcode-narrow-still.svg" width="600" height="266"><img src="assets/player-leetcode-still.svg" alt="LeetCode — Knight. 108 solved. 55 easy · 48 med · 5 hard" width="384" height="308" loading="eager"></picture></label><label><input type="radio" name="player" id="hackerrank" aria-label="Choose Mage for HackerRank"><picture class="live"><source media="(max-width: 700px)" srcset="assets/player-hackerrank-narrow.svg" width="600" height="266"><img src="assets/player-hackerrank.svg" alt="HackerRank — Mage. 2 challenges. 11 points" width="384" height="308" loading="eager"></picture><picture class="fixed"><source media="(max-width: 700px)" srcset="assets/player-hackerrank-narrow-still.svg" width="600" height="266"><img src="assets/player-hackerrank-still.svg" alt="HackerRank — Mage. 2 challenges. 11 points" width="384" height="308" loading="eager"></picture></label><label><input type="radio" name="player" id="gfg" aria-label="Choose Ranger for GeeksforGeeks"><picture class="live"><source media="(max-width: 700px)" srcset="assets/player-gfg-narrow.svg" width="600" height="266"><img src="assets/player-gfg.svg" alt="GeeksforGeeks — Ranger. 22 solved. Score 49" width="384" height="308" loading="eager"></picture><picture class="fixed"><source media="(max-width: 700px)" srcset="assets/player-gfg-narrow-still.svg" width="600" height="266"><img src="assets/player-gfg-still.svg" alt="GeeksforGeeks — Ranger. 22 solved. Score 49" width="384" height="308" loading="eager"></picture></label></fieldset>
-<div class="actions"><a class="leetcode" href="https://leetcode.com/u/alok2676/">View LeetCode ↗</a><a class="hackerrank" href="https://www.hackerrank.com/profile/ay879018">View HackerRank ↗</a><a class="gfg" href="https://www.geeksforgeeks.org/profile/all00k">View GeeksforGeeks ↗</a><a href="#gameplay" class="go">Continue <span aria-hidden="true">▶</span></a></div></section><section id="gameplay"><h2><span>Gameplay</span></h2><article class="featured"><a href="https://github.com/All-00k/app"><picture class="live"><source media="(max-width: 700px)" srcset="assets/arena-narrow.svg" width="608" height="444"><img src="assets/arena.svg" alt="Level 01 · CodeArena — Challenge a friend to a coding duel. LeetCode solves update the score. React Native · Express · Supabase. Open repository." width="1200" height="646" loading="lazy"></picture><picture class="fixed"><source media="(max-width: 700px)" srcset="assets/arena-narrow-still.svg" width="608" height="444"><img src="assets/arena-still.svg" alt="Level 01 · CodeArena — Challenge a friend to a coding duel. LeetCode solves update the score. React Native · Express · Supabase. Open repository." width="1200" height="646" loading="lazy"></picture></a></article><article><a href="https://github.com/All-00k/stubble-alertt"><picture class="live"><source media="(max-width: 700px), (min-width: 920px)" srcset="assets/air-narrow.svg" width="608" height="444"><img src="assets/air.svg" alt="Level 02 · Stubble-Alert — A prototype that forecasts Delhi’s air quality across 25 zones for 72 hours. Python · Flask · Keras. Open repository." width="1200" height="646" loading="lazy"></picture><picture class="fixed"><source media="(max-width: 700px), (min-width: 920px)" srcset="assets/air-narrow-still.svg" width="608" height="444"><img src="assets/air-still.svg" alt="Level 02 · Stubble-Alert — A prototype that forecasts Delhi’s air quality across 25 zones for 72 hours. Python · Flask · Keras. Open repository." width="1200" height="646" loading="lazy"></picture></a></article><article><a href="https://github.com/All-00k/who_joined"><picture class="live"><source media="(max-width: 700px), (min-width: 920px)" srcset="assets/voice-narrow.svg" width="608" height="444"><img src="assets/voice.svg" alt="Level 03 · who_joined — A Discord bot that says your name when you join a voice channel. Python · discord.py · SQLite. Open repository." width="1200" height="646" loading="lazy"></picture><picture class="fixed"><source media="(max-width: 700px), (min-width: 920px)" srcset="assets/voice-narrow-still.svg" width="608" height="444"><img src="assets/voice-still.svg" alt="Level 03 · who_joined — A Discord bot that says your name when you join a voice channel. Python · discord.py · SQLite. Open repository." width="1200" height="646" loading="lazy"></picture></a></article><article><a href="https://github.com/All-00k/2D_Platformer"><picture class="live"><source media="(max-width: 700px), (min-width: 920px)" srcset="assets/jump-narrow.svg" width="608" height="444"><img src="assets/jump.svg" alt="Level 04 · 2D Platformer — Jump across floating platforms and fight crabs with a cutlass. Java · Custom game engine. Open repository." width="1200" height="646" loading="lazy"></picture><picture class="fixed"><source media="(max-width: 700px), (min-width: 920px)" srcset="assets/jump-narrow-still.svg" width="608" height="444"><img src="assets/jump-still.svg" alt="Level 04 · 2D Platformer — Jump across floating platforms and fight crabs with a cutlass. Java · Custom game engine. Open repository." width="1200" height="646" loading="lazy"></picture></a></article><article><a href="https://github.com/All-00k/JAFF-ext"><picture class="live"><source media="(max-width: 700px), (min-width: 920px)" srcset="assets/form-narrow.svg" width="608" height="444"><img src="assets/form.svg" alt="Level 05 · JAFF — A browser extension that spots form fields and fills them in for you. JavaScript · Browser extension. Open repository." width="1200" height="646" loading="lazy"></picture><picture class="fixed"><source media="(max-width: 700px), (min-width: 920px)" srcset="assets/form-narrow-still.svg" width="608" height="444"><img src="assets/form-still.svg" alt="Level 05 · JAFF — A browser extension that spots form fields and fills them in for you. JavaScript · Browser extension. Open repository." width="1200" height="646" loading="lazy"></picture></a></article></section><section id="stats"><h2><span>GitHub activity</span></h2><a href="https://github.com/All-00k?tab=repositories&amp;type=source"><picture class="live"><source media="(max-width: 700px)" srcset="assets/contributions-narrow.svg" width="640" height="482"><img src="assets/contributions.svg" alt="35 commits on my public repositories over 9 active days. Peak of 9 commits in one day." width="1200" height="512" loading="lazy"></picture><picture class="fixed"><source media="(max-width: 700px)" srcset="assets/contributions-narrow-still.svg" width="640" height="482"><img src="assets/contributions-still.svg" alt="35 commits on my public repositories over 9 active days. Peak of 9 commits in one day." width="1200" height="512" loading="lazy"></picture></a><a href="https://github.com/All-00k?tab=repositories&amp;type=source"><picture class="live"><source media="(max-width: 700px)" srcset="assets/recent-narrow.svg" width="540" height="509"><img src="assets/recent.svg" alt="Latest project pushes. who_joined 2026-12-28, app 2026-11-02, stubble-alertt 2026-10-28, JAFF-ext 2026-03-07" width="1200" height="317" loading="lazy"></picture><picture class="fixed"><source media="(max-width: 700px)" srcset="assets/recent-narrow-still.svg" width="540" height="509"><img src="assets/recent-still.svg" alt="Latest project pushes. who_joined 2026-12-28, app 2026-11-02, stubble-alertt 2026-10-28, JAFF-ext 2026-03-07" width="1200" height="317" loading="lazy"></picture></a></section>
-<footer id="links"><a href="https://www.linkedin.com/in/alok-singh-yadav-95a861372/"><img src="assets/link-linkedin.svg" alt="LinkedIn" height="44"></a><a href="https://www.codechef.com/users/all00k"><img src="assets/link-codechef.svg" alt="CodeChef" height="44"></a><a href="https://codearena-silk.vercel.app/"><img src="assets/link-demo.svg" alt="CodeArena" height="44"></a><a href="#menu">↑ Back to start</a></footer>
+<fieldset aria-label="Choose your character"><label><input type="radio" name="player" id="leetcode" aria-label="Choose Knight for LeetCode" checked><picture class="live"><source media="(max-width: 700px)" srcset="assets/player-leetcode-narrow.svg" width="340" height="338"><img src="assets/player-leetcode.svg" alt="LeetCode — Knight. 110 solved. 56 easy · 49 med · 5 hard" width="600" height="222" loading="eager"></picture><picture class="fixed"><source media="(max-width: 700px)" srcset="assets/player-leetcode-narrow-still.svg" width="340" height="338"><img src="assets/player-leetcode-still.svg" alt="LeetCode — Knight. 110 solved. 56 easy · 49 med · 5 hard" width="600" height="222" loading="eager"></picture></label><label><input type="radio" name="player" id="codechef" aria-label="Choose Mage for CodeChef"><picture class="live"><source media="(max-width: 700px)" srcset="assets/player-codechef-narrow.svg" width="340" height="338"><img src="assets/player-codechef.svg" alt="CodeChef — Mage. 5 solved. Unrated" width="600" height="222" loading="eager"></picture><picture class="fixed"><source media="(max-width: 700px)" srcset="assets/player-codechef-narrow-still.svg" width="340" height="338"><img src="assets/player-codechef-still.svg" alt="CodeChef — Mage. 5 solved. Unrated" width="600" height="222" loading="eager"></picture></label><label><input type="radio" name="player" id="gfg" aria-label="Choose Ranger for GeeksforGeeks"><picture class="live"><source media="(max-width: 700px)" srcset="assets/player-gfg-narrow.svg" width="340" height="338"><img src="assets/player-gfg.svg" alt="GeeksforGeeks — Ranger. 23 solved. Score 53" width="600" height="222" loading="eager"></picture><picture class="fixed"><source media="(max-width: 700px)" srcset="assets/player-gfg-narrow-still.svg" width="340" height="338"><img src="assets/player-gfg-still.svg" alt="GeeksforGeeks — Ranger. 23 solved. Score 53" width="600" height="222" loading="eager"></picture></label>
+<div class="selection"><div class="chosen" aria-live="polite"><span class="leetcode">Knight selected</span><span class="codechef">Mage selected</span><span class="gfg">Ranger selected</span></div>
+<div class="actions"><a class="leetcode" href="https://leetcode.com/u/alok2676/">LeetCode</a><a class="codechef" href="https://www.codechef.com/users/all00k">CodeChef</a><a class="gfg" href="https://www.geeksforgeeks.org/profile/all00k">GeeksforGeeks</a><a href="#gameplay" class="go">Continue</a></div></div>
+</fieldset></section><section id="gameplay"><h2><span>Gameplay</span></h2><article><a href="https://github.com/All-00k/app"><picture class="live"><source media="(max-width: 700px)" srcset="assets/arena-narrow.svg" width="360" height="450"><img src="assets/arena.svg" alt="Level 01 · CodeArena — Challenge a friend to a coding duel. LeetCode solves update the score. React Native · Express · Supabase. Open repository." width="608" height="414" loading="lazy"></picture><picture class="fixed"><source media="(max-width: 700px)" srcset="assets/arena-narrow-still.svg" width="360" height="450"><img src="assets/arena-still.svg" alt="Level 01 · CodeArena — Challenge a friend to a coding duel. LeetCode solves update the score. React Native · Express · Supabase. Open repository." width="608" height="414" loading="lazy"></picture></a></article><article><a href="https://github.com/All-00k/stubble-alertt"><picture class="live"><source media="(max-width: 700px)" srcset="assets/air-narrow.svg" width="360" height="450"><img src="assets/air.svg" alt="Level 02 · Stubble-Alert — A prototype that forecasts Delhi’s air quality across 25 zones for 72 hours. Python · Flask · Keras. Open repository." width="608" height="414" loading="lazy"></picture><picture class="fixed"><source media="(max-width: 700px)" srcset="assets/air-narrow-still.svg" width="360" height="450"><img src="assets/air-still.svg" alt="Level 02 · Stubble-Alert — A prototype that forecasts Delhi’s air quality across 25 zones for 72 hours. Python · Flask · Keras. Open repository." width="608" height="414" loading="lazy"></picture></a></article><article><a href="https://github.com/All-00k/who_joined"><picture class="live"><source media="(max-width: 700px)" srcset="assets/voice-narrow.svg" width="360" height="450"><img src="assets/voice.svg" alt="Level 03 · who_joined — A Discord bot that says your name when you join a voice channel. Python · discord.py · SQLite. Open repository." width="608" height="414" loading="lazy"></picture><picture class="fixed"><source media="(max-width: 700px)" srcset="assets/voice-narrow-still.svg" width="360" height="450"><img src="assets/voice-still.svg" alt="Level 03 · who_joined — A Discord bot that says your name when you join a voice channel. Python · discord.py · SQLite. Open repository." width="608" height="414" loading="lazy"></picture></a></article><article><a href="https://github.com/All-00k/2D_Platformer"><picture class="live"><source media="(max-width: 700px)" srcset="assets/jump-narrow.svg" width="360" height="450"><img src="assets/jump.svg" alt="Level 04 · 2D Platformer — Jump across floating platforms and fight crabs with a cutlass. Java · Custom game engine. Open repository." width="608" height="414" loading="lazy"></picture><picture class="fixed"><source media="(max-width: 700px)" srcset="assets/jump-narrow-still.svg" width="360" height="450"><img src="assets/jump-still.svg" alt="Level 04 · 2D Platformer — Jump across floating platforms and fight crabs with a cutlass. Java · Custom game engine. Open repository." width="608" height="414" loading="lazy"></picture></a></article><article><a href="https://github.com/All-00k/JAFF-ext"><picture class="live"><source media="(max-width: 700px)" srcset="assets/form-narrow.svg" width="360" height="450"><img src="assets/form.svg" alt="Level 05 · JAFF — A browser extension that spots form fields and fills them in for you. JavaScript · Browser extension. Open repository." width="608" height="414" loading="lazy"></picture><picture class="fixed"><source media="(max-width: 700px)" srcset="assets/form-narrow-still.svg" width="360" height="450"><img src="assets/form-still.svg" alt="Level 05 · JAFF — A browser extension that spots form fields and fills them in for you. JavaScript · Browser extension. Open repository." width="608" height="414" loading="lazy"></picture></a></article></section><section id="stats"><h2><span>GitHub activity</span></h2><a href="https://github.com/All-00k?tab=repositories&amp;type=source"><picture class="live"><source media="(max-width: 700px)" srcset="assets/contributions-narrow.svg" width="640" height="482"><img src="assets/contributions.svg" alt="35 commits on my public repositories over 9 active days. Peak of 9 commits in one day." width="1200" height="512" loading="lazy"></picture><picture class="fixed"><source media="(max-width: 700px)" srcset="assets/contributions-narrow-still.svg" width="640" height="482"><img src="assets/contributions-still.svg" alt="35 commits on my public repositories over 9 active days. Peak of 9 commits in one day." width="1200" height="512" loading="lazy"></picture></a><a href="https://github.com/All-00k?tab=repositories&amp;type=source"><picture class="live"><source media="(max-width: 700px)" srcset="assets/recent-narrow.svg" width="540" height="509"><img src="assets/recent.svg" alt="Latest project pushes. who_joined 2026-12-28, app 2026-11-02, stubble-alertt 2026-10-28, JAFF-ext 2026-03-07" width="1200" height="317" loading="lazy"></picture><picture class="fixed"><source media="(max-width: 700px)" srcset="assets/recent-narrow-still.svg" width="540" height="509"><img src="assets/recent-still.svg" alt="Latest project pushes. who_joined 2026-12-28, app 2026-11-02, stubble-alertt 2026-10-28, JAFF-ext 2026-03-07" width="1200" height="317" loading="lazy"></picture></a></section>
+<footer id="links"><a href="https://www.linkedin.com/in/alok-singh-yadav-95a861372/"><img src="assets/link-linkedin.svg" alt="LinkedIn" height="44"></a><a href="https://www.hackerrank.com/profile/ay879018"><img src="assets/link-hackerrank.svg" alt="HackerRank" height="44"></a><a href="https://codearena-silk.vercel.app/"><img src="assets/link-demo.svg" alt="CodeArena" height="44"></a><a href="#menu">Back to start</a></footer>
 </main>
 </body>
 </html>

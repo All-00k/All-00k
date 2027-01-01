@@ -78,9 +78,9 @@ pub struct Gfg {
     pub score: u32,
 }
 #[derive(Serialize, Deserialize)]
-pub struct HackerRank {
+pub struct CodeChef {
     pub solved: u32,
-    pub points: f64,
+    pub rating: Option<u32>,
 }
 #[derive(Serialize, Deserialize, Default)]
 pub struct Data {
@@ -89,7 +89,7 @@ pub struct Data {
     pub repositories: Repositories,
     pub leetcode: Option<LeetCode>,
     pub gfg: Option<Gfg>,
-    pub hackerrank: Option<HackerRank>,
+    pub codechef: Option<CodeChef>,
 }
 impl Data {
     pub fn check(&self, account: &str) -> Result<()> {
@@ -129,6 +129,12 @@ fn request(url: &str, body: Option<Value>) -> Result<Option<String>> {
         "=https",
         "--max-time",
         "20",
+        "--retry",
+        "2",
+        "--retry-delay",
+        "2",
+        "--retry-max-time",
+        "35",
         "--user-agent",
         "Mozilla/5.0 (All-00k-profile)",
         "--write-out",
@@ -268,9 +274,13 @@ fn github(data: &mut Data) -> Result<()> {
 
 fn leetcode(user: &str) -> Result<LeetCode> {
     let body = json!({"query":"query($u: String!){matchedUser(username:$u){submitStatsGlobal{acSubmissionNum{difficulty count}}}}","variables":{"u":user}});
-    let v: Value = serde_json::from_str(
+    leetcode_stats(
         &request("https://leetcode.com/graphql/", Some(body))?.ok_or("No LeetCode data")?,
-    )?;
+    )
+}
+
+fn leetcode_stats(response: &str) -> Result<LeetCode> {
+    let v: Value = serde_json::from_str(response)?;
     let mut stats = json!({});
     for row in v["data"]["matchedUser"]["submitStatsGlobal"]["acSubmissionNum"]
         .as_array()
@@ -302,27 +312,70 @@ fn gfg_stats(html: &str) -> Result<Gfg> {
     })
 }
 
-fn hacker(user: &str) -> Result<HackerRank> {
-    let src = request(
-        &format!("https://www.hackerrank.com/rest/hackers/{user}/badges"),
-        None,
-    )?
-    .ok_or("Missing badges")?;
-    let json: Value = serde_json::from_str(&src)?;
-    let row = json["models"]
-        .as_array()
-        .and_then(|a| a.iter().find(|r| r["badge_type"] == "problem-solving"))
-        .ok_or("No problem solving badge")?;
-    Ok(HackerRank {
-        solved: serde_json::from_value(row["solved"].clone())?,
-        points: row["current_points"].as_f64().ok_or("Missing points")?,
+fn codechef_stats(html: &str) -> Result<CodeChef> {
+    let solved = html
+        .split_once("Total Problems Solved")
+        .and_then(|(_, tail)| tail.trim_start().strip_prefix(':'))
+        .and_then(|tail| tail.split('<').next())
+        .ok_or("Missing CodeChef solved count")?
+        .trim()
+        .replace(',', "")
+        .parse()?;
+
+    // The star badge is also present on unrated accounts. Only use the
+    // displayed rating or the latest entry in the public contest history.
+    let displayed = [r#"class="rating-number""#, "class='rating-number'"]
+        .iter()
+        .find_map(|attr| {
+            html.split_once(attr)?
+                .1
+                .split_once('>')?
+                .1
+                .split('<')
+                .next()
+        })
+        .and_then(|s| s.trim().parse::<u32>().ok());
+    let rating = if displayed.is_some() {
+        displayed
+    } else if let Some((_, script)) = html.split_once("var all_rating") {
+        let raw = script
+            .trim_start()
+            .strip_prefix('=')
+            .ok_or("Missing rating history")?;
+        let history: Vec<Value> = serde_json::from_str(raw.split(';').next().unwrap_or(""))?;
+        history
+            .last()
+            .map(|last| {
+                let r = &last["rating"];
+                r.as_str()
+                    .and_then(|s| s.parse().ok())
+                    .or_else(|| r.as_u64().and_then(|n| n.try_into().ok()))
+                    .ok_or("Invalid CodeChef rating")
+            })
+            .transpose()?
+    } else {
+        None
+    };
+    Ok(CodeChef {
+        solved,
+        rating: rating.filter(|&r| r > 0),
     })
+}
+
+fn warn(key: &str, err: &dyn std::error::Error) {
+    eprintln!("{key} refresh failed ({err})");
+    if std::env::var_os("GITHUB_ACTIONS").is_some() {
+        eprintln!("::warning title={key} refresh failed::Using the last saved data where available. Check the refresh log.");
+    }
 }
 
 fn update<T>(key: &str, dest: &mut Option<T>, result: Result<T>) {
     match result {
-        Ok(v) => *dest = Some(v),
-        Err(e) => eprintln!("Keeping previous {key} values ({e})"),
+        Ok(v) => {
+            *dest = Some(v);
+            println!("{key} refreshed");
+        }
+        Err(e) => warn(key, e.as_ref()),
     }
 }
 
@@ -340,7 +393,14 @@ pub fn load(root: &Path, p: &Profile, offline: bool) -> Result<Data> {
                 ..Data::default()
             };
         }
-        github(&mut data)?;
+        // GitHub only replaces its snapshot after every repository was checked.
+        // A transient failure need not block the independent coding platforms.
+        if let Err(err) = github(&mut data) {
+            if data.check(&p.github).is_err() {
+                return Err(err);
+            }
+            warn("GitHub", err.as_ref());
+        }
         let handle = |key: &str| p.links.get(key)?.trim_end_matches('/').rsplit('/').next();
         if let Some(user) = handle("leetcode") {
             update("LeetCode", &mut data.leetcode, leetcode(user));
@@ -352,8 +412,12 @@ pub fn load(root: &Path, p: &Profile, offline: bool) -> Result<Data> {
                 request(url, None).and_then(|r| gfg_stats(&r.ok_or("Profile missing")?)),
             );
         }
-        if let Some(user) = handle("hackerrank") {
-            update("HackerRank", &mut data.hackerrank, hacker(user));
+        if let Some(url) = p.links.get("codechef") {
+            update(
+                "CodeChef",
+                &mut data.codechef,
+                request(url, None).and_then(|r| codechef_stats(&r.ok_or("Profile missing")?)),
+            );
         }
     }
     data.check(&p.github)?;
@@ -363,6 +427,51 @@ pub fn load(root: &Path, p: &Profile, offline: bool) -> Result<Data> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn codechef_ignores_stars_and_reads_only_current_rating() {
+        let html = "<span>1&#9733;</span><h3>Total Problems Solved: 5</h3>";
+        let empty = codechef_stats(&format!("{html} var all_rating = [];")).unwrap();
+        assert_eq!((empty.solved, empty.rating), (5, None));
+        let history = r#"var all_rating = [{"rating":1600},{"rating":"1432"}];"#;
+        assert_eq!(
+            codechef_stats(&format!("{html}{history}")).unwrap().rating,
+            Some(1432)
+        );
+        let badge = r#"<div class="rating-number">1520<span>details</span></div>"#;
+        assert_eq!(
+            codechef_stats(&format!("{html}{badge}{history}"))
+                .unwrap()
+                .rating,
+            Some(1520)
+        );
+        assert!(codechef_stats("Sign in").is_err());
+    }
+
+    #[test]
+    fn incomplete_leetcode_response_keeps_previous_counts() {
+        let mut saved = Some(LeetCode {
+            all: 4,
+            easy: 3,
+            medium: 1,
+            hard: 0,
+        });
+        update(
+            "LeetCode",
+            &mut saved,
+            leetcode_stats(r#"{"data":{"matchedUser":null}}"#),
+        );
+        assert_eq!(saved.as_ref().unwrap().all, 4);
+        let counts = json!({"data":{"matchedUser":{"submitStatsGlobal":{"acSubmissionNum":[
+            {"difficulty":"Medium","count":2},{"difficulty":"All","count":7},
+            {"difficulty":"Easy","count":4},{"difficulty":"Hard","count":1}
+        ]}}}});
+        update("LeetCode", &mut saved, leetcode_stats(&counts.to_string()));
+        let stats = saved.unwrap();
+        assert_eq!(
+            (stats.all, stats.easy, stats.medium, stats.hard),
+            (7, 4, 2, 1)
+        );
+    }
     #[test]
     fn only_public_originals() {
         let repo = json!({"name":"demo","owner":{"login":"me"},"fork":false,"private":false,"visibility":"public"});

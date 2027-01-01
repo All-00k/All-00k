@@ -99,18 +99,15 @@ fn preview_is_standalone_and_readme_links_only_public_projects() {
         page.preview.matches("data:image/svg+xml;base64,").count(),
         page.site.matches("assets/").count()
     );
-    assert!(!page.preview.contains("@font-face"));
+    assert_eq!(page.preview.matches("data:font/woff2;base64,").count(), 2);
+    assert!(!page.preview.contains("url(\"fonts/"));
+    assert!(page.preview.contains("The JetBrains Mono Project Authors"));
+    assert!(page.preview.contains("The Inter Project Authors"));
     assert!(!page.site.contains("{{"));
     assert!(page.site.contains(&render::wordmark(&p.name).unwrap()));
     assert!(page.images["delhi"]
         .svg
         .contains(&render::wordmark(&p.name).unwrap()));
-    let shown: Vec<_> = p
-        .projects
-        .iter()
-        .filter(|p| data.repositories.names.contains(&p.repo))
-        .collect();
-    let pairs = &shown[shown.len() % 2..];
     for (key, image) in &page.images {
         let path = format!("assets/{key}.svg");
         let web = !key.starts_with("nav-")
@@ -121,10 +118,7 @@ fn preview_is_standalone_and_readme_links_only_public_projects() {
         assert_eq!(page.site.contains(&path), web, "Site asset {key}");
         assert_eq!(
             page.readme.contains(&path),
-            !key.starts_with("skyline")
-                && !pairs
-                    .iter()
-                    .any(|item| item.id == key.trim_end_matches("-still")),
+            !key.starts_with("skyline"),
             "GitHub asset {key}"
         );
         if web {
@@ -175,7 +169,7 @@ fn unavailable_sources_and_empty_calendar() {
     data.repositories = Default::default();
     data.leetcode = None;
     data.gfg = None;
-    data.hackerrank = None;
+    data.codechef = None;
     for (_, v) in &mut data.calendar {
         *v = 0;
     }
@@ -205,10 +199,10 @@ fn public_levels_get_wide_and_compact_versions() {
     let page = publish::generate(&p, &data).unwrap();
     assert!(page.images[&proj.id]
         .svg
-        .contains("viewBox=\"0 0 1200 646\""));
+        .contains("viewBox=\"0 0 608 414\""));
     assert!(page.images[&format!("{}-narrow", proj.id)]
         .svg
-        .contains("viewBox=\"0 0 608 444\""));
+        .contains("viewBox=\"0 0 360 450\""));
     assert!(!page.images.contains_key("link-demo"));
 }
 #[test]
@@ -266,5 +260,113 @@ fn start_menu_and_character_navigation() {
             .alt
             .starts_with(&format!("Level {:02}", i + 1)));
         assert!(page.images.contains_key(&format!("{}-narrow", proj.id)));
+    }
+}
+
+#[test]
+fn compact_cards_keep_odd_entries_and_match_in_both_outputs() {
+    let (p, mut data) = fixture();
+    for count in 1..=p.projects.len() {
+        data.repositories.names = p.projects[..count]
+            .iter()
+            .map(|item| item.repo.clone())
+            .collect();
+        data.repositories.total = count;
+        data.repositories.latest.clear();
+        let page = publish::generate(&p, &data).unwrap();
+        assert_eq!(
+            page.readme.matches(r#"width="46%""#).count(),
+            count + render::CAST.len()
+        );
+        assert_eq!(page.site.matches("<article>").count(), count);
+        assert!(!page.site.contains("featured"));
+        for key in p.projects[..count]
+            .iter()
+            .map(|item| item.id.as_str())
+            .chain(["player-leetcode", "player-codechef", "player-gfg"])
+        {
+            for suffix in ["", "-narrow"] {
+                let base = format!("{key}{suffix}");
+                let image = &page.images[&base];
+                assert!(image.svg.contains("id=\"circuit\""));
+                assert!(image.svg.contains("class=\"pulse\""));
+                assert!(page.readme.contains(&format!("assets/{base}.svg")));
+            }
+        }
+    }
+}
+
+#[test]
+fn mobile_stack_wraps_between_tools() {
+    let (mut p, _) = fixture();
+    let item = &mut p.projects[0];
+    item.tools = "JavaScript · Browser extension".to_owned();
+    let card = render::project(item, false, 1).unwrap();
+    assert!(card.svg.contains(">JavaScript</text>"));
+    assert!(card.svg.contains(">Browser extension</text>"));
+}
+
+#[test]
+fn codechef_uses_the_mage_and_only_displays_a_real_rating() {
+    let (p, mut data) = fixture();
+    data.codechef = Some(data::CodeChef {
+        solved: 5,
+        rating: None,
+    });
+    let page = publish::generate(&p, &data).unwrap();
+    assert!(page
+        .site
+        .contains(r#"class="codechef" href="https://www.codechef.com/users/all00k""#));
+    assert!(page.site.contains("Choose Mage for CodeChef"));
+    assert!(!page.readme.contains("player-hackerrank"));
+    assert!(page.readme.contains("link-hackerrank.svg"));
+    assert!(page.site.contains("cursor:default"));
+    assert!(page.site.contains("cursor:pointer"));
+    for narrow in [true, false] {
+        let card = render::character(&data, 1, narrow).unwrap();
+        assert!(card.alt.contains("5 solved"));
+        assert!(!card.alt.contains("Rating"));
+    }
+    data.codechef.as_mut().unwrap().rating = Some(1643);
+    for narrow in [true, false] {
+        assert!(render::character(&data, 1, narrow)
+            .unwrap()
+            .alt
+            .contains("Rating 1643"));
+    }
+}
+
+#[test]
+fn air_scene_and_card_do_not_share_gradient_ids() {
+    let (p, _) = fixture();
+    let air = p.projects.iter().find(|item| item.id == "air").unwrap();
+    for wide in [true, false] {
+        let card = render::project(air, wide, 1).unwrap();
+        let doc = roxmltree::Document::parse(&card.svg).unwrap();
+        let mut ids = std::collections::HashSet::new();
+        for id in doc.descendants().filter_map(|node| node.attribute("id")) {
+            assert!(ids.insert(id), "Duplicate id {id}");
+        }
+    }
+}
+
+#[test]
+fn crystal_loops_without_a_jump() {
+    let svg = format!("<svg>{}</svg>", engine::crystal().unwrap());
+    let doc = roxmltree::Document::parse(&svg).unwrap();
+    let faces = doc
+        .descendants()
+        .filter(|n| n.attribute("attributeName") == Some("points"))
+        .collect::<Vec<_>>();
+    assert_eq!(faces.len(), 12);
+    for face in faces {
+        let keys = face
+            .attribute("values")
+            .unwrap()
+            .split(';')
+            .collect::<Vec<_>>();
+        assert_eq!(keys.first(), keys.last());
+        assert_ne!(keys[0], keys[keys.len() / 4]);
+        assert_eq!(face.parent().unwrap().attribute("points"), Some(keys[0]));
     }
 }

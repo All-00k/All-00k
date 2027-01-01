@@ -12,23 +12,28 @@
 <a name="characters"></a><picture><source media="(max-width: 700px)" srcset="assets/characters-narrow.svg"><img src="assets/characters.svg" alt="Character select" width="100%"></picture>
 
 <p align="center">
-<a href="https://leetcode.com/u/alok2676/"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 700px)" width="400" srcset="assets/player-leetcode-narrow-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/player-leetcode-still.svg"><source media="(max-width: 700px)" width="400" srcset="assets/player-leetcode-narrow.svg"><img src="assets/player-leetcode.svg" alt="LeetCode — Knight. 108 solved. 55 easy · 48 med · 5 hard" width="268"></picture></a>
-<a href="https://www.hackerrank.com/profile/ay879018"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 700px)" width="400" srcset="assets/player-hackerrank-narrow-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/player-hackerrank-still.svg"><source media="(max-width: 700px)" width="400" srcset="assets/player-hackerrank-narrow.svg"><img src="assets/player-hackerrank.svg" alt="HackerRank — Mage. 2 challenges. 11 points" width="268"></picture></a>
-<a href="https://www.geeksforgeeks.org/profile/all00k"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 700px)" width="400" srcset="assets/player-gfg-narrow-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/player-gfg-still.svg"><source media="(max-width: 700px)" width="400" srcset="assets/player-gfg-narrow.svg"><img src="assets/player-gfg.svg" alt="GeeksforGeeks — Ranger. 22 solved. Score 49" width="268"></picture></a>
+<a href="https://leetcode.com/u/alok2676/"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 700px)" srcset="assets/player-leetcode-narrow-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/player-leetcode-still.svg"><source media="(max-width: 700px)" srcset="assets/player-leetcode-narrow.svg"><img src="assets/player-leetcode.svg" alt="LeetCode — Knight. 110 solved. 56 easy · 49 med · 5 hard" width="46%"></picture></a>
+<a href="https://www.codechef.com/users/all00k"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 700px)" srcset="assets/player-codechef-narrow-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/player-codechef-still.svg"><source media="(max-width: 700px)" srcset="assets/player-codechef-narrow.svg"><img src="assets/player-codechef.svg" alt="CodeChef — Mage. 5 solved. Unrated" width="46%"></picture></a>
+</p>
+
+<p align="center">
+<a href="https://www.geeksforgeeks.org/profile/all00k"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 700px)" srcset="assets/player-gfg-narrow-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/player-gfg-still.svg"><source media="(max-width: 700px)" srcset="assets/player-gfg-narrow.svg"><img src="assets/player-gfg.svg" alt="GeeksforGeeks — Ranger. 23 solved. Score 53" width="46%"></picture></a>
 </p>
 
 <a name="gameplay"></a><picture><source media="(max-width: 700px)" srcset="assets/projects-narrow.svg"><img src="assets/projects.svg" alt="Gameplay" width="100%"></picture>
 
-<a href="https://github.com/All-00k/app"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 700px)" srcset="assets/arena-narrow-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/arena-still.svg"><source media="(max-width: 700px)" srcset="assets/arena-narrow.svg"><img src="assets/arena.svg" alt="Level 01 · CodeArena — Challenge a friend to a coding duel. LeetCode solves update the score. React Native · Express · Supabase. Open repository." width="100%"></picture></a>
-
 <p align="center">
-<a href="https://github.com/All-00k/stubble-alertt"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/air-narrow-still.svg"><img src="assets/air-narrow.svg" alt="Level 02 · Stubble-Alert — A prototype that forecasts Delhi’s air quality across 25 zones for 72 hours. Python · Flask · Keras. Open repository." width="400"></picture></a>
-<a href="https://github.com/All-00k/who_joined"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/voice-narrow-still.svg"><img src="assets/voice-narrow.svg" alt="Level 03 · who_joined — A Discord bot that says your name when you join a voice channel. Python · discord.py · SQLite. Open repository." width="400"></picture></a>
+<a href="https://github.com/All-00k/app"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 700px)" srcset="assets/arena-narrow-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/arena-still.svg"><source media="(max-width: 700px)" srcset="assets/arena-narrow.svg"><img src="assets/arena.svg" alt="Level 01 · CodeArena — Challenge a friend to a coding duel. LeetCode solves update the score. React Native · Express · Supabase. Open repository." width="46%"></picture></a>
+<a href="https://github.com/All-00k/stubble-alertt"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 700px)" srcset="assets/air-narrow-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/air-still.svg"><source media="(max-width: 700px)" srcset="assets/air-narrow.svg"><img src="assets/air.svg" alt="Level 02 · Stubble-Alert — A prototype that forecasts Delhi’s air quality across 25 zones for 72 hours. Python · Flask · Keras. Open repository." width="46%"></picture></a>
 </p>
 
 <p align="center">
-<a href="https://github.com/All-00k/2D_Platformer"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/jump-narrow-still.svg"><img src="assets/jump-narrow.svg" alt="Level 04 · 2D Platformer — Jump across floating platforms and fight crabs with a cutlass. Java · Custom game engine. Open repository." width="400"></picture></a>
-<a href="https://github.com/All-00k/JAFF-ext"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/form-narrow-still.svg"><img src="assets/form-narrow.svg" alt="Level 05 · JAFF — A browser extension that spots form fields and fills them in for you. JavaScript · Browser extension. Open repository." width="400"></picture></a>
+<a href="https://github.com/All-00k/who_joined"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 700px)" srcset="assets/voice-narrow-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/voice-still.svg"><source media="(max-width: 700px)" srcset="assets/voice-narrow.svg"><img src="assets/voice.svg" alt="Level 03 · who_joined — A Discord bot that says your name when you join a voice channel. Python · discord.py · SQLite. Open repository." width="46%"></picture></a>
+<a href="https://github.com/All-00k/2D_Platformer"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 700px)" srcset="assets/jump-narrow-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/jump-still.svg"><source media="(max-width: 700px)" srcset="assets/jump-narrow.svg"><img src="assets/jump.svg" alt="Level 04 · 2D Platformer — Jump across floating platforms and fight crabs with a cutlass. Java · Custom game engine. Open repository." width="46%"></picture></a>
+</p>
+
+<p align="center">
+<a href="https://github.com/All-00k/JAFF-ext"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 700px)" srcset="assets/form-narrow-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/form-still.svg"><source media="(max-width: 700px)" srcset="assets/form-narrow.svg"><img src="assets/form.svg" alt="Level 05 · JAFF — A browser extension that spots form fields and fills them in for you. JavaScript · Browser extension. Open repository." width="46%"></picture></a>
 </p>
 
 <a name="stats"></a><picture><source media="(max-width: 700px)" srcset="assets/activity-narrow.svg"><img src="assets/activity.svg" alt="GitHub activity" width="100%"></picture>
@@ -40,8 +45,8 @@
 <a name="links"></a>
 <p align="center">
 <a href="https://www.linkedin.com/in/alok-singh-yadav-95a861372/"><img src="assets/link-linkedin.svg" alt="LinkedIn" height="44"></a>
-<a href="https://www.codechef.com/users/all00k"><img src="assets/link-codechef.svg" alt="CodeChef" height="44"></a>
+<a href="https://www.hackerrank.com/profile/ay879018"><img src="assets/link-hackerrank.svg" alt="HackerRank" height="44"></a>
 <a href="https://codearena-silk.vercel.app/"><img src="assets/link-demo.svg" alt="CodeArena" height="44"></a>
 </p>
 
-<p align="center"><a href="#menu">▲ Back to start</a></p>
+<p align="center"><a href="#menu">Back to start</a></p>

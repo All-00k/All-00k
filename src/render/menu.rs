@@ -3,14 +3,14 @@ use crate::data::Data;
 
 pub const CAST: [(&str, &str, &str, &str); 3] = [
     ("leetcode", "LeetCode", "Knight", GOLD),
-    ("hackerrank", "HackerRank", "Mage", LILAC),
+    ("codechef", "CodeChef", "Mage", LILAC),
     ("gfg", "GeeksforGeeks", "Ranger", MINT),
 ];
 
 pub fn sprite(id: &str) -> &'static str {
     match id {
         "leetcode" => include_str!("../../art/knight.svg.in"),
-        "hackerrank" => include_str!("../../art/mage.svg.in"),
+        "codechef" => include_str!("../../art/mage.svg.in"),
         "gfg" => include_str!("../../art/ranger.svg.in"),
         _ => unreachable!("unknown player"),
     }
@@ -30,9 +30,9 @@ fn stage() -> Result<String> {
 <rect y="99" width="1200" height="175" fill="url(#dusk)"/>
 <rect width="1200" height="480" fill="url(#shade)"/>
 <rect width="1200" height="480" fill="url(#mesh)"/>
-<g transform="translate(0 56)" opacity=".65">{}</g>"##,
+<g transform="translate(662 159) scale(.83)"><g class="idle">{}</g></g>"##,
         scene("delhi")?,
-        sparkles()
+        engine::crystal()?
     );
     for i in 1..68 {
         let x = 567 + (i * 613 + i * i * 33) % 620;
@@ -128,26 +128,26 @@ fn podium(id: &str, accent: &str) -> String {
 
 pub fn character(data: &Data, index: usize, narrow: bool) -> Result<Image> {
     let (id, name, class, accent) = CAST[index];
+    // A shallow two-column card on desktop and a taller card on phones.
     let (w, h, x, cx, cy, scale) = if narrow {
-        (600, 266, 30, 463, 137, 1.04)
+        (340, 338, 18, 249, 152, 0.67)
     } else {
-        (384, 308, 24, 275, 149, 0.77)
+        (600, 222, 28, 471, 113, 0.87)
     };
-    let mut s = frame(w, h);
+    let mut s = card_frame(w, h, accent);
     s += &format!(
-        r##"<path d="M1 23V48" stroke="{accent}" stroke-width="3" stroke-linecap="round"/>
-<g transform="translate({cx} {cy}) scale({scale})">{}</g>"##,
+        r#"<g transform="translate({cx} {cy}) scale({scale})">{}</g>"#,
         podium(id, accent)
     );
-    let title_y = if narrow { 52 } else { 45 };
-    s += &group(x + 12, title_y - 9, logo(id).into());
+    let title_y = if narrow { 46 } else { 49 };
+    s += &group(x + 12, title_y - 10, logo(id).into());
     s += &text(
-        x + 39,
+        x + 37,
         title_y,
         name,
         Title,
-        if narrow { 36 } else { 26 },
-        if narrow { 280 } else { 222 },
+        if narrow { 31 } else { 33 },
+        if narrow { 225 } else { 328 },
         INK,
     );
     let metric = match id {
@@ -158,11 +158,13 @@ pub fn character(data: &Data, index: usize, narrow: bool) -> Result<Image> {
                 format!("{} easy · {} med · {} hard", v.easy, v.medium, v.hard),
             )
         }),
-        "hackerrank" => data.hackerrank.as_ref().map(|v| {
+        "codechef" => data.codechef.as_ref().map(|v| {
             (
                 v.solved.to_string(),
-                "challenges",
-                format!("{} points", v.points),
+                "solved",
+                v.rating
+                    .filter(|&r| r > 0)
+                    .map_or_else(|| "Unrated".to_owned(), |r| format!("Rating {r}")),
             )
         }),
         _ => data
@@ -172,90 +174,69 @@ pub fn character(data: &Data, index: usize, narrow: bool) -> Result<Image> {
     };
     let (value, unit, detail) =
         metric.unwrap_or_else(|| ("View profile".into(), "", String::new()));
-    let width = if narrow { 297 } else { 150 };
-    let value_y = if narrow { 160 } else { 136 };
-    s += &text(
-        x,
-        value_y,
-        &value,
-        Title,
-        if narrow { 64 } else { 63 },
-        if narrow && !unit.is_empty() {
-            175
-        } else {
-            width
-        },
-        INK,
-    );
-    if narrow {
-        let offset = fit(&value, Title, 64, 175) * value.len() as f64 * 0.58;
-        s += &text(
-            x + offset as i32 + 15,
-            value_y,
-            unit,
-            Body,
-            28,
-            width - offset as i32,
-            BODY,
-        );
-    } else {
-        s += &text(x, value_y + 32, unit, Body, 24, width, BODY);
-    }
-    let role_y = if narrow { 93 } else { 219 };
+    let width = if narrow { 153 } else { 318 };
+    let value_y = 139;
+    let role_y = if narrow { 207 } else { 85 };
     s += &text(
         x,
         role_y,
         &class.to_ascii_uppercase(),
         Mono,
-        if narrow { 26 } else { 20 },
+        if narrow { 24 } else { 22 },
         width,
         accent,
     );
-    let bottom_y = h - if narrow { 36 } else { 25 };
-    if !narrow {
-        s += r##"<path d="M24 248H360" stroke="#2b3745" stroke-width="1.5"/>"##;
+    if narrow {
+        s += &text(x, 132, &value, Title, 65, width, INK);
+        s += &text(x, 167, unit, Body, 27, width + 5, BODY);
+    } else {
+        let cap = if unit.is_empty() { width } else { 157 };
+        s += &text(x, value_y, &value, Title, 54, cap, INK);
+        let offset = (fit(&value, Title, 54, cap) * value.len() as f64 * 0.59) as i32 + 13;
+        s += &text(
+            x + offset,
+            value_y - 1,
+            unit,
+            Body,
+            26,
+            width - offset,
+            BODY,
+        );
+    }
+    if narrow {
+        s += r##"<path d="M18 239H322" stroke="#2d4459" stroke-width="1.6"/>"##;
     }
     if let (Some(lc), "leetcode") = (&data.leetcode, id) {
-        let step = if narrow { 111 } else { 114 };
-        for (i, (label_, n, color)) in [
+        for (i, (name, count, color)) in [
             ("Easy", lc.easy, MINT),
             ("Med", lc.medium, GOLD),
-            ("Hard", lc.hard, "#f1867b"),
+            ("Hard", lc.hard, "#ff978c"),
         ]
         .into_iter()
         .enumerate()
         {
-            let dx = x + i as i32 * step;
             if narrow {
-                s += &text(dx, bottom_y - 26, label_, Mono, 23, 95, color);
-                s += &text(dx, bottom_y + 5, &n.to_string(), Title, 32, 95, INK);
+                let center = 64 + i as i32 * 105;
+                s += &label(center, 275, name, Mono, 23, 97, color, "middle");
+                s += &label(
+                    center,
+                    316,
+                    &count.to_string(),
+                    Title,
+                    34,
+                    94,
+                    INK,
+                    "middle",
+                );
             } else {
-                s += &format!(
-                    r#"<circle cx="{}" cy="{}" r="4" fill="{color}"/>"#,
-                    dx + 4,
-                    bottom_y - 6
-                );
-                s += &text(
-                    dx + 16,
-                    bottom_y,
-                    &format!("{label_} {n}"),
-                    Mono,
-                    18,
-                    96,
-                    BODY,
-                );
+                let dx = x + i as i32 * 120;
+                s += &text(dx, 190, &format!("{name} {count}"), Mono, 22, 110, color);
             }
         }
+    } else if narrow {
+        s += &label(w / 2, 298, &detail, Mono, 29, w - 2 * x, BODY, "middle");
     } else {
-        s += &text(
-            x,
-            bottom_y,
-            &detail,
-            Mono,
-            if narrow { 29 } else { 21 },
-            w - 2 * x,
-            BODY,
-        );
+        s += &text(x, 190, &detail, Mono, 24, width, BODY);
     }
     Ok(svg(
         w,
@@ -268,12 +249,7 @@ pub fn character(data: &Data, index: usize, narrow: bool) -> Result<Image> {
 pub fn section(title: &str, narrow: bool) -> Result<Image> {
     let w = if narrow { 640 } else { 1200 };
     let size = if narrow { 32 } else { 30 };
-    let mut s = format!(r##"<rect width="{w}" height="76" rx="12" fill="#0d1117"/>"##);
-    s += &text(13, 49, title, Title, size, 365, INK);
-    let start = (title.len() as i32 * size * 51 / 100) + 58;
-    s += &format!(
-        r##"<path d="M{start} 39H{}" stroke="#293541" stroke-width="2"/><circle cx="{start}" cy="39" r="4" fill="{GOLD}"/>"##,
-        w - 11
-    );
+    let mut s = format!(r##"<rect width="{w}" height="76" rx="12" fill="#0d131e"/>"##);
+    s += &text(18, 49, title, Title, size, 365, INK);
     Ok(svg(w, 76, title, s))
 }

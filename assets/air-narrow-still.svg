@@ -1,11 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="608" height="444" viewBox="0 0 608 444" role="img" aria-label="Level 02 · Stubble-Alert — A prototype that forecasts Delhi’s air quality across 25 zones for 72 hours. Python · Flask · Keras. Open repository.">
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="450" viewBox="0 0 360 450" role="img" aria-label="Level 02 · Stubble-Alert — A prototype that forecasts Delhi’s air quality across 25 zones for 72 hours. Python · Flask · Keras. Open repository.">
 <title>Level 02 · Stubble-Alert — A prototype that forecasts Delhi’s air quality across 25 zones for 72 hours. Python · Flask · Keras. Open repository.</title>
 <style>
-text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
 .heading{letter-spacing:-.65px}
-.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
 .still-player,.current{display:none}
 @media not all{
+@keyframes flow{from{stroke-dashoffset:0}to{stroke-dashoffset:-731}}
+.pulse use{animation:flow 9s linear infinite}
+.pulse use:nth-child(2){animation-delay:-3s}
+.pulse use:nth-child(3){animation-delay:-6s}
 @keyframes breathe{to{transform:translateY(.65px)}}
 @keyframes ready{0%,68%,100%{transform:rotate(-1deg)}82%{transform:rotate(-23deg)}}
 .breathe{animation:breathe 1.85s ease-in-out infinite alternate}
@@ -19,8 +23,42 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 }
 @media all{.motion{display:none}.still-player{display:inline}}
 </style>
-<rect x="1" y="1" width="606" height="442" rx="18" fill="#111821" stroke="#2b3745" stroke-width="2"/><text class="heading" x="24" y="49" font-size="33.0" font-weight="750" text-anchor="start" fill="#e6edf3">Stubble-Alert</text><text class="mono" x="543" y="45" font-size="22.0" font-weight="500" text-anchor="end" fill="#80c1fa">LVL 02</text><g transform="translate(563 26)"><path stroke="#80c1fa" stroke-width="2.8" fill="none" stroke-linejoin="round" stroke-linecap="round" d="M0 19 19 0M2 0H19V17"/></g><text class="body" x="24" y="93" font-size="26.0" font-weight="400" text-anchor="start" fill="#b6c2cf">A prototype that forecasts Delhi’s air</text><text class="body" x="24" y="125" font-size="26.0" font-weight="400" text-anchor="start" fill="#b6c2cf">quality across 25 zones for 72 hours.</text><text class="mono" x="24" y="173" font-size="22.0" font-weight="500" text-anchor="start" fill="#9aa7b4">Python · Flask · Keras</text><defs><clipPath id="window"><rect width="584" height="224" rx="10"/></clipPath></defs>
-<g transform="translate(12 208) scale(1)" clip-path="url(#window)"><defs>
+<defs>
+<linearGradient id="surface" x2="1" y2="1"><stop stop-color="#112231"/><stop offset="1" stop-color="#0d1625"/></linearGradient>
+<linearGradient id="boardFade"><stop offset=".35" stop-color="black"/><stop offset="1" stop-color="white"/></linearGradient>
+<mask id="fadeMask"><rect width="360" height="450" rx="18" fill="url(#boardFade)"/></mask>
+</defs>
+<rect x="1" y="1" width="358" height="448" rx="18" fill="url(#surface)" stroke="#2a4054" stroke-width="2"/>
+<g mask="url(#fadeMask)" opacity=".34" color="#80c1fa"><g transform="translate(360 0) scale(-0.58064514 0.9)"><g id="circuit" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke-width="1.3" opacity=".36">
+    <path id="run1" d="M-8 67H39L97 125V234L143 280H283"/>
+    <path d="M-8 81H33L85 133V240L138 293H174"/>
+    <path d="M-8 96H26L72 142V245L112 285V378L157 423H206"/>
+    <path d="M-8 213H17L58 254V312"/>
+    <path id="run2" d="M-8 272L43 323V409L90 456H144L207 519H323"/>
+    <path d="M-8 290L30 328V416L83 469H137L200 532H228"/>
+    <path d="M-8 395V465L39 512H94L141 559V599"/>
+    <path d="M-8 482L34 524H86L128 566V604L199 675H275"/>
+    <path id="run3" d="M-8 571H51L92 612V711L144 763H294"/>
+    <path d="M-8 585H44L78 619V716L110 748V800"/>
+    <path d="M-8 675H24L57 708V800"/>
+    <path d="M74-8V28L155 109V196L203 244H266"/>
+  </g>
+  <g class="pulse" stroke-width="2.4" stroke-dasharray="21 710">
+    <use href="#run1"/>
+    <use href="#run2" stroke-dashoffset="221"/>
+    <use href="#run3" stroke-dashoffset="477"/>
+  </g>
+  <g stroke-width="1.6" opacity=".8">
+    <circle cx="97" cy="154" r="4"/><circle cx="174" cy="293" r="4"/>
+    <circle cx="58" cy="312" r="4"/><circle cx="206" cy="423" r="4"/>
+    <circle cx="43" cy="367" r="4"/><circle cx="94" cy="512" r="4"/>
+    <circle cx="141" cy="599" r="4"/><circle cx="92" cy="683" r="4"/>
+    <circle cx="57" cy="747" r="4"/><circle cx="155" cy="196" r="4"/>
+  </g>
+</g>
+</g></g><text class="heading" x="17" y="77" font-size="33.0" font-weight="650" text-anchor="start" fill="#e6edf3">Stubble-Alert</text><text class="mono" x="17" y="34" font-size="22.0" font-weight="500" text-anchor="start" fill="#80c1fa">LVL 02</text><text class="body" x="17" y="114" font-size="25.0" font-weight="400" text-anchor="start" fill="#b6c2cf">A prototype that</text><text class="body" x="17" y="143" font-size="25.0" font-weight="400" text-anchor="start" fill="#b6c2cf">forecasts Delhi’s air</text><text class="body" x="17" y="172" font-size="25.0" font-weight="400" text-anchor="start" fill="#b6c2cf">quality across 25 zones</text><text class="body" x="17" y="201" font-size="25.0" font-weight="400" text-anchor="start" fill="#b6c2cf">for 72 hours.</text><text class="mono" x="17" y="288" font-size="22.0" font-weight="500" text-anchor="start" fill="#9aa7b4">Python · Flask · Keras</text><defs><clipPath id="window"><rect width="584" height="224" rx="10"/></clipPath></defs>
+<g transform="translate(10 310) scale(0.58219)" clip-path="url(#window)"><defs>
 <g id="p-head">
 <path d="M-11.3 11.7L-5 10.9L-5 12.9L-11.3 13.6Z" fill="#ec4235" stroke="#ec4235" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />
 <path d="M-12.1 11.2L-11.3 11.7L-11.3 13.6L-12.1 13.2Z" fill="#942f35" stroke="#942f35" stroke-width="0.32" stroke-linejoin="round" stroke-linecap="round" />

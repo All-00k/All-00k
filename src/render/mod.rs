@@ -22,7 +22,7 @@ const SPRITE: &str = include_str!("../../art/pirate.svg.in");
 
 pub const BRANDS: [(&str, &str); 3] = [
     ("linkedin", "LinkedIn"),
-    ("codechef", "CodeChef"),
+    ("hackerrank", "HackerRank"),
     ("demo", "CodeArena"),
 ];
 pub fn esc(s: &str) -> String {
@@ -75,9 +75,9 @@ fn svg(w: i32, h: i32, alt: &str, body: String) -> Image {
         r##"<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{title}">
 <title>{title}</title>
 <style>
-text{{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}}
+text{{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}}
 .heading{{letter-spacing:-.65px}}
-.mono{{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}}
+.mono{{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}}
 .still-player,.current{{display:none}}
 @media(prefers-reduced-motion:no-preference){{
 @keyframes flow{{from{{stroke-dashoffset:0}}to{{stroke-dashoffset:-731}}}}
@@ -161,7 +161,7 @@ fn label(
 ) -> String {
     let size = fit(s, face, cap, width);
     let (class, weight) = match face {
-        Title => ("heading", 750),
+        Title => ("heading", 650),
         Body => ("body", 400),
         Mono => ("mono", 500),
     };
@@ -237,28 +237,6 @@ fn scene(id: &str) -> Result<String> {
     }
 }
 
-fn sparkles() -> String {
-    let mut out = String::new();
-    for (i, (x, y)) in [
-        (722, 34),
-        (652, 153),
-        (891, 58),
-        (1095, 99),
-        (826, 200),
-        (1141, 31),
-        (992, 40),
-        (686, 126),
-    ]
-    .iter()
-    .enumerate()
-    {
-        let begin = i as f64 * 0.47;
-        out += &format!(
-            r##"<path class="motion" transform="translate({x} {y})" d="M-2 -8H2V-2H8V2H2V8H-2V2H-8V-2H-2Z" fill="#fff3b8"><animate attributeName="opacity" values="0.2;1;0.2" begin="-{begin}s" dur="3.2s" repeatCount="indefinite"/></path>"##
-        );
-    }
-    out
-}
 fn logo(id: &str) -> &'static str {
     match id {
         "characters" => {
@@ -312,30 +290,38 @@ pub fn button(id: &str, name: &str) -> Image {
 
 /// The profile README can only animate inside the artwork itself. Put
 /// the same signal pattern in a masked corner of each card.
-fn card_frame(w: i32,h: i32,accent: &str) -> String {
-    let sx=w as f32/620.0;
-    let sy=h as f32/500.0;
-    format!(r##"<defs>
+fn card_frame(w: i32, h: i32, accent: &str) -> String {
+    let sx = w as f32 / 620.0;
+    let sy = h as f32 / 500.0;
+    format!(
+        r##"<defs>
 <linearGradient id="surface" x2="1" y2="1"><stop stop-color="#112231"/><stop offset="1" stop-color="#0d1625"/></linearGradient>
-<linearGradient id="fade"><stop offset=".35" stop-color="black"/><stop offset="1" stop-color="white"/></linearGradient>
-<mask id="fadeMask"><rect width="{w}" height="{h}" rx="18" fill="url(#fade)"/></mask>
+<linearGradient id="boardFade"><stop offset=".35" stop-color="black"/><stop offset="1" stop-color="white"/></linearGradient>
+<mask id="fadeMask"><rect width="{w}" height="{h}" rx="18" fill="url(#boardFade)"/></mask>
 </defs>
 <rect x="1" y="1" width="{}" height="{}" rx="18" fill="url(#surface)" stroke="#2a4054" stroke-width="2"/>
-<g mask="url(#fadeMask)" opacity=".34" color="{accent}"><g transform="translate({w} 0) scale(-{sx} {sy})">{CIRCUIT}</g></g>"##,w-2,h-2)
+<g mask="url(#fadeMask)" opacity=".34" color="{accent}"><g transform="translate({w} 0) scale(-{sx} {sy})">{CIRCUIT}</g></g>"##,
+        w - 2,
+        h - 2
+    )
 }
 
 // Reflow text for each column instead of shrinking a desktop-sized caption.
-fn lines(value: &str, columns: usize) -> Vec<String> {
+fn lines(value: &str, separator: &str, columns: usize) -> Vec<String> {
     let mut rows: Vec<String> = Vec::new();
-    for word in value.split_whitespace() {
+    for part in value
+        .split(separator)
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+    {
         if let Some(row) = rows.last_mut() {
-            if row.chars().count() + 1 + word.chars().count() <= columns || word == "·" {
-                row.push(' ');
-                row.push_str(word);
+            if row.chars().count() + separator.chars().count() + part.chars().count() <= columns {
+                row.push_str(separator);
+                row.push_str(part);
                 continue;
             }
         }
-        rows.push(word.to_owned());
+        rows.push(part.to_owned());
     }
     rows
 }
@@ -348,35 +334,79 @@ pub fn project(item: &Project, wide: bool, level: usize) -> Result<Image> {
         "jump" => GOLD,
         _ => MINT,
     };
-    let (w,h,pad,x) = if wide { (608,414,12,23) } else { (360,450,10,17) };
-    let mut s = card_frame(w,h,accent);
-    let (ty,level_y) = if wide {(46,42)}else{(77,34)};
-    s+=&text(x,ty,&item.name,Title,if wide {32}else{33},if wide {415}else{w-2*x},INK);
-    s+=&label(if wide {w-64}else{x},level_y,&format!("LVL {level:02}"),Mono,22,120,accent,if wide {"end"}else{"start"});
-    s+=&group(w-x-21,level_y-18,format!(r#"<path stroke="{accent}" stroke-width="2.8" fill="none" stroke-linejoin="round" stroke-linecap="round" d="M0 19 19 0M2 0H19V17"/>"#));
-    let tw=w-2*x;
-    let copy = if wide {item.copy.clone()} else {lines(&item.copy.join(" "),23)};
-    let tools = lines(&item.tools,if wide {42}else{24});
-    let scale=(w-2*pad) as f64/584.;
-    let top=h-pad-(224.*scale).round() as i32;
-    let stack_step = if wide {26}else{25};
-    let stack_start=top-22-stack_step*(tools.len() as i32-1);
-    let body_y = if wide {85}else{114};
-    let step = ((stack_start-body_y-9)/copy.len().max(1) as i32).min(if wide {31}else{29});
-    let cap = copy.iter().map(|s|fit(s,Body,step-4,tw) as i32).min().unwrap_or(24);
-    for (i,line) in copy.iter().enumerate(){
-        s+=&text(x,body_y+i as i32*step,line,Body,cap,tw,BODY);
+    let (w, h, pad, x) = if wide {
+        (608, 414, 12, 23)
+    } else {
+        (360, 450, 10, 17)
+    };
+    let mut s = card_frame(w, h, accent);
+    let (ty, level_y) = if wide { (46, 42) } else { (77, 34) };
+    s += &text(
+        x,
+        ty,
+        &item.name,
+        Title,
+        if wide { 32 } else { 33 },
+        if wide { 415 } else { w - 2 * x },
+        INK,
+    );
+    s += &label(
+        if wide { w - x } else { x },
+        level_y,
+        &format!("LVL {level:02}"),
+        Mono,
+        22,
+        120,
+        accent,
+        if wide { "end" } else { "start" },
+    );
+    let tw = w - 2 * x;
+    let copy = if wide {
+        item.copy.clone()
+    } else {
+        lines(&item.copy.join(" "), " ", 23)
+    };
+    let tools = lines(&item.tools, " · ", if wide { 42 } else { 24 });
+    let scale = (w - 2 * pad) as f64 / 584.;
+    let top = h - pad - (224. * scale).round() as i32;
+    let stack_step = if wide { 26 } else { 25 };
+    let stack_start = top - 22 - stack_step * (tools.len() as i32 - 1);
+    let body_y = if wide { 85 } else { 114 };
+    let step =
+        ((stack_start - body_y - 9) / copy.len().max(1) as i32).min(if wide { 31 } else { 29 });
+    let cap = copy
+        .iter()
+        .map(|s| fit(s, Body, step - 4, tw) as i32)
+        .min()
+        .unwrap_or(24);
+    for (i, line) in copy.iter().enumerate() {
+        s += &text(x, body_y + i as i32 * step, line, Body, cap, tw, BODY);
     }
-    for (i,line) in tools.iter().enumerate(){
-        s+=&text(x,stack_start+i as i32*stack_step,line,Mono,22,tw,DIM);
+    for (i, line) in tools.iter().enumerate() {
+        s += &text(
+            x,
+            stack_start + i as i32 * stack_step,
+            line,
+            Mono,
+            22,
+            tw,
+            DIM,
+        );
     }
     let art = scene(&item.id)?;
-    s+=&format!(
+    s += &format!(
         r##"<defs><clipPath id="window"><rect width="584" height="224" rx="10"/></clipPath></defs>
 <g transform="translate({pad} {top}) scale({scale:.5})" clip-path="url(#window)">{art}</g>"##
     );
-    Ok(svg(w,h,&format!(
-        "Level {level:02} · {} — {} {}. Open repository.",
-        item.name,item.copy.join(" "),item.tools
-    ),s))
+    Ok(svg(
+        w,
+        h,
+        &format!(
+            "Level {level:02} · {} — {} {}. Open repository.",
+            item.name,
+            item.copy.join(" "),
+            item.tools
+        ),
+        s,
+    ))
 }

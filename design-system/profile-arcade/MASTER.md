@@ -4,11 +4,11 @@ The [reference profile](https://github.com/Sudhss) informed the type hierarchy, 
 
 ## Start screen
 
-Pair the Delhi skyline and pirate with a two-line name, location, one-line introduction and a single **Start game** button. Keep the skyline clear of the text. At 700 px and below, place it under the introduction.
+Pair the Delhi skyline and pirate with a two-line name, location, one-line introduction and a single **Start game** button. Leave space above the skyline for the rotating glass cube. At 700 px and below place both under the introduction.
 
 | Purpose | Color |
 | --- | --- |
-| Background and cards | `#0D1117` and `#111821` |
+| Background and cards | `#080F19` and `#0E1C2B` |
 | Main and secondary text | `#E6EDF3` and `#B6C2CF` |
 | Title strokes and pulse | `#E7AE51` and `#48E6D3` |
 | Knight, Mage and Ranger | `#F1BB5F`, `#B4A5FF` and `#48D8C4` |
@@ -18,12 +18,13 @@ Use fine borders and rounded panels. Reserve the pixel art for characters, colle
 ## Type and layout
 
 - Build the name from single-stroke circuit traces. Fit each line to its available width. Use system text for unsupported characters.
-- Use the system sans-serif family for headings, scores and descriptions. Use monospace for technical details, class names and navigation buttons.
-- Keep scores prominent beside the character illustrations. Display the three cards in a row on desktop and a stack on phones.
-- Present project levels in reading order. An odd number of levels puts the first game in a full-width feature. Pair the rest above 920 px and switch to a single column below that breakpoint.
+- Use Inter for headings, scores and descriptions. Use JetBrains Mono for technical details, class names and action buttons. Provide system fallbacks for SVG viewers.
+- Show LeetCode, CodeChef and GeeksforGeeks in that order. Keep the solved count prominent for each character. Show the CodeChef rating when available.
+- Keep both card sections in two equal columns. The README centers an unpaired card. The interactive page places the selection controls beside the ranger and centers the last odd project.
+- Preserve the gameplay scene beneath each caption. At 700 px and below, move the level number above the title and break the stack between tool names.
 
 ## Motion and access
 
-Keep navigation and the scroll marker on a steady timeline. Ease in the sword movement and ease out the card entrances. Keep the original scene clocks intact. Allow keyboard selection with arrow keys, visible focus, and navigation that clears the sticky header.
+Keep the circuit pulses behind the text. The ambient light follows the selected character and the dot pattern shifts with scrolling. Keep the cube and circuit effects independent of the five original gameplay timelines. Use the native arrow and hand cursors. Allow keyboard selection with arrow keys, visible focus, and navigation that clears the sticky header.
 
 Provide still frames for both layouts. Pause swaps in those frames and suppresses page movement. Reduced motion selects them by default. Preserve dimensions, descriptions, statistics and links for both modes.

@@ -7,6 +7,7 @@ use std::ffi::{c_char, CStr, CString};
 pub struct Point(pub f64, pub f64);
 
 extern "C" {
+    fn arcade_crystal() -> *const c_char;
     fn arcade_player(id: *const c_char) -> *const c_char;
     fn arcade_text(value: *const c_char) -> *const c_char;
     fn arcade_city(counts: *const u32, len: usize, offset: u32) -> *const c_char;
@@ -28,6 +29,9 @@ pub fn player(id: &str) -> Result<String> {
 pub fn circuit(value: &str) -> Result<String> {
     let value = CString::new(value)?;
     unsafe { copy(arcade_text(value.as_ptr())) }
+}
+pub fn crystal() -> Result<String> {
+    unsafe { copy(arcade_crystal()) }
 }
 pub fn city(counts: &[u32], offset: u32) -> Result<String> {
     unsafe { copy(arcade_city(counts.as_ptr(), counts.len(), offset)) }

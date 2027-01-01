@@ -1,4 +1,5 @@
 #include "motion.hpp"
+#include "crystal.hpp"
 #include <array>
 #include <cstdint>
 #include <map>
@@ -135,6 +136,9 @@ template <class F> const char *render(F fn) noexcept {
 }
 extern "C" const char *arcade_text(const char *value) noexcept {
     return render([&] { return arcade::circuit(value); });
+}
+extern "C" const char *arcade_crystal() noexcept {
+    return render([] { return arcade::crystal(); });
 }
 extern "C" const char *arcade_player(const char *id) noexcept {
     return render([&] { return arcade::choreography(id); });

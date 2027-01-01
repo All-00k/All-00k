@@ -1,5 +1,6 @@
 * text=auto eol=lf
 *.png binary
+*.woff2 binary
 assets/*.svg linguist-generated=true
 README.md linguist-generated=true
 index.html linguist-generated=true
